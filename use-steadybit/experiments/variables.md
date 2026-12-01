@@ -25,7 +25,7 @@ A variable in an experiment design / run supports different scopes to be resolve
 
 When a `{{variable}}` is used, Steadybit resolves it by looking through the scopes from the innermost to the outermost and uses the first definition it finds. In other words, an inner scope shadows (overrides) the same variable key defined in an outer scope.
 
-For example, if a key `k8sClusterName` is defined both as an environment variable and as an experiment variable, the experiment uses the experiment-scoped value. Steadybit highlights such shadowing in the variables popup (see below) so you always know which value actually applies.
+For example, if a key `productsUrl` is defined both as an environment variable and as an experiment variable, the experiment uses the experiment-scoped value. Steadybit highlights such shadowing in the variables popup (see below) so you always know which value actually applies.
 
 A variable only needs to be defined in one scope to be usable. You can, for instance, reference an environment variable in an experiment without redefining it.
 
@@ -57,7 +57,7 @@ Service variables are managed in the service editor's _Variables_ tab. [Learn mo
 
 The next scope in an experiment design is the 'experiment' scope of a variable. An experiment-scoped variable is only accessible from within the current experiment, and changing the variable's value only affects the current experiment. If you have two different experiments, they can each use the same variable name but assign different values without affecting each other, as they refer to different variable definitions.
 
-An experiment-scoped variable can shadow variables in an outer scope (i.e., a service or environment variable). If that is the case, the experiment uses the value of the experiment variable instead of the service or environment variable. Steadybit indicates shadowing as shown below, where the value for the `k8sClusterName` variable is defined as `docs-demo` for this specific experiment and `demo` for all other experiments using the environment `Global`. The variable doesn't exist for experiments that aren't using the environment `Global`.
+An experiment-scoped variable can shadow variables in an outer scope (i.e., a service or environment variable). If that is the case, the experiment uses the value of the experiment variable instead of the service or environment variable. Steadybit indicates shadowing as shown below, where the value for the `productsUrl` variable is defined as `https://shop.demo-dev.steadybit.com/products` for this specific experiment and `https://shop.demo.steadybit.com/products` for all other experiments using the environment `Online Shop [DEV]`. The variable doesn't exist for experiments that aren't using the environment `Online Shop [DEV]`.
 
 ![An experiment-scoped variable shadowing an environment-scoped variable](../../.gitbook/assets/variable-experiment-shadow.png)
 
