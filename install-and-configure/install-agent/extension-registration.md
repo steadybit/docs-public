@@ -11,14 +11,16 @@ Extensions need to be registered with the agent. There are multiple ways to do t
 
 ### Kubernetes Auto Registration
 
-The agent is looking for services and pods with an annotation `steadybit.com/extension-auto-registration`. These annotations are already added to our extensions if you use our official Helm charts.
+The official Helm chart adds the [extension-auto-registration-kubernetes](https://github.com/steadybit/extension-auto-registration-kubernetes) sidecar to the agent pod. The sidecar looks for services and pods with the annotation `steadybit.com/extension-auto-registration` and registers them with the agent through the [Agent API](agent-api.md). Our extensions' Helm charts already add these annotations.
+
+The agent itself doesn't access the Kubernetes API. Agents up to version 2.4.13 could also look for the annotations themselves (Helm value `agent.extensions.autoregistration.useLegacyAutoregistration`). Newer agents and Helm chart 3.2.0 and later always use the sidecar.
 
 #### Permissions
 
-In order to automatically discover and register extensions present in the Kubernetes cluster, the agent needs access to pod and service definitions via the Kubernetes API.
+In order to discover extensions in the Kubernetes cluster, the sidecar needs access to pod and service definitions via the Kubernetes API.
 
-Appropriate permissions are already configured in the official Helm charts by creating a (cluster) role granting `get`, `list` and `watch` on `pods` and `services`
-and a corresponding (cluster) role binding to a service account used for the agent pod. The used `rules` property is listed below.
+Appropriate permissions are already configured in the official Helm charts by creating a (cluster) role granting `get`, `list`, and `watch` on `pods` and `services`
+and a corresponding (cluster) role binding to the service account used for the agent pod. The used `rules` property is listed below.
 
 ```yaml
 rules:
@@ -43,7 +45,7 @@ If you want to fine-tune the auto registration, you can configure the mechanism 
 agent:
   extensions:
     autoregistration:
-      matchLabelsInclude:
+      matchLabels:
         custom/extension-i-want-to-register: true
       matchLabelsExclude:
         app.kubernetes.io/name: extension-host
@@ -52,12 +54,12 @@ agent:
 {% endtab %}
 
 {% tab title="Using Environment Variables" %}
+Set these on the auto-registration sidecar container, not on the agent:
+
 ```
-STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELS_0_KEY=custom/extension-i-want-to-discover
-STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELS_0_VALUE=true
-STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELSEXCLUDE_0_KEY=app.kubernetes.io/name
-STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_MATCHLABELSEXCLUDE_0_VALUE=extension-host
-STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_NAMESPACE=my-namespace
+STEADYBIT_EXTENSION_MATCH_LABELS=[{"key":"custom/extension-i-want-to-register","value":"true"}]
+STEADYBIT_EXTENSION_MATCH_LABELS_EXCLUDE=[{"key":"app.kubernetes.io/name","value":"extension-host"}]
+STEADYBIT_EXTENSION_NAMESPACE_FILTER=my-namespace
 ```
 {% endtab %}
 {% endtabs %}
