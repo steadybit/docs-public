@@ -1,4 +1,4 @@
-# Emergency Stop
+# Emergency stop
 
 In case a running experiment causes unforeseen severe failures, every authenticated user can stop any running experiment by clicking the emergency stop button. You can find it under 'Current Activities' on the left.
 

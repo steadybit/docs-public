@@ -6,7 +6,7 @@ title: Permissions
 
 The roles in Steadybit are associated with permissions, which cannot be altered. The tables below list the permissions:
 
-## Install and Configure
+## Install and configure
 | Permission/Role                                                            | Admin                       | Team Owner                   | Team Member | Any Authenticated User |
 |----------------------------------------------------------------------------|-----------------------------|------------------------------|-------------|------------------------|
 | [Manage teams](./teams.md)                                                 | [✅](#user-content-fn-1)[^1] | [☑️](#user-content-fn-2)[^2] | ❌           | ❌                      |
@@ -18,7 +18,7 @@ The roles in Steadybit are associated with permissions, which cannot be altered.
 | [Manage access tokens](/integrate-with-steadybit/api/api.md#access-tokens) | ✅                           | ✅                            | ❌           | ❌                      |
 | [Manage integrations](/integrate-with-steadybit/)                          | ✅                           | ✅                            | ❌           | ❌                      |
 
-## Prepare Rollout of Chaos Engineering
+## Prepare rollout of chaos engineering
 | Permission/Role                                                                    | Admin | Team Owner | Team Member | Any Authenticated User |
 |------------------------------------------------------------------------------------|-------|------------|-------------|------------------------|
 | [Manage services](/use-steadybit/services/)                                        | ✅     | ✅          | ❌           | ❌                      |
@@ -27,12 +27,12 @@ The roles in Steadybit are associated with permissions, which cannot be altered.
 | [Manage properties](/install-and-configure/manage-properties/)                     | ✅     | ❌          | ❌           | ❌                      |
 | [Manage hubs](/integrate-with-steadybit/hubs/)                                     | ✅     | ❌          | ❌           | ❌                      |
 
-## Doing Chaos Engineering
+## Doing chaos engineering
 | Permission/Role                                                                                           | Admin | Team Owner | Team Member | Shared-with Team Member[^4]  | Any Authenticated User |
 |-----------------------------------------------------------------------------------------------------------|-------|------------|-------------|------------------------------|------------------------|
 | [Work within services](/use-steadybit/services/)[^6]                                                      | ✅     | ✅          | ✅           | ❌                            | ❌                      |
 | [Design experiments](/use-steadybit/experiments/design.md)                                                | ✅     | ✅          | ✅           | ❌                            | ❌                      |
-| [Share Experiment](/use-steadybit/experiments/share/share-experiment/)                                    | ✅     | ✅          | ❌           | ❌                            | ❌                      |
+| [Share experiment](/use-steadybit/experiments/share/share-experiment/)                                    | ✅     | ✅          | ❌           | ❌                            | ❌                      |
 | [Run](/use-steadybit/experiments/run.md), and [schedule experiments](/use-steadybit/experiments/schedule) | ✅     | ✅          | ✅           | ✅                            | ❌                      |
 | [Capture properties](/use-steadybit/experiments/properties/)                                              | ✅     | ✅          | ✅           | [☑️](#user-content-fn-5)[^5] | ❌                      |
 | [View experiments](/use-steadybit/experiments/)                                                           | ✅     | ✅          | ✅           | ✅                            | ✅                      |

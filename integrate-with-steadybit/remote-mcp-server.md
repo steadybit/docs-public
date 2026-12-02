@@ -1,8 +1,8 @@
 ---
-title: Remote MCP Server
+title: Remote MCP server
 ---
 
-# Remote MCP Server
+# Remote MCP server
 
 Steadybit ships a hosted [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server, so you can connect AI agents such as Claude, Claude Code, ChatGPT, Codex, or GitHub Copilot in VS Code directly to your Steadybit tenant. Once connected, the assistant can explore your environments, targets, actions, services, experiments, and execution results — and, with the right permissions, help you design, save, and run experiments — so you can understand your system, reason about resilience, and act on it.
 
@@ -108,7 +108,7 @@ The OAuth path works with MCP clients that Steadybit has registered with its ide
 
 Other clients that require Dynamic Client Registration (for example Cursor, Windsurf and the GitHub Copilot CLI) are not supported on the OAuth path today. Use the [access token](#method-1-access-token) method with those clients instead.
 
-### OAuth on a Self-Hosted Platform
+### OAuth on a self-hosted platform
 
 On a self-hosted platform, the MCP server can use OAuth through the same OpenID Connect identity provider that your users sign in with. Your identity provider is the authorization server. The MCP client opens a browser, the user signs in there, and the client sends the resulting access token to the platform. Steadybit stores no MCP credentials, and no traffic goes through Steadybit or a third party: the client talks directly to your identity provider and your platform.
 
@@ -165,6 +165,6 @@ Then run `/mcp` in Claude Code, select `steadybit` and choose **Authenticate**. 
 Okta cannot register MCP clients automatically: its dynamic client registration requires an admin token. That is why every client needs the client id of the app from step 3, and why clients that only support dynamic client registration (for example Cursor, Windsurf and the GitHub Copilot CLI) can't use OAuth with Okta. Use an [access token](#method-1-access-token) with those clients.
 {% endhint %}
 
-#### Organization-Wide Connectors in Claude
+#### Organization-wide connectors in Claude
 
 Connectors that an organization adds for all its members in Claude (claude.ai Team and Enterprise) are called from Anthropic's cloud, not from the user's computer. To use one, both `https://<your-platform>/mcp` and your identity provider's token endpoint must be reachable from the internet. A platform that is only reachable inside your network can't be used as such a connector. Claude Code, in contrast, connects from the developer's computer, so it works with a platform inside your network.

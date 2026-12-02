@@ -1,6 +1,6 @@
-# Query Language
+# Query language
 
-## What is the Query Language?
+## What is the query language?
 
 A query selects targets from Steadybit's [discovery data](../discovery/) by their attributes. You use queries wherever targets need to be narrowed down: in an [environment's scope](/install-and-configure/manage-environments/#define-environment-scope), a service's target scope, an experiment's [blast radius](/use-steadybit/experiments/design.md#basic-elements), and the target explorer.
 
@@ -9,9 +9,9 @@ You can write a query in two ways:
 * **Query UI** (default): pick keys and values from dropdowns. All conditions are combined with `AND`, which covers simple queries like "cluster `prod`, namespace `shop`".
 * **Query Language**: write the query as text. It supports everything the Query UI does, plus `OR`, `NOT`, parentheses, partial and case-insensitive matches, lists of values, presence checks, aggregations, and comments.
 
-The rest of this page is about the Query Language.
+The rest of this page is about the query language.
 
-## How to switch between the Query UI and the Query Language
+## How to switch between the query UI and the query language
 
 <figure><img src="../../.gitbook/assets/query-ui-and-language.png" alt=""><figcaption><p>The same query can be expressed with the Query UI on the left and the Query Language on the right</p></figcaption></figure>
 
@@ -21,7 +21,7 @@ The Query UI can only show queries that combine conditions with `AND`. A query l
 
 <figure><img src="../../.gitbook/assets/query-too-complex.png" alt=""><figcaption><p>Complex queries can only be edited in the Query language editor.</p></figcaption></figure>
 
-## Query Examples
+## Query examples
 
 ### Key-value comparison
 
@@ -117,7 +117,7 @@ COUNT(aws.zone) >= 2
 COUNT(k8s.pod.name) = 1
 ```
 
-### Expression Concatenation
+### Expression concatenation
 
 Simple expressions can be chained with AND & OR.
 
@@ -130,7 +130,7 @@ k8s.cluster-name="prod" OR k8s.cluster-name="staging"
 k8s.cluster-name="prod" AND host.hostname="ip-1-2-3-4"
 ```
 
-### Expression Negation
+### Expression negation
 
 You can negate a specific key-value expression using NOT.
 
@@ -147,7 +147,7 @@ Expression blocks can be encapsulated using parentheses.
 (k8s.cluster-name="prod" OR k8s.cluster-name="staging") AND aws.zone="eu-central-1b"
 ```
 
-### Quoting Special Characters
+### Quoting special characters
 
 Keys containing special characters like `:` and `/` need to be quoted to work properly.
 

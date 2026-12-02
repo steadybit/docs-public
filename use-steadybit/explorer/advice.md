@@ -1,8 +1,8 @@
 # Advice
 
-Steadybit helps you on your Chaos Engineering journey to a reliable system by providing best practices applied to your system as advice. Advice checks whether your infrastructure configuration is appropriate and, if so, suggests, e.g., Chaos Engineering experiments to validate that your reliability mechanisms actually work. In addition, advice is fully extensible to allow you to add more best practices or customize existing ones.
+Steadybit helps you on your chaos engineering journey to a reliable system by providing best practices applied to your system as advice. Advice checks whether your infrastructure configuration is appropriate and, if so, suggests, e.g., chaos engineering experiments to validate that your reliability mechanisms actually work. In addition, advice is fully extensible to allow you to add more best practices or customize existing ones.
 
-## Advice Lifecycle
+## Advice lifecycle
 
 Advice applies to a single target of a particular target type and is in one of the following states:
 
@@ -12,7 +12,7 @@ Advice applies to a single target of a particular target type and is in one of t
 
 Depending on its definition, a piece of advice may skip a particular state.
 
-### 1. Action Needed
+### 1. Action needed
 
 The advice has automatically discovered that your target's configuration requires changes to follow best practices. For instance, it may advise you to address the redundancy configuration of a Kubernetes deployment, or to deploy your application across multiple availability zones of your cloud vendor. The advice summarizes the matter, gives additional motivation to explain why you should address it, and gives specific instructions to improve it.
 
@@ -20,7 +20,7 @@ The advice has automatically discovered that your target's configuration require
 
 As soon as you implement the suggested instruction, Steadybit automatically discovers the change and — depending on the advice definition — asks you to validate your changes (lifecycle 'Validation Needed') or marks the advice as 'Implemented'.
 
-### 2. Validation Needed
+### 2. Validation needed
 
 The advice has discovered that your target's configuration follows best practices but recommends validating that they are actually working. Validation can't be performed automatically by Steadybit and always requires human interaction. Supported validations are:
 
@@ -39,17 +39,17 @@ Great job! You followed the advice and have fulfilled all required actions and v
 
 In case you invalidate one of the validations or the discovery detects a required configuration change, the advice will return to the 'Validation Needed' or 'Action Needed' state.
 
-## Following Advice
+## Following advice
 
 You can see given pieces of advice in the Steadybit Explorer. The Explorer Landscape and Explorer Targets show you advice in a target-first manner, showing all advice for a given target. The Explorer Advice lists all available advice and their applicable targets.
 
 ### Landscape
 
-Once you activate the 'Show Advice' in the sidebar, the targets are colored depending on the worst advice state (see [Advice Lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
+Once you activate the 'Show Advice' in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
 
 ![Explorer Landscape showing you targets and advice](../../.gitbook/assets/advice-explorer-landscape.png)
 
-### Targets Table
+### Targets table
 
 Once you activate the 'Show Advice' in the sidebar, the general advice icon indicates target types having advice. You can see the advice per target in the table and details about each advice in the target details.
 
@@ -63,9 +63,9 @@ The environment and the target filter are [shared with the other two tabs](READM
 
 ![Explorer Advice showing you advice and targets](../../.gitbook/assets/advice-explorer-advice.png)
 
-## Query Language
+## Query language
 
-Steadybit's [Query Language](../../concepts/query-language/) fully supports advice to guide you on the Chaos Engineering journey. You can, e.g., filter targets in the Landscape and Experiments, or size targets in the Landscape by using the following attributes:
+Steadybit's [query language](../../concepts/query-language/) fully supports advice to guide you on the chaos engineering journey. You can, e.g., filter targets in the Landscape and Experiments, or size targets in the Landscape by using the following attributes:
 
 * `advice.applicable` provides a set of advice definition IDs that apply to the target, no matter in which lifecycle state.
 * `advice.status.action-needed` contains for a given target all advice in the lifecycle state 'Action Needed'
@@ -94,14 +94,14 @@ count(advice.status.validation-needed) > 0
 advice.applicable="com.steadybit.extension_kubernetes.advice.k8s-host-podantiaffinity"
 ```
 
-## Supported Advice
+## Supported advice
 
 We support various advice for, e.g., Kubernetes or public clouds and are constantly adding more. Check out the [Reliability Hub / Advice](https://hub.steadybit.com/advice) for our current support.
 
-## Install Advice
+## Install advice
 
 Advice is discovered and provided by extensions. Therefore, to use Advice inside Steadybit, you have to install an extension that supports Advice. You can find a list of extensions supporting Advice [in the Reliability Hub](https://hub.steadybit.com/extensions?tags=Advice).
 
-## Extending Advice
+## Extending advice
 
 Advice capability is developed using the open-source [AdviceKit](https://github.com/steadybit/advice-kit), allowing you to contribute your advice or fork existing ones. You can also always check out the code of existing advice in the [Reliability Hub](https://hub.steadybit.com/advice) and its corresponding GitHub repositories.

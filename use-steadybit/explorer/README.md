@@ -4,13 +4,13 @@ title: Explorer
 
 # Explorer
 
-Steadybit's Explorer shows you an overview of all targets discovered by extensions. It is perfect for checking whether Steadybit has discovered all your infrastructure components, and for deciding where to continue your Chaos Engineering journey. You can either view the targets in a table or explore them in the Landscape.
+Steadybit's Explorer shows you an overview of all targets discovered by extensions. It is perfect for checking whether Steadybit has discovered all your infrastructure components, and for deciding where to continue your chaos engineering journey. You can either view the targets in a table or explore them in the Landscape.
 
 * [Landscape](landscape.md)
-* [Targets Table](targets.md)
+* [Targets table](targets.md)
 * [Advice](advice.md)
 
-## One Scope for All Three
+## One scope for all three
 
 The three tabs are three ways of looking at the same set of targets, so they share the two things that decide which targets those are:
 
@@ -21,7 +21,7 @@ Set either one on any tab and the other two follow, so narrowing down in the Lan
 
 When nothing matches, the Explorer tells you which of these is the reason — the environment is empty, the filter excludes everything, or, in the Landscape, the grouping hides it — and offers the control that fixes it.
 
-## Saved Views
+## Saved views
 
 A view is a scope you want to come back to: an environment, a filter, and — for the Landscape — its grouping, sizing, and coloring. Save one and it is shared with your team automatically; you can also share it with a deep link to that particular view.
 

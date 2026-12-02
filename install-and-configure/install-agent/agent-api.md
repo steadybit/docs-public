@@ -4,11 +4,11 @@ The agent provides HTTP endpoints to interact with the agent itself. You only ne
 
 The agent listens on port `42899` by default.
 
-## OpenAPI Spec
+## OpenAPI spec
 
 The OpenAPI spec of the extension registration API is available at `http(s)://<host>:42899/spec` (JSON) and `http(s)://<host>:42899/spec.yaml` (YAML). Open it in any OpenAPI viewer.
 
-## Access and Authentication
+## Access and authentication
 
 The agent sorts its endpoints into three groups:
 

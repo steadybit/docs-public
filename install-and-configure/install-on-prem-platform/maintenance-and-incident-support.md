@@ -1,4 +1,4 @@
-# Maintenance & Incident Support
+# Maintenance & incident support
 
 During the operation of the on-premise Steadybit platform, you may run into situations where your users need to be informed about incidents and planned maintenance. To inform these users, you can tell the Steadybit platform about incidents and maintenance windows. Once done, the platform can
 
@@ -8,13 +8,13 @@ During the operation of the on-premise Steadybit platform, you may run into situ
 
 This feature is available in versions > 1.0.2 of the Steadybit platform.
 
-## Learning about Platform Activity
+## Learning about platform activity
 
 You can use the following metrics to learn whether maintenance on the Steadybit platform would be affecting any users:
 
 * `platform.experiments.executing` is exposed by the Steadybit platform as a Prometheus metric. It represents the number of currently executing experiments.
 
-## Admin API Endpoints
+## Admin API endpoints
 
 The maintenance and incident API endpoints are only reachable through the admin port `9090` on the platform Kubernetes deployment workload. This port is not exposed to users by default, and you should only use it for administrative purposes.
 

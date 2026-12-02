@@ -2,7 +2,7 @@
 title: Preflight actions
 ---
 
-# Preflight Actions
+# Preflight actions
 
 {% hint style="info" %}
 Preflight actions are an enterprise feature. Please [reach out to us](https://steadybit.com/contact) if you want to get access.
@@ -33,7 +33,7 @@ A preflight action integration has the following parameters to be specified:
 | - _Before the experiment is started_ | default - can't be turned off                                                                                                                     |
 | - _While the experiment is running_  | The interval specifies how long Steadybit waits between the end of one execution of the preflight action and the next.                            |
 
-## Experiment Runs
+## Experiment runs
 
 During the experiment run, you can see the triggered preflight actions. If a preflight action fails, the experiment run fails, and no targets are attacked.
 
@@ -41,11 +41,11 @@ During the experiment run, you can see the triggered preflight actions. If a pre
 
 ![Preflight Action Failure - Stopped Experiment Run](<../../.gitbook/assets/prefligtRunStatusFail (1).png>)
 
-## Developing Actions
+## Developing actions
 
 A preflight action uses [preflight kit](https://github.com/steadybit/preflight-kit). See our [docs](https://github.com/steadybit/preflight-kit/blob/main/README.md#getting-started) to get started.
 
-### Lifecycle of Preflight Actions
+### Lifecycle of preflight actions
 
 A preflight action can be in one of the following lifecycle statuses, indicated in the experiment run:
 

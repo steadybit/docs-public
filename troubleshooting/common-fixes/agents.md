@@ -1,5 +1,5 @@
 ---
-title: Troubleshooting Agent
+title: Troubleshooting agent
 ---
 
 # Agents

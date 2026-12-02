@@ -1,8 +1,8 @@
 ---
-title: Run an Experiment
+title: Run an experiment
 ---
 
-# Run an Experiment
+# Run an experiment
 
 We will now use Steadybit to design and run our first experiment in just 4 simple steps. This guide focuses on our example shopping demo application, which you can [deploy by following this guide](../deploy-example-application/). However, you can also adapt the steps to your application.
 
@@ -12,7 +12,7 @@ We will now use Steadybit to design and run our first experiment in just 4 simpl
 * You can log in to the [Steadybit SaaS platform](https://platform.steadybit.com)
 * You have already [installed an agent and extensions](../set-up-agents/)
 
-## Step 1 - Define your Scenario
+## Step 1 - Define your scenario
 
 The first step is to think about the scenario you want to test. Good sources of inspiration are a past incident, the dependencies in your architecture, or common pitfalls.
 
@@ -24,7 +24,7 @@ In the Steadybit platform, go to 'Experiments' → 'New Experiment' → 'From Te
 
 You can see the overall experiment structure in the template details or continue this tutorial by choosing 'Use This Template'.
 
-> If this experiment template is missing from your Steadybit platform, you can [download the resulting experiment here](experiment.json) and import it via 'Experiments' → 'New Experiment' → 'Upload'. Continue to [Step 3 - Experiment Design](./#step-3-experiment-design). In the future, the template will also be available in your tenant.
+> If this experiment template is missing from your Steadybit platform, you can [download the resulting experiment here](experiment.json) and import it via 'Experiments' → 'New Experiment' → 'Upload'. Continue to [Step 3 - Experiment design](./#step-3-experiment-design). In the future, the template will also be available in your tenant.
 
 ## Step 2 - Define experiment
 
@@ -32,17 +32,17 @@ Now, you need to define step-by-step template-specific experiment details to val
 
 ### (1) Environment
 
-The first option is always to select the environment where you want to run the experiment. The environment limits the set of attackable targets and thus prevents you from affecting the wrong stage or interfering with other teams. Check out [Manage Environments](../../install-and-configure/manage-environments/) later. If you haven't set up environments yet, you can continue with the `Global` environment, which contains everything Steadybit discovered.
+The first option is always to select the environment where you want to run the experiment. The environment limits the set of attackable targets and thus prevents you from affecting the wrong stage or interfering with other teams. Check out [Manage environments](../../install-and-configure/manage-environments/) later. If you haven't set up environments yet, you can continue with the `Global` environment, which contains everything Steadybit discovered.
 
 ![Run Experiment - Template Wizard Step 1: Environment](../../.gitbook/assets/run-experiment-step-2.png)
 
-### (2) Cluster Name, (3) Namespace, and (4) Deployment
+### (2) Cluster name, (3) Namespace, and (4) Deployment
 
 Based on the selected template, the experiment needs to know the name of your Kubernetes cluster (`minikube`), the Kubernetes namespace (`steadybit-demo`), and the deployment (`hot-deals`). Just choose the values from the drop-down.
 
 ![Run Experiment - Template Wizard Step 2: Kubernetes Cluster Name](../../.gitbook/assets/run-experiment-step-3.png)
 
-### (5) HTTP Upstream Endpoint, and (6) Success Rate
+### (5) HTTP upstream endpoint, and (6) Success rate
 
 The next step is to define the upstream HTTP endpoint dependent on our downstream deployment `hot deals`. This is the `/products` endpoint of `gateway`, which crawls all products from `hot-deals`, `toys-bestseller`, and `fashion-bestseller`. The resulting products are shown on our shop's landing page. In Steadybit, we can also use Kubernetes-internal URLs, like `http://gateway.steadybit-demo.svc.cluster.local/products`.
 
@@ -50,13 +50,13 @@ The next step is to define the upstream HTTP endpoint dependent on our downstrea
 
 In the next step, we specify the expected HTTP success rate. Since the shop's landing page uses this endpoint, we aim for `100%` successful responses.
 
-### (7) Recovery Time
+### (7) Recovery time
 
 The last step is to define the recovery time. How long do we expect it to take until all pods of `hot-deals` start up again and are ready to serve traffic? In our example, we expect 60 seconds to be sufficient.
 
 Finalize the template's wizard by clicking 'Create Experiment'.
 
-## Step 3 - Experiment Design
+## Step 3 - Experiment design
 
 Woohoo! There is our first experiment design! 🎉 You're now in the timeline-based experiment editor that you can always use to design an experiment from scratch via drag-and-drop.
 
@@ -82,4 +82,4 @@ You have now successfully run an experiment with Steadybit in a Kubernetes envir
 
 Check how the shop's behavior differs when using a [different implementation of the products endpoint](https://github.com/steadybit/shopping-demo?tab=readme-ov-file#products-rest-endpoint). Alternatively, explore your next experiment using the [explorer landscape](../../use-steadybit/explorer/landscape.md) and get [advice](../../use-steadybit/explorer/advice.md) to learn how to improve your system's reliability.
 
-Eventually, before rolling it out to more users, make sure to [set up proper environments](../../install-and-configure/manage-environments/) and [create teams](../../install-and-configure/manage-teams-and-users/) to benefit from Steadybit's safety in Chaos Engineering rollouts.
+Eventually, before rolling it out to more users, make sure to [set up proper environments](../../install-and-configure/manage-environments/) and [create teams](../../install-and-configure/manage-teams-and-users/) to benefit from Steadybit's safety in chaos engineering rollouts.

@@ -1,4 +1,4 @@
-# Anatomy of an Extension
+# Anatomy of an extension
 
 To get the most out of Steadybit extensions, we believe that everyone can benefit from a fundamental understanding of the anatomy of extensions. This understanding will help you choose, deploy and secure extensions. This document provides an overview of a typical extension's architecture.
 

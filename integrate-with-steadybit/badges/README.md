@@ -1,4 +1,4 @@
-# Experiment Badges
+# Experiment badges
 
 Get a badge for your experiment to integrate the latest run state, e.g., in wikis, ticketing tools, or wherever else it is valuable for you. You can easily integrate the badge using HTML, Markdown, or just a hosted image.
 
@@ -7,7 +7,7 @@ We support two badges:
 * an [experiment badge](./#experiment-badges) that shows the latest run state of a specific experiment
 * a [tag badge](./#tag-badges) that either offers to create an experiment linked to an external reference, or — once such an experiment exists — shows the state of its latest run
 
-## Experiment Badges
+## Experiment badges
 
 You can reference an experiment on any external web page using badges, like this one:
 
@@ -49,7 +49,7 @@ Example
 ```
 {% endcode %}
 
-## Tag Badges
+## Tag badges
 
 Experiment badges always link to a single existing experiment. If you want to refer to experiments that have a common purpose, you can instead use tag badges. Example use cases for this are linking to experiments reproducing a past issue from within your post-mortem documentation, indicating whether a specific architecture requirement is fulfilled, or providing visual evidence of the outcome of your latest disaster recovery test. Unlike experiment badges, tag badges can be created even if no experiment with the chosen tag exists, allowing you to use them as a call to action for creating a new experiment. This is what they look like in different states:
 

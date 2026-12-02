@@ -1,8 +1,8 @@
 ---
-title: Slack Notifications
+title: Slack notifications
 ---
 
-# Slack Notifications
+# Slack notifications
 
 You want to receive a Slack message whenever an experiment has started or failed? This can be achieved via `Settings` → `Integrations` → `Slack`.
 

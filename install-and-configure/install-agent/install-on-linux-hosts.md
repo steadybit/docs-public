@@ -1,14 +1,14 @@
-# Install on Linux Hosts
+# Install on Linux hosts
 
 Using the respective package managers, this method will install the Steadybit agent on your Linux machine. By default, it will install the agent as well as the extensions [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http), [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), and [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host).
 
-## Supported Package Managers
+## Supported package managers
 
 * apt
 * dnf
 * yum
 
-## Supported Architectures
+## Supported architectures
 
 The packages are published for x86-64 (`amd64` / `x86_64`) and 64-bit ARM (`arm64` / `aarch64`), including AWS Graviton instances. The package manager picks the build matching your machine, so the installation command below is the same on both. All attacks of extension-host and extension-container are available on either architecture.
 
@@ -20,7 +20,7 @@ To install the agent, you must be able to access the following URLs via HTTPS (4
 * https://packages.steadybit.com with redirect to https://europe-west1-yum.pkg.dev and europe-west1-apt.pkg.dev (.deb and .rpm packages)
 * https://get.steadybit.com (Setup Scripts)
 
-## Agent Installation
+## Agent installation
 
 To install the agent on your Linux system, copy the installation script from the SaaS platform's [setup page](https://platform.steadybit.com/settings/agents/setup).
 
@@ -41,9 +41,9 @@ chmod a+x agent-linux.sh
 
 The package repositories have a pull limit. If you're installing the packages on a large number of servers, please consider using a mirror repository.
 
-### Configure HTTP Proxy Server
+### Configure HTTP proxy server
 
-The Steadybit Agent uses HTTP and WebSockets to communicate with the platform and to download updates. To simplify the agent deployment, consider allowing direct communication to our platform.
+The Steadybit agent uses HTTP and WebSockets to communicate with the platform and to download updates. To simplify the agent deployment, consider allowing direct communication to our platform.
 
 If you require a single entry into and out of your network, you can configure the agent to use a proxy:
 
@@ -75,7 +75,7 @@ service steadybit-agent restart
 
 For Linux installations, the docker runtime is auto-configured by the extension by looking at the system paths. If this is incorrectly auto-configured, it can be set in `/etc/steadybit/extension-container` using `STEADYBIT_EXTENSION_CONTAINER_SOCKET` and `STEADYBIT_EXTENSION_CONTAINER_RUNTIME`. If you have only just installed Docker, please restart your host or the affected services.
 
-## Managing the Agent and Extension
+## Managing the agent and extension
 
 ### Logs
 
@@ -105,7 +105,7 @@ service steadybit-agent restart
 
 The same applies to extensions. The services are named `steadybit-extension-*`.
 
-## Removing the Agent
+## Removing the agent
 
 Remove the packages using the package manager:
 
@@ -125,7 +125,7 @@ yum remove steadybit-agent \
   steadybit-extension-host
 ```
 
-## Additional Extensions
+## Additional extensions
 
 If you want to use additional extensions (e.g. [extension-jvm](https://hub.steadybit.com/extension/com.steadybit.extension_jvm) for attacking Java applications), you can apply the `--extensions` parameter.
 
@@ -137,7 +137,7 @@ If you want to use additional extensions (e.g. [extension-jvm](https://hub.stead
 
 By default, the `agent-linux.sh` installs the agent and extension on a single host. When installed on multiple hosts, each host runs its own agent instance, which uses more resources than necessary. Instead, you can install the agent on a dedicated host and only the container and host extensions on each of the other hosts.
 
-### Non-Agent Hosts
+### Non-agent hosts
 
 * Install only the container and host extensions by using the `--no-agent` flag
 
@@ -154,9 +154,9 @@ systemctl restart steadybit-extension-container
 systemctl restart steadybit-extension-host
 ```
 
-### Agent Host
+### Agent host
 
-* Install the Agent as usual
+* Install the agent as usual
 * For each extension running on a different host, create a `/etc/steadybit/extensions.d/extension-*.yaml` to configure the remote-located extensions
 
 {% code title="/etc/steadybit/extensions.d/extension-container-172-31-16-248.yaml" %}

@@ -1,16 +1,16 @@
 ---
-title: Share Experiment as Duplicate
+title: Share experiment as duplicate
 navTitle: Duplicate
 ---
 
-# Duplicate Experiment
+# Duplicate experiment
 
 Duplicating an experiment creates a fully editable copy — even across teams and environments within the same Steadybit tenant.
 
 Use this when another team wants to use your experiment as a **starting point** and adapt it freely, with no expectation that future changes to the original will reach the copy.
 Once you expect the design to be reused more widely across teams, consider the [experiment template](../templates/README.md) approach.
 
-## How Sharing Works
+## How sharing works
 
 Two artifacts are involved:
 
@@ -19,7 +19,7 @@ Two artifacts are involved:
 
 Because the duplicate is a detached copy, design changes do not propagate in either direction.
 
-## Single Source of Truth
+## Single source of truth
 
 | Aspect              | Source of truth                                    |
 |---------------------|----------------------------------------------------|
@@ -27,21 +27,21 @@ Because the duplicate is a detached copy, design changes do not propagate in eit
 | Experiment design   | Detached copy at the time of duplication           |
 | Experiment runs     | Per duplicate                                      |
 
-For sharing where design changes should propagate, use [Service Provided Experiments](../service-provided/README.md) or [Share Experiment](../share-experiment/README.md) instead.
+For sharing where design changes should propagate, use [Service provided experiments](../service-provided/README.md) or [Share experiment](../share-experiment/README.md) instead.
 
-## Duplicate via Experiment List
+## Duplicate via experiment list
 
 On the experiments overview page, every experiment row has a 3-dot menu. Choose **Duplicate Experiment**.
 
 ![Duplicate via Experiment List](duplicateViaList.png)
 
-## Duplicate via Experiment Designer
+## Duplicate via experiment designer
 
 In the experiment designer, the ![Button](duplicateButton.png) duplicate button creates a copy of the currently opened experiment.
 
 ![Duplicate via Designer](duplicateExperimentViaDesigner.png)
 
-## Choose Name, Team and Environment
+## Choose name, team and environment
 
 After duplicating, you are prompted for the new experiment's name, description, team and environment.
 
@@ -51,7 +51,7 @@ Confirm the dialog to save the new experiment and open it in the experiment desi
 
 ![Duplicated Experiment](duplicatedExperiment.png)
 
-## When to Use This Approach
+## When to use this approach
 
 Duplicating an experiment is the right choice when:
 

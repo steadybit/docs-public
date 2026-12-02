@@ -1,11 +1,11 @@
 ---
-title: Advanced Platform Configuration
-navTitle: Advanced Configuration
+title: Advanced platform configuration
+navTitle: Advanced configuration
 ---
 
-# Configuration Options
+# Configuration options
 
-## Machine Requirements
+## Machine requirements
 
 Each platform instance needs **at least** 2 vCPUs and 4 GB of available memory. With more than 100k targets in the platform, we recommend doubling this to 4 vCPUs and 8 GB per instance.
 
@@ -15,11 +15,11 @@ The platform image is published for x86-64 (`amd64`) and 64-bit ARM (`arm64`), s
 |--------------------------|----------|--------------------------------------------------------------------------------------------------------------------|
 | `JVM_MAX_RAM_PERCENTAGE` |          | <p>Define the <code>MaxRAMPercentage</code> of the platform JVM<br><strong>Default:</strong> <code>75.0</code></p> |
 
-## Debug Docker Images
+## Debug Docker images
 
 The platform container image doesn't contain a shell by default. However, in case you need to exec into the container using a shell for debugging purposes, we provide an additional debug variant with the `platform-debug` tag.
 
-## Database Configuration
+## Database configuration
 
 Steadybit requires a PostgreSQL 15 database. The platform relies heavily on PostgreSQL-specific features and cannot run on another RDBMS.
 
@@ -32,7 +32,7 @@ Steadybit requires a PostgreSQL 15 database. The platform relies heavily on Post
 | `SPRING_DATASOURCE_PASSWORD` | yes      | <p>Database Password<br><strong>Example:</strong> <code>postgres</code></p>                                                       |
 | `STEADYBIT_DB_WEB_ENABLED`   |          | <p>Enable Http Endpoint for Database export<br><strong>Default:</strong> <code>true</code></p>                                    |
 
-### Database Maintenance
+### Database maintenance
 
 The platform performs periodic database maintenance (VACUUM, ANALYZE) on configurable tables to optimize performance.
 
@@ -42,14 +42,14 @@ The platform performs periodic database maintenance (VACUUM, ANALYZE) on configu
 | `STEADYBIT_DB_MAINTENANCE_CRON`    |          | <p>Cron expression for when maintenance runs<br><strong>Default:</strong> <code>0 0 0 ? * SAT *</code> (midnight on Saturdays)</p>                                                                                                                                         |
 | `STEADYBIT_DB_MAINTENANCE_TABLES`  |          | <p>Comma-separated list of tables to maintain<br><strong>Default:</strong> <code>target,target_stats,target_submission_tracking,audit_log,experiment_execution,execution_log_event,execution_metric_event,execution_artifact,execution_spans,license_usage,file</code></p> |
 
-### Database Permissions
+### Database permissions
 
 On startup the platform creates and migrates its own database objects; nothing has to be created by hand beforehand. It performs the following DDL with the configured database user:
 
 * `CREATE SCHEMA IF NOT EXISTS steadybit` — shared, non-tenant data (users, sessions, background jobs)
 * `CREATE SCHEMA IF NOT EXISTS sb_onprem` — tenant data (experiments, targets, executions, ...)
 * `CREATE EXTENSION IF NOT EXISTS ... SCHEMA public` for `pg_trgm` and `btree_gin`
-* all tables, indexes, functions and triggers inside the two schemas (including migrations on upgrades and the indexes created by the [Target Index Advisor](#target-index-advisor))
+* all tables, indexes, functions and triggers inside the two schemas (including migrations on upgrades and the indexes created by the [Target index advisor](#target-index-advisor))
 
 Consequently, the database user does not need to be a superuser, but it needs the following privileges. Replace `<steadybitdb>` and `<user>` with your database name and application user:
 
@@ -71,7 +71,7 @@ GRANT CONNECT, CREATE ON DATABASE <steadybitdb> TO <user>;
 GRANT USAGE ON SCHEMA public TO <user>;
 ```
 
-### Target Index Advisor
+### Target index advisor
 
 Steadybit runs a nightly job that inspects which target attribute keys are actually used as target
 enrichment rule selectors, samples their real-world cardinality, and suggests — or, by default, creates —
@@ -89,7 +89,7 @@ to act on by hand. Suggestions and the DDL to run manually are logged under `[Ta
 | `STEADYBIT_TARGETS_INDEX_ADVISOR_POPULATION_FLOOR`        |          | <p>Skip classifying/indexing a key if its target type's total population is smaller than this — a full scan of a small type is already fast regardless of selectivity.<br><strong>Default:</strong> <code>5000</code></p>                                                                                                                                                                                      |
 | `STEADYBIT_TARGETS_INDEX_ADVISOR_SAMPLE_CONFIDENCE_FLOOR` |          | <p>Below this many matched rows, the adaptive sampling estimate isn't trusted and the classifier falls back to a full scan for that key.<br><strong>Default:</strong> <code>2000</code></p>                                                                                                                                                                                                                    |
 
-### RDS Machine Requirements
+### RDS machine requirements
 
 The workload is bound by the database CPU during peaks.
 
@@ -97,7 +97,7 @@ The database instance needs **at least** 2 vCPUs, 8 GiB of memory, and 10 GB of 
 
 An instance between the minimum and the recommendation still works, but target ingestion is slower, so it takes longer until the target data in the platform is consistent.
 
-### AWS RDS IAM Authentication
+### AWS RDS IAM authentication
 
 Steadybit supports AWS RDS IAM authentication using the [AWS Advanced JDBC Wrapper](https://github.com/aws/aws-advanced-jdbc-wrapper). This allows you to authenticate to your RDS database using IAM credentials instead of a database password.
 
@@ -128,7 +128,7 @@ Any AWS Advanced JDBC Wrapper parameter can be set this way: write the parameter
 
 Parameters that the wrapper does not own but forwards to the PostgreSQL driver, such as `logServerErrorDetail`, are not covered by the prefix and keep the `spring.datasource.hikari.data-source-properties.` spelling.
 
-#### Example Configuration
+#### Example configuration
 
 ```yaml
 env:
@@ -140,11 +140,11 @@ env:
     value: "iam,efm2"
 ```
 
-#### Available Wrapper Plugins
+#### Available wrapper plugins
 
 You can also configure additional wrapper plugins for Aurora (e.g. `initialConnection`, `auroraConnectionTracker`) or clusters (`failover2`). For a complete list of available plugins and their configuration options, see the [AWS Advanced JDBC Wrapper documentation](https://github.com/aws/aws-advanced-jdbc-wrapper/blob/main/docs/using-the-jdbc-driver/UsingTheJdbcDriver.md#list-of-available-plugins).
 
-## Message Broker Configuration
+## Message broker configuration
 
 A Redis message broker is required to run the platform with multiple instances.
 
@@ -159,14 +159,14 @@ A Redis message broker is required to run the platform with multiple instances.
 
 **Note**: The platform only uses Redis if `SPRING_DATA_REDIS_HOST` is set. Variables named `SPRING_REDIS_*`, as listed here previously, are ignored: with them, every instance runs without Redis, and experiments fail whenever an agent is connected to a different instance.
 
-## Tenant Configuration
+## Tenant configuration
 
 | Environment Variable        | Required | Description                                                                                                                                    |
 |-----------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------|
 | `STEADYBIT_TENANT_AGENTKEY` | yes      | <p>Agent key for the tenant assigned to you. Treat it as sensitive information.<br><strong>Example:</strong> <code>foobar</code></p>           |
 | `STEADYBIT_TENANT_LICENSE`  | yes      | <p>License key for the tenant assigned to you. Treat it as sensitive information.<br><strong>Example:</strong> <code>secret-license</code></p> |
 
-## Web Configuration
+## Web configuration
 
 | Environment Variable                   | Required | Description                                                                                                                                                                                         |
 |----------------------------------------|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -174,13 +174,13 @@ A Redis message broker is required to run the platform with multiple instances.
 | `STEADYBIT_WEB_PUBLIC_EXPERIMENT_PORT` |          | By default, the WebSocket connections are advertised to the agents on port 7878. If the public port differs (e.g. because of a proxy) use this property to advertise a different port.              |
 | `STEADYBIT_WEB_PUBLIC_EXPERIMENT_URL`  |          | By default, the WebSocket connections are advertised using the same URL name as the agents register to. You can override the advertised URL if you run a separate load balancer for the WebSocket co|
 
-## Log Configuration
+## Log configuration
 
 | Environment Variable | Required | Description                                                                                    |
 |----------------------|----------|------------------------------------------------------------------------------------------------|
 | `LOGGING_FORMAT`     |          | By default, Steadybit uses `text` format. Set this to `json` to switch the log format to JSON. |
 
-## Static-Authentication
+## Static-authentication
 
 You can use a static username/password to authenticate as an admin user.
 
@@ -190,7 +190,7 @@ You can use a static username/password to authenticate as an admin user.
 | `STEADYBIT_AUTH_STATIC_0_USERNAME` | yes      | <p>Username<br><strong>Example:</strong> <code>admin</code></p>                                         |
 | `STEADYBIT_AUTH_STATIC_0_PASSWORD` | yes      | <p>Password<br><strong>Example:</strong> <code>{noop}admin</code></p>                                   |
 
-## LDAP-Authentication
+## LDAP-authentication
 
 You can use an LDAP server for [authentication and synchronization](ldap-integration.md).
 
@@ -213,7 +213,7 @@ You can use an LDAP server for [authentication and synchronization](ldap-integra
 | `STEADYBIT_AUTH_LDAP_SYNC_TEAM_NAME_ATTRIBUTE` |          | <p>The name of the LDAP attribute to use as Team name<br><strong>Example:</strong> <code>description</code></p>                                                                                                                                                                                                                                                                                                                                                                                            |
 | `STEADYBIT_AUTH_LDAP_SYNC_CRON`                |          | <p>Cron Expression which defines the periods for the LDAP synchronization<br><strong>Default:</strong> <code>0 0 */2 ? * * *</code> (every two hours)</p>                                                                                                                                                                                                                                                                                                                                                  |
 
-## OpenID Connect Authentication
+## OpenID Connect authentication
 
 You can use an OpenID Connect-compatible authentication provider for [authentication and synchronization](oidc-integration.md).
 
@@ -236,7 +236,7 @@ You can use an OpenID Connect-compatible authentication provider for [authentica
 | `STEADYBIT_AUTH_OAUTH2_TEAM_KEY_PATTERN`                |          | <p>Regular expression applied to each entry of the team claim; the first capture group becomes the team key (uppercased, special characters replaced by <code>_</code>, cut to 16 characters). Entries that do not match are not synchronized. See <a href="oidc-integration.md#team-key-pattern">Team key pattern</a>.<br><strong>Default:</strong> <code>^(.{0,16})</code><br><strong>Example:</strong> <code>^steadybit-(.+)$</code></p>                |
 | `STEADYBIT_AUTH_OAUTH2_HOSTED_DOMAIN`                   |          | <p>Restrict the login to users with a specific email domain. If set, only users with an email address from this domain will be allowed to log in. Can be used with Google Workspace OIDC. <br><strong>Example:</strong> <code>example.com</code></p>                                                                                                                                                                                                       |
 
-## Using SSL/TLS Encryption
+## Using SSL/TLS encryption
 
 SSL can be configured by setting the various `SERVER_SSL_*` properties and requires a Java keystore (typically PKCS12).
 
@@ -249,7 +249,7 @@ SSL can be configured by setting the various `SERVER_SSL_*` properties and requi
 | `SERVER_SSL_KEY_ALIAS`          |          | Alias that identifies the key in the keystore to be used                                                                                                                                       |
 | `SERVER_SSL_KEY_PASSWORD`       |          | Password used to access the key in the key store.                                                                                                                                              |
 
-## Audit-Log Export
+## Audit-log export
 
 Audit logs can be exported to an AWS S3 Bucket.
 
@@ -260,7 +260,7 @@ Audit logs can be exported to an AWS S3 Bucket.
 | `STEADYBIT_AUDITLOG_EXPORT_SUBFOLDER`      |          | <p>Subfolder in the S3 Bucket</p>                                         |
 | `STEADYBIT_AUDITLOG_EXPORT_REGION`         |          | <p>AWS Region</p>                                                         |
 
-## Advanced Agent Authentication
+## Advanced agent authentication
 
 OpenID Connect can be used to [authenticate the agents to the platform](advanced-agent-authentication.md).
 
@@ -269,7 +269,7 @@ OpenID Connect can be used to [authenticate the agents to the platform](advanced
 | `STEADYBIT_AUTH_AGENT_PROVIDER`          |          | <p>Set to <code>OAUTH2</code> to use the OIDC.<br><strong>Default:</strong> <code>AGENT_KEY</code></p> |
 | `STEADYBIT_AUTH_AGENT_OAUTH2_ISSUER_URI` | yes      | The issuer URI of your identity provider                                                               |
 
-## Proxy Settings
+## Proxy settings
 
 Steadybit will use these proxy settings if the platform needs to connect to other services (for example, your OIDC
 identity provider).
@@ -282,7 +282,7 @@ identity provider).
 | `STEADYBIT_PROXY_USER`     |          | Username of your proxy                                                       |
 | `STEADYBIT_PROXY_PASSWORD` |          | Password of your proxy                                                       |
 
-## Experiment Execution
+## Experiment execution
 
 | Environment Variable                                            | Description                                                                                                             |
 |-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
@@ -292,7 +292,7 @@ identity provider).
 | `STEADYBIT_EXPERIMENT_EXECUTION_PREPARATION_TIMEOUT`            | The time after which the experiment execution should time out if not all agents are prepared. Default is `60s`          |
 | `STEADYBIT_EXPERIMENT_EXECUTION_STEP_START_TIMEOUT`             | The time after which an experiment step should time out if not started after triggering. Default is `180s`              |
 
-## Data Retention Settings
+## Data retention settings
 
 All retention settings are defined via
 
@@ -332,15 +332,15 @@ Note that `X` refers to a specific domain, see below (e.g., target stats via `TA
 [SteadyBuddy](../../use-steadybit/steadybuddy/README.md) is Steadybit's AI-powered assistant for designing, running, and analyzing experiments via natural language.
 On-prem, it is **disabled until you configure a model provider** and requires the AI capability to be part of your license.
 
-### Core Settings
+### Core settings
 
 | Environment Variable                    | Required | Description                                                                                                                                                                                                                                                                                                                                                                              | Default Value      |
 |-----------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| `STEADYBIT_STEADYBUDDY_PROVIDER`        | yes      | Enables SteadyBuddy and selects the model provider. See [AI Provider Settings](#ai-provider-settings) for available options. When unset, the entire AI feature is disabled.                                                                                                                                                                                                              | none — AI disabled |
+| `STEADYBIT_STEADYBUDDY_PROVIDER`        | yes      | Enables SteadyBuddy and selects the model provider. See [AI provider settings](#ai-provider-settings) for available options. When unset, the entire AI feature is disabled.                                                                                                                                                                                                              | none — AI disabled |
 | `STEADYBIT_STEADYBUDDY_REQUEST_TIMEOUT` |          | Per-request timeout for LLM calls.                                                                                                                                                                                                                                                                                                                                                       | <code>120s</code>  |
-| `STEADYBIT_STEADYBUDDY_TRACING_ENABLED` |          | When <code>true</code>, every chat turn and suggestion records a debug trace in the database. The trace exposes the full assembled context (system prompt, action catalog, environments). For support requests, the Steadybit team may ask you to share the trace to improve the provided answers. See [Data Retention Settings](#data-retention-settings) for how long traces are kept. | <code>false</code> |
+| `STEADYBIT_STEADYBUDDY_TRACING_ENABLED` |          | When <code>true</code>, every chat turn and suggestion records a debug trace in the database. The trace exposes the full assembled context (system prompt, action catalog, environments). For support requests, the Steadybit team may ask you to share the trace to improve the provided answers. See [Data retention settings](#data-retention-settings) for how long traces are kept. | <code>false</code> |
 
-### AI Provider Settings
+### AI provider settings
 
 #### Amazon Bedrock
 
@@ -401,9 +401,9 @@ By default SteadyBuddy sends no sampling temperature, so the model uses its own 
 parameter: Claude Sonnet 5.5 and Haiku 5.5, for example, fail every request that sets it. Set the
 `…_TEMPERATURE` variables only for a model that accepts a temperature.
 
-## Endpoint Rate Limits
+## Endpoint rate limits
 
-Rate limits protect the UI, API, and Agent endpoints of the Steadybit platform. They can be enabled or disabled by setting the environment variable 
+Rate limits protect the UI, API, and agent endpoints of the Steadybit platform. They can be enabled or disabled by setting the environment variable 
 `steadybit.ratelimit.enabled` to `true` or `false`.
 
 Rate limits restrict the number of processable requests in a given timeframe. Every request reduces this capacity and will fail if none is left. After a given
@@ -449,9 +449,9 @@ steadybit.ratelimit.configurations.UI_GENERAL.perTenant.refill-period=5
 steadybit.ratelimit.configurations.UI_GENERAL.perTenant.refill-unit=s
 ```
 
-### Rate Limit Metrics
+### Rate limit metrics
 
-The Steadybit Platform provides the following rate limit metrics:
+The Steadybit platform provides the following rate limit metrics:
 
 | Metric                       | Labels                                                                                                                            | Value                      |
 |------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|----------------------------|
@@ -459,7 +459,7 @@ The Steadybit Platform provides the following rate limit metrics:
 | `ratelimit_tokens_total`     | `tenantKey`, `bucketName` (as described above), `qualifier` (username or agent id), `status` (`consumed`, `rejected` or `failed`) | Number of requested tokens |
 
 
-### Hub Connections
+### Hub connections
 
 The platform can connect to multiple hubs.
 

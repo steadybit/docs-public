@@ -20,7 +20,7 @@ Once you — or your administrator — have defined the property, you can assign
   * Your administrator has defined a property definition called `note` with the data type `Rich Text`.
   * You can add the property `note` to a single experiment run that you are allowed to edit, and fill out a Markdown value like "This experiment was _really_ great!".
 
-## Assign Properties
+## Assign properties
 
 Properties defined by your administrator can be assigned to a single service by administrators or team owners, and to an experiment design or run by any team member.
 This way, everyone can add additional context to your experiment designs or for a specific run.
@@ -45,7 +45,7 @@ Properties can also be assigned using the following API endpoints. Check out [In
 * [Assign properties to an experiment design](https://platform.steadybit.com/api/swagger/swagger-ui/index.html?configUrl=/api/spec/swagger-config#/Experiment%20Designs/createOrUpdateExperiment)
 * [Assign properties to an experiment run](https://platform.steadybit.com/api/swagger/swagger-ui/index.html?configUrl=/api/spec/swagger-config#/Experiment%20Executions/updateExecutionProperties)
 
-## Property Values
+## Property values
 
 Property values are the actual values of the properties that are saved as part of an experiment design and copied to each experiment run.
 [Variables](../variables.md) are fully supported for the input fields of all properties (including overrides for single runs or via schedules).
