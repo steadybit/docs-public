@@ -1,8 +1,8 @@
 ---
-title: Custom Webhooks
+title: Custom webhooks
 ---
 
-# Custom Webhooks
+# Custom webhooks
 
 Custom webhooks are triggered by Steadybit whenever an experiment has progressed or the kill switch's status changes.
 
@@ -18,11 +18,11 @@ You can configure custom webhooks at `Settings` → `Integrations` → `Custom w
 | **Team**   | If no team is specified, you'll receive all events. If you do specify a team, you'll only receive events relevant to this team                                                     |
 | **Events** | Choose the events you want to receive.                                                                                                                                             |
 
-## Supported Events
+## Supported events
 
 You can decide to react to the following events individually or get informed about all events.
 
-### Experiment Executions
+### Experiment executions
 
 The body contains the event identifier (`event`), the `time`, and the experiment `execution` (see below).
 
@@ -51,7 +51,7 @@ The body contains the event identifier (`event`), the `time` and the `killswitch
 | **Engaged Emergency Stop**    | `killswitch.engaged`    | The [emergency stop](../../use-steadybit/experiments/emergencyStop.md) was triggered to stop all experiment runs and prevent future runs. |
 | **Disengaged Emergency Stop** | `killswitch.disengaged` | The [emergency stop](../../use-steadybit/experiments/emergencyStop.md) was disengaged to allow future experiment runs.                    |
 
-## Developing Webhooks
+## Developing webhooks
 
 A webhook uses an HTTP POST request at an endpoint reachable from the Steadybit platform. The HTTP request sends a body with the content-type `application/json`. Our [OpenAPI specification](https://platform.steadybit.com/api/spec) describes the exact body in `WebhookPayload`.
 
@@ -59,7 +59,7 @@ A webhook uses an HTTP POST request at an endpoint reachable from the Steadybit 
 
 This section covers some example requests to ease developing the webhook endpoint.
 
-#### Experiment Execution Created
+#### Experiment execution created
 
 The request body that is sent to your endpoint depends on the specific experiment that is executed.
 
@@ -129,7 +129,7 @@ curl --request POST \
 }'
 ```
 
-#### Killswitch Disengaged
+#### Killswitch disengaged
 
 ```bash
 curl --request POST \
@@ -149,7 +149,7 @@ curl --request POST \
 }'
 ```
 
-### Verify Webhook Requests
+### Verify webhook requests
 
 If a secret is provided, a signature of the body is computed using `HMAC SHA-256` and sent as an `X-SB-Signature` HTTP header. You can use this header to verify the message.
 

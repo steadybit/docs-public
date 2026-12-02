@@ -1,4 +1,4 @@
-# Run History
+# Run history
 
 After you [run an experiment](run.md), you can see the history of all past runs for it in the left sidebar of the "Runs" pane and navigate to that run by clicking it.
 

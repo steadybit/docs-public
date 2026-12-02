@@ -1,11 +1,11 @@
-# Audit Log
+# Audit log
 
 The audit log retains historical information about actions triggered within the Steadybit platform. For example, the audit logs help to answer questions such as:
 
 * When was the experiment executed, by whom, and which hosts did it affect?
 * When did we engage the experiment kill switch?
 
-## What Is Logged
+## What is logged
 
 The audit log records:
 
@@ -18,7 +18,7 @@ The audit log records:
 
 Each entry records who triggered it (a user, an access token, or a schedule), when, and the affected team and environment.
 
-## Access the Audit Log
+## Access the audit log
 
 You can access the audit log through the `/api/audit-log` endpoint or with the [Steadybit CLI](cli.md) (`steadybit audit-log`). For more information, please see our [API documentation](https://platform.steadybit.com/api/swagger/swagger-ui/index.html?configUrl=/api/spec/swagger-config#/Audit%20Log).
 

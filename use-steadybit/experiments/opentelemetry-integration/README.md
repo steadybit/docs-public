@@ -1,4 +1,4 @@
-# OpenTelemetry Integration
+# OpenTelemetry integration
 
 The Steadybit agent and extensions are instrumented with [OpenTelemetry](https://opentelemetry.io/). Once you point them at your own OTLP endpoint, every experiment run produces distributed traces in your tracing backend, such as Grafana Tempo, Jaeger, Zipkin, or Datadog. Here are some scenarios in which this data helps:
 
@@ -11,7 +11,7 @@ Steadybit does not store traces itself: they go only to the backend you configur
 
 ![Trace encompassing the Steadybit platform and three Steadybit agents in Jaeger](<../../../.gitbook/assets/Screenshot 2023-04-12 at 11.47.53.png>)
 
-## Find a Run's Traces
+## Find a run's traces
 
 Every span of an experiment run carries an `experiment.execution.id` attribute holding the run's ID. The **Tracing** tab of the experiment run view shows that ID together with ready-to-copy queries for common backends:
 
@@ -23,11 +23,11 @@ Every span of an experiment run carries an `experiment.execution.id` attribute h
 
 Tracing backends search a time window rather than all history, so make sure the window covers the run. A matching span belongs to a trace that spans the agent and the extensions it called, so opening any result shows the whole call, including what happened inside the extension.
 
-## Export OpenTelemetry Data
+## Export OpenTelemetry data
 
 Tracing is off by default. Each component exports on its own, configured through the standard OpenTelemetry environment variables, so enable it for the agent and for every extension whose spans you want to see.
 
-### Agent Configuration
+### Agent configuration
 
 The Steadybit agent uses the [OpenTelemetry SDK auto-configuration module](https://opentelemetry.io/docs/languages/java/configuration/), so all of its configuration parameters are supported. Setting `OTEL_JAVA_GLOBAL_AUTOCONFIGURE_ENABLED=true` switches tracing on. Without it, the agent records nothing but still passes the trace context on to the extensions it calls.
 
@@ -59,7 +59,7 @@ agent:
 
 To switch tracing off again, remove `OTEL_JAVA_GLOBAL_AUTOCONFIGURE_ENABLED` or set `OTEL_SDK_DISABLED=true`.
 
-### Extension Configuration
+### Extension configuration
 
 Extensions built on [extension-kit](https://github.com/steadybit/extension-kit) export as soon as an OTLP endpoint is configured. Unlike the agent, they default to OTLP over HTTP, so set `OTEL_EXPORTER_OTLP_PROTOCOL=grpc` when you point them at a gRPC port such as 4317. Otherwise, nothing is exported. With the Helm chart, set the variables through each extension's `extraEnv`:
 
@@ -76,15 +76,15 @@ extension-host:
 
 `OTEL_SDK_DISABLED=true` switches an extension's tracing off even when an endpoint is configured. See the [extension-kit README](https://github.com/steadybit/extension-kit#opentelemetry-tracing) for details.
 
-### On-Prem Platform
+### On-prem platform
 
 An on-prem platform can export its own spans the same way as the agent: set `OTEL_JAVA_GLOBAL_AUTOCONFIGURE_ENABLED=true` and the `OTEL_*` variables on the platform. Its spans then join the agent's and extensions' in the same traces.
 
-### Sample Jaeger and OpenTelemetry Collector Setup
+### Sample Jaeger and OpenTelemetry collector setup
 
 The following sections explain how to spin up a local Jaeger instance, a Zipkin instance and an OpenTelemetry collector. These steps are optional for a successful configuration of the export mechanism. We list these here for your convenience if you want to check the setup locally.
 
-#### OpenTelemetry Collector Configuration
+#### OpenTelemetry collector configuration
 
 We start with a configuration for an OpenTelemetry collector. The collector will accept the telemetry data from Steadybit agents, batch it and then forward it to both Jaeger and Zipkin.
 
@@ -118,7 +118,7 @@ service:
       exporters: [ otlp, zipkin ]
 ```
 
-#### Docker Compose Configuration
+#### Docker Compose configuration
 
 Next, we start all the systems locally using [Docker Compose](https://docs.docker.com/compose/). Note the comments about UI endpoints within the snippet.
 

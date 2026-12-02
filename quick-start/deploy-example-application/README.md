@@ -1,8 +1,8 @@
 ---
-title: Deploy Example Application
+title: Deploy example application
 ---
 
-# Deploy Example Application
+# Deploy example application
 
 When trying out Steadybit you may want to start easy instead of directly using your fully fledged production system. Therefore, we have a small example application called [Shopping Demo](https://github.com/steadybit/shopping-demo) which you can easily deploy on a local minikube or AWS EKS using this guide.
 
@@ -10,7 +10,7 @@ Simply follow these two steps:
 
 * [Step 1 - Check out example application](./#step-1-have-a-look-at-the-example-application)
 * [Step 2 - Deploy the example application](./#step-2-deploy-the-example-application)
-  * [a) on Minikube](./#step-2a-deploy-on-minikube)
+  * [a) on minikube](./#step-2a-deploy-on-minikube)
   * [b) on AWS EKS](./#step-2b-deploy-on-aws-eks)
 
 ## Prerequisites
@@ -36,7 +36,7 @@ The example application is already pre-configured to be deployed into a Kubernet
 
 Make sure to [install the agents](../set-up-agents/) afterwards into the same environment.
 
-### Step 2a) Deploy on Minikube
+### Step 2a) Deploy on minikube
 
 **Prerequisite**
 
@@ -302,6 +302,6 @@ The result is an aggregated list of all products of the services `toys`, `hot-de
 }
 ```
 
-## Next Steps
+## Next steps
 
 Now, make sure to [install the agents](../set-up-agents/) into the same environment (minikube or AWS EKS).

@@ -1,11 +1,11 @@
 ---
-title: OIDC Integration
-navTitle: OIDC Integration
+title: OIDC integration
+navTitle: OIDC integration
 ---
 
-# OIDC Integration
+# OIDC integration
 
-The Steadybit Platform supports integration with OpenID Connect (OIDC) for centralized user management.
+The Steadybit platform supports integration with OpenID Connect (OIDC) for centralized user management.
 This integration enables OIDC-based authentication and automatic team membership assignment.
 
 ## Activation
@@ -43,12 +43,12 @@ The platform reads the IdP's endpoints from its provider configuration at `<issu
 
 ID tokens are accepted with every signature algorithm the keys in the IdP's JWK Set support (for example `RS256`, `PS256` or `ES256`). ID tokens signed with the client secret (`HS256`) are not supported.
 
-When a user authenticates via OIDC in the Steadybit Platform for the first time, a corresponding Steadybit user object is created.
+When a user authenticates via OIDC in the Steadybit platform for the first time, a corresponding Steadybit user object is created.
 The user has the type `user` (see [Permissions](../manage-teams-and-users/permissions.md)). If the ID token contains a groups claim, the user is automatically assigned to the corresponding teams (see [Synchronization](#synchronization)).
 
-For detailed OIDC authentication configuration parameters, refer to [OpenID Connect Authentication](./advanced-configuration.md#openid-connect-authentication).
+For detailed OIDC authentication configuration parameters, refer to [OpenID Connect authentication](./advanced-configuration.md#openid-connect-authentication).
 
-## Provider Configuration
+## Provider configuration
 
 Some IdPs don't publish their provider configuration at a location derived from the issuer. IBM Security Verify Access, for example, serves it under a path per OIDC definition, while the issuer is the bare host. In that case, tell the platform where to find the endpoints in one of two ways.
 
@@ -63,7 +63,7 @@ STEADYBIT_AUTH_OAUTH2_DISCOVERY_URI=https://idp.example.com/sps/oauth/oauth20/me
 
 The document is fetched as-is, without appending a path. Its `issuer` must equal `STEADYBIT_AUTH_OAUTH2_ISSUER_URI`.
 
-### Explicit Endpoints
+### Explicit endpoints
 
 If the IdP doesn't serve a provider configuration at all, set the endpoints directly:
 
@@ -95,7 +95,7 @@ STEADYBIT_AUTH_OAUTH2_CLAIMS_TEAM_NAME_ATTRIBUTE_NAME
 
 - The claim value must be a JSON array of team keys (for example, `["ADM", "TEAM1", "TEAM2"]`).
 - By default, the platform expects the claim to be named `groups`. You can change it to any other claim name your IdP provides.
-- Additional OAuth-related configuration options are listed under [OpenID-Connect authentication](./advanced-configuration.md#openid-connect-authentication).
+- Additional OAuth-related configuration options are listed under [OpenID Connect authentication](./advanced-configuration.md#openid-connect-authentication).
 
 #### Usage example
 
@@ -105,7 +105,7 @@ If the IdP returns team names in a claim called `mygroups`, configure:
 STEADYBIT_AUTH_OAUTH2_CLAIMS_TEAM_NAME_ATTRIBUTE_NAME=mygroups
 ```
 
-#### Team Key Pattern
+#### Team key pattern
 
 By default the team key is the first 16 characters of the claim value. If your group names share a long common prefix (for example `steadybit-team-platform` and `steadybit-team-payments`), the first 16 characters collide and both groups would map to the same team. Configure a regular expression whose first capture group selects the part of the group name that should become the team key:
 

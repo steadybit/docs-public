@@ -4,7 +4,7 @@ The Steadybit API gives you programmatic access to the platform. Every feature a
 
 All API requests require an access token for authentication.
 
-## Access Tokens
+## Access tokens
 
 To authenticate API requests, create an access token and pass it via the `Authorization` header in your request.
 
@@ -12,7 +12,7 @@ Access tokens can be managed in the UI under Settings → API Access Tokens.
 
 ![Management of API Access Token](../../.gitbook/assets/api-access-token-overview.png)
 
-### Token Types
+### Token types
 
 Steadybit supports three token types:
 
@@ -24,13 +24,13 @@ Steadybit supports three token types:
 
 Tokens are automatically invalidated if the conditions they were created under no longer hold. For example, if an administrator is changed to a normal user, their admin tokens are invalidated.
 
-### Token Expiration
+### Token expiration
 
 Access tokens can have an optional expiration date. Once expired, a token can no longer be used for authentication. Tokens without an expiration date never expire.
 
 Expired tokens can be **recreated** with a new expiration date. Recreating a token generates a new secret while preserving the original name, type, and team associations. The old token is invalidated.
 
-### Token Permissions
+### Token permissions
 
 Who can manage tokens depends on the token type:
 
@@ -40,7 +40,7 @@ Who can manage tokens depends on the token type:
 | Delete   | Admin only  | Admin or token creator                        |
 | Recreate | Admin only  | Admin or token creator                        |
 
-### Creating a Token via the UI
+### Creating a token via the UI
 
 You can create a new access token in the UI under Settings → API Access Tokens.
 
@@ -50,7 +50,7 @@ You can create a new access token in the UI under Settings → API Access Tokens
 The token value is shown only once at creation time. Make sure to save it in a safe place.
 {% endhint %}
 
-### Creating a Token via the API
+### Creating a token via the API
 
 Access tokens can also be managed programmatically via the `/api/access-tokens/v2` endpoints.
 
@@ -71,9 +71,9 @@ curl -X 'POST' \
 }'
 ```
 
-Details on the Access Token API endpoint can be found in the specification linked from the [OpenAPI Specification](#openapi-specification) section.
+Details on the access token API endpoint can be found in the specification linked from the [OpenAPI specification](#openapi-specification) section.
 
-### Creating an Admin Token via Internal API (On-Prem)
+### Creating an admin token via internal API (on-prem)
 
 On-premises customers can create admin tokens via an internal API. This is useful for automated provisioning of environments, teams, and templates.
 
@@ -85,7 +85,8 @@ Experiments scheduled with such a token will continue to execute even after the 
 
 **Via CLI**
 
-SSH into the platform server and run:
+Run the bundled script inside the platform container, for example with `kubectl exec <platform-pod> --` on Kubernetes
+or `docker exec <platform-container>` on Docker:
 
 ```bash
 /scripts/createAdminToken.sh -t <tenantKey> -n <name>
@@ -94,31 +95,43 @@ SSH into the platform server and run:
 Example:
 
 ```bash
-/scripts/createAdminToken.sh -t onprem -n AdminToken
+kubectl exec -n steadybit-platform <platform-pod> -- /scripts/createAdminToken.sh -t onprem -n AdminToken
 Z8pChlF2*************
 ```
 
 **Via HTTP API**
 
-SSH into the platform server and call:
+Inside the platform container, send the secret the platform writes to `/opt/steadybit/platform/data/admin-secret`
+on every start in the `X-Steadybit-Admin-Secret` header:
 
 ```bash
 curl \
   -H 'Content-Type: application/json' \
+  -H "X-Steadybit-Admin-Secret: $(cat /opt/steadybit/platform/data/admin-secret)" \
   -X POST \
   -d '{"name":"'$NAME'","tenantKey":"'$TENANTKEY'"}' \
   http://localhost:9090/actuator/adminaccesstoken
 ```
 
 {% hint style="info" %}
-This endpoint is only accessible from localhost and is not reachable from outside the server.
+The endpoint only accepts requests from localhost that carry this secret, and answers all others with 403. Only the
+platform's user inside the container can read the file, and its content changes on every restart, so read it right
+before each call. If you set `STEADYBIT_PLATFORM_WORKING_DIR`, the file is `$STEADYBIT_PLATFORM_WORKING_DIR/data/admin-secret`.
 {% endhint %}
 
-## OpenAPI Specification
+{% hint style="warning" %}
+If your automation can't read the file, you can turn the secret off with `STEADYBIT_MANAGEMENT_ADMIN_SECRET_REQUIRED=false`.
+The endpoint then accepts every request from localhost, so we recommend also setting
+`STEADYBIT_CONNECTIVITY_OUTGOING_DENY_PRIVATE_ADDRESSES=true`: without it, anyone who can create a webhook can point it
+at `localhost:9090` and create an admin token. Webhooks to internal hosts keep working if you list them in
+`STEADYBIT_CONNECTIVITY_OUTGOING_ALLOWED_PRIVATE_ADDRESSES`. Requests from other pods are refused either way.
+{% endhint %}
+
+## OpenAPI specification
 
 We provide an [OpenAPI 3.0 Specification for the API](https://platform.steadybit.com/api/spec) as well as an [interactive documentation](https://platform.steadybit.com/api/swagger). In case you are using our on-prem variant you can access it at `http://<your-installation-url>/api/spec`.
 
-### Requests and Responses
+### Requests and responses
 
 All API requests require an access token, passed via the `Authorization` header in the standard bearer format `Authorization: Bearer <token>`. HTTP clients, API tools, and generated SDKs support this format out of the box.
 
@@ -128,7 +141,7 @@ The legacy format `Authorization: accessToken <token>` is still supported, so ex
 
 Where applicable, request and response bodies are JSON or YAML, depending on the `Content-Type` and `Accept` headers you send. Success or failure of an API call is expressed via the HTTP status code.
 
-#### Too Many Requests
+#### Too many requests
 
 API endpoints are rate-limited and may return the HTTP status code `429 - Too Many Requests`.
 
@@ -149,7 +162,7 @@ curl \
 [...]
 ```
 
-### Example: Create Experiment
+### Example: Create experiment
 
 This is how you can create an experiment. The example uses YAML; JSON is supported as well:
 
@@ -189,7 +202,7 @@ The `Location` header of the response gives the URL of the newly created experim
 location: https://platform.steadybit.com/api/experiments/ADM-1
 ```
 
-### Example: Run Experiment
+### Example: Run experiment
 
 You can then run the experiment:
 
@@ -203,7 +216,7 @@ curl \
 
 While the experiment is already running, the response is the run in progress rather than a new one. Both a new run and a run returned this way answer with `201`; compare the `executionId` of the response to tell them apart.
 
-### Example: Run an Experiment Again
+### Example: Run an experiment again
 
 To start another run of an experiment that is already running, pass `allowRunningAgain=true` together with an `Idempotency-Key` header, any unique value such as a UUID, up to 255 characters:
 

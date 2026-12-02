@@ -21,11 +21,11 @@ A variable in an experiment design / run supports different scopes to be resolve
 | ...       | Experiment  | The experiment itself                        | When designing and/or running the experiment |
 | innermost | Run         | A single run or an experiment schedule       | Only when running the experiment             |
 
-### Resolution Strategy
+### Resolution strategy
 
 When a `{{variable}}` is used, Steadybit resolves it by looking through the scopes from the innermost to the outermost and uses the first definition it finds. In other words, an inner scope shadows (overrides) the same variable key defined in an outer scope.
 
-For example, if a key `k8sClusterName` is defined both as an environment variable and as an experiment variable, the experiment uses the experiment-scoped value. Steadybit highlights such shadowing in the variables popup (see below) so you always know which value actually applies.
+For example, if a key `productsUrl` is defined both as an environment variable and as an experiment variable, the experiment uses the experiment-scoped value. Steadybit highlights such shadowing in the variables popup (see below) so you always know which value actually applies.
 
 A variable only needs to be defined in one scope to be usable. You can, for instance, reference an environment variable in an experiment without redefining it.
 
@@ -33,7 +33,7 @@ A variable only needs to be defined in one scope to be usable. You can, for inst
 
 ### Environment
 
-Some values are associated with an experiment's environment and change whenever you use another environment in an experiment. Also, once you change the variable's value, all experiments using the same environment will also use the new value. Environment-scoped variables are the perfect place to name, e.g., common infrastructure components. You manage environment-scoped variables under Settings → Environments, in the environment's **Variables** tab — see [Edit Environment Variables](../../install-and-configure/manage-environments/README.md#edit-environment-variables). Admins can edit all environment variables; users can edit the variables of environments their team can access, via the `fx` icon in the environments list. Changes apply once you save them.
+Some values are associated with an experiment's environment and change whenever you use another environment in an experiment. Also, once you change the variable's value, all experiments using the same environment will also use the new value. Environment-scoped variables are the perfect place to name, e.g., common infrastructure components. You manage environment-scoped variables under Settings → Environments, in the environment's **Variables** tab — see [Edit environment variables](../../install-and-configure/manage-environments/README.md#edit-environment-variables). Admins can edit all environment variables; users can edit the variables of environments their team can access, via the `fx` icon in the environments list. Changes apply once you save them.
 
 ![Variables scoped to an environment](../../.gitbook/assets/variable-environment.png)
 
@@ -57,7 +57,7 @@ Service variables are managed in the service editor's _Variables_ tab. [Learn mo
 
 The next scope in an experiment design is the 'experiment' scope of a variable. An experiment-scoped variable is only accessible from within the current experiment, and changing the variable's value only affects the current experiment. If you have two different experiments, they can each use the same variable name but assign different values without affecting each other, as they refer to different variable definitions.
 
-An experiment-scoped variable can shadow variables in an outer scope (i.e., a service or environment variable). If that is the case, the experiment uses the value of the experiment variable instead of the service or environment variable. Steadybit indicates shadowing as shown below, where the value for the `k8sClusterName` variable is defined as `docs-demo` for this specific experiment and `demo` for all other experiments using the environment `Global`. The variable doesn't exist for experiments that aren't using the environment `Global`.
+An experiment-scoped variable can shadow variables in an outer scope (i.e., a service or environment variable). If that is the case, the experiment uses the value of the experiment variable instead of the service or environment variable. Steadybit indicates shadowing as shown below, where the value for the `productsUrl` variable is defined as `https://shop.demo-dev.steadybit.com/products` for this specific experiment and `https://shop.demo.steadybit.com/products` for all other experiments using the environment `Online Shop [DEV]`. The variable doesn't exist for experiments that aren't using the environment `Online Shop [DEV]`.
 
 ![An experiment-scoped variable shadowing an environment-scoped variable](../../.gitbook/assets/variable-experiment-shadow.png)
 
@@ -73,14 +73,14 @@ Doing so will open a modal where you can specify new values for each used variab
 
 Alternatively, you can define different overrides for different experiment schedules, see [experiment schedules](schedule/).
 
-## Value Settings
+## Value settings
 
 Independent of its scope, every variable (environment, service, or experiment) holds one of three kinds of value: a single **fixed value**, a **list of fixed values**, or a **dynamic value**. You choose the kind in the variable's value settings dialog, reachable via the settings icon next to the value field.
 
 ![Variable Value Settings](./variable-value-settings.png)
 
 
-### Fixed Value
+### Fixed value
 
 A fixed value is a constant string you type yourself. It resolves to exactly that value wherever the variable is used and is known already at design time.
 
@@ -88,7 +88,7 @@ Use a fixed value for stable, well-known configuration, for example a Kubernetes
 
 ![Fixed Value](./variable-value-settings-fixed.png)
 
-### List of Fixed Values
+### List of fixed values
 
 A variable can also hold several fixed values at once. Pick _"List of fixed values"_ in the value settings dialog and add each value as its own entry.
 
@@ -101,7 +101,7 @@ Add the values as separate entries rather than typing one comma-separated string
 
 ![List of Fixed Values](./variable-value-settings-fixed-list.png)
 
-### Dynamic Value
+### Dynamic value
 
 A dynamic value is not typed by hand. Instead, it is selected from your live infrastructure when the experiment run starts. You configure it as _"select one or more values of a target attribute on a target type"_.
 
@@ -135,7 +135,7 @@ Because a dynamic value depends on the live target index, it is resolved at the 
 A dynamic value resolves to a value from the target index. If, at run time, no target matches the configured type and filter, the variable cannot be resolved and the experiment run will report the unresolved variable.
 {% endhint %}
 
-#### Sample Values in Experiment Editor
+#### Sample values in experiment editor
 
 Because a dynamic value is only resolved for real when a run starts, the concrete values it will take are not known while you design the experiment.
 To give you a meaningful preview, Steadybit draws **one sample** of the matching values — when you open the experiment, when you change the environment, and whenever you create or edit a dynamic value — and uses that same sample everywhere in the editor.
@@ -151,7 +151,7 @@ Editing a dynamic value re-samples only that variable, so the sampled values for
 
 Each run still selects its values independently when it starts (see above), so the preview shows a representative selection, not necessarily the values a future run will use, unless you deliberately run with the previewed sample (see [Run with sample values](#run-with-sample-values)).
 
-#### Run with Sample Values
+#### Run with sample values
 
 The primary _Run Experiment_ button lets each run pick its own dynamic values at start.
 If you instead want to run the experiment with exactly the sample values in the editor, open the split button next to _Run Experiment_ and choose **Run with sample values**.
@@ -163,7 +163,7 @@ You can draw a fresh sample from within the dialog before running.
 
 !['Run with sample values' dialog listing variables in use and their sample values](variables-run-with-sample-values.png)
 
-## Referencing Other Variables
+## Referencing other variables
 
 Variables can be built from other variables using the same `{{...}}` syntax, so you can compose values from reusable building blocks instead of repeating them:
 
@@ -176,7 +176,7 @@ Referenced variables are resolved with the same [resolution strategy](#resolutio
 References must ultimately resolve to a concrete value. Avoid circular references (a variable that refers back to itself, directly or through another variable): they cannot be resolved, and the experiment run will fail.
 {% endhint %}
 
-## Resolved Variables in Experiment Run
+## Resolved variables in experiment run
 
 In case you want to check which variables have been used for a single experiment run, you can check this in the experiment run view by clicking `See used variables` on the top section. The icon on the variable key tells you about the scope of the used variable (environment, service, experiment, or run override). For dynamic values, this view shows the concrete value that was selected for that specific run.
 

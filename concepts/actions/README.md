@@ -1,16 +1,16 @@
 # Actions
 
-Actions are the building blocks of Chaos Engineering experiments and allow you to attack, check, or load test your systems during an experiment run.
+Actions are the building blocks of chaos engineering experiments and allow you to attack, check, or load test your systems during an experiment run.
 
 For instance, a simple experiment may consist of a single attack, e.g., to increase CPU usage within a container. In more advanced cases, you may compose various actions to, e.g., inject traffic, increase memory usage, and check whether your Observability monitor notices anything. Check out [Steadybit's Templates](https://hub.steadybit.com/templates) to learn more about how to combine actions into valuable experiments.
 
 {% hint style="info" %}
-An action is always coming from a Steadybit extension and is submitted via the Steadybit Agent to the platform.
+An action is always coming from a Steadybit extension and is submitted via the Steadybit agent to the platform.
 
 If you haven't installed any extensions, only one action is available: a simple wait action.
 {% endhint %}
 
-## Kinds of Actions
+## Kinds of actions
 
 The following sections will explain the supported kinds of actions in more detail.
 
@@ -39,13 +39,13 @@ You can incorporate various checks into your experiments. Some examples:
 
 Most checks will immediately abort the experiment run and mark it as _failed_. You can learn about all supported checks within our [Reliability Hub](https://hub.steadybit.com/actions?kind=check).
 
-### Load Tests
+### Load tests
 
 Load tests, within the chaos engineering experiment context, are helpful to introduce a baseline of expected traffic on your system – primarily when operating in non-production environments. Without any load on the system, some effects of attacks may not be observable, e.g., your observability solution might not identify problems for end-users because there were no end-users.
 
 You can learn about all supported load tests within our [Reliability Hub](https://hub.steadybit.com/actions?kind=load_test).
 
-## Supported Actions
+## Supported actions
 
 Check out our [Reliability Hub](https://hub.steadybit.com/actions) to learn about actions you can leverage with Steadybit.
 
