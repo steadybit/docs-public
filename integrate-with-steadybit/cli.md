@@ -54,7 +54,7 @@ sudo mv steadybit /usr/local/bin/
 
 Download [steadybit_windows_amd64.zip](https://github.com/steadybit/cli/releases/latest/download/steadybit_windows_amd64.zip) (x64) or [steadybit_windows_arm64.zip](https://github.com/steadybit/cli/releases/latest/download/steadybit_windows_arm64.zip) (Arm) and put `steadybit.exe` in a folder on your `PATH`.
 
-### Other Ways
+### Other ways
 
 * **Container image**: `steadybit/cli`, for example `docker run --rm -e STEADYBIT_TOKEN steadybit/cli experiment run -k ADM-1 --yes`
 * **GitHub Actions**: `uses: steadybit/cli@v6` installs the CLI on the runner.
@@ -86,6 +86,6 @@ steadybit diff -d ./chaos                 # what differs from the platform; exit
 steadybit apply -d ./chaos                # create or update them on the platform
 ```
 
-Teams, environments, and the rest of the tenant's configuration can be kept in Git the same way: see [Manage Teams and Environments as Code](../install-and-configure/manage-teams-and-users/manage-as-code.md).
+Teams, environments, and the rest of the tenant's configuration can be kept in Git the same way: see [Manage teams and environments as code](../install-and-configure/manage-teams-and-users/manage-as-code.md).
 
 Every command documents its options and examples in `--help`, for example `steadybit experiment run --help`. The [README](https://github.com/steadybit/cli#readme) covers everything else, including GitLab CI and shell completion.

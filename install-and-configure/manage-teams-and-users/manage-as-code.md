@@ -1,8 +1,8 @@
 ---
-title: Manage Teams and Environments as Code
+title: Manage teams and environments as code
 ---
 
-# Manage Teams and Environments as Code
+# Manage teams and environments as code
 
 With the [Steadybit CLI](../../integrate-with-steadybit/cli.md), you can keep teams, their members and permissions, and environments as YAML files in a Git repository and apply them to the platform from a pipeline. Onboarding a new team then means opening a pull request instead of clicking through the UI. It works like infrastructure as code: `diff` shows what a change would do, and `apply` makes it so.
 
@@ -13,7 +13,7 @@ The same works for experiment templates, property definitions, hubs, integration
 * The [CLI installed](../../integrate-with-steadybit/cli.md#installation).
 * An [access token](../../integrate-with-steadybit/api/api.md#access-tokens) of type **Admin**. Creating teams and environments, and exporting the tenant, needs admin permissions.
 
-## Step 1 - Export Your Current Setup
+## Step 1 - Export your current setup
 
 Start from what the platform already has, so that the files have the right format and nothing is lost on the first apply:
 
@@ -25,7 +25,7 @@ This writes one directory per kind, among them `environments/` and `teams/`. Del
 
 Commit the result to a Git repository.
 
-## Step 2 - Describe Environments
+## Step 2 - Describe environments
 
 An environment is a file in `platform/environments/`. The [query](../../concepts/query-language/README.md) selects the targets the environment contains:
 
@@ -36,7 +36,7 @@ query: k8s.cluster-name="prod" and k8s.namespace="payments"
 
 A file without an `id` creates a new environment. The CLI writes the new id back into the file. Commit it, though a file without an id still matches an existing environment by its name.
 
-## Step 3 - Describe Teams
+## Step 3 - Describe teams
 
 A team is a file in `platform/teams/`. The key identifies the team, so changing it creates a new team:
 
@@ -64,7 +64,7 @@ members:
 
 Together, `allowedEnvironments` and `allowedActions` are the team's maximum blast radius, as described in [Teams](teams.md#permissions).
 
-## Step 4 - Review and Apply
+## Step 4 - Review and apply
 
 ```bash
 steadybit diff -d ./platform              # what differs from the platform; exits with 2 if anything does
@@ -76,7 +76,7 @@ steadybit apply -d ./platform
 
 To apply a single kind, use its own command, for example `steadybit team apply -f ./platform/teams -R` or `steadybit environment diff -f ./platform/environments -R`.
 
-## Run It From a Pipeline
+## Run it from a pipeline
 
 Store the admin access token as a CI secret, review the dry run on pull requests, and apply on the main branch. With GitHub Actions:
 
@@ -122,5 +122,5 @@ Compared to a tool like Terraform, keep the following in mind:
 * **The member list is complete.** Applying a team file sets its members to exactly those listed: members missing from the file are removed from the team. `members: []` removes everyone not managed by OIDC or LDAP.
 * **Users must exist before they can be added.** Members whose email the platform doesn't know yet are skipped without an error. Invite them first with `steadybit user invite --email jane@example.com` (SaaS only), or let them log in once with single sign-on, then apply again.
 * **Actions must be available.** The platform rejects a team whose `allowedActions` include an action no installed extension provides. Install the extensions before applying.
-* **OIDC and LDAP manage their own members.** If the [OIDC Integration](../install-on-prem-platform/oidc-integration.md) or [LDAP Integration](../install-on-prem-platform/ldap-integration.md) syncs teams, membership comes from the identity provider: `apply` never removes members it manages. Manage the team's environments and actions from Git, and its members in the identity provider.
+* **OIDC and LDAP manage their own members.** If the [OIDC integration](../install-on-prem-platform/oidc-integration.md) or [LDAP integration](../install-on-prem-platform/ldap-integration.md) syncs teams, membership comes from the identity provider: `apply` never removes members it manages. Manage the team's environments and actions from Git, and its members in the identity provider.
 * **The token needs admin permissions.** Keep the admin token in the pipeline's secrets only, and give teams their own team tokens for their experiments.

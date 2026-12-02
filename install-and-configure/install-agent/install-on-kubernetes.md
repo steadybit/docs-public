@@ -1,6 +1,6 @@
 # Install on Kubernetes/OpenShift
 
-This method will install the Steadybit Agent on your Kubernetes Cluster using [Helm](https://helm.sh), so you need to have Helm installed.
+This method will install the Steadybit agent on your Kubernetes cluster using [Helm](https://helm.sh), so you need to have Helm installed.
 
 ## Prerequisites
 
@@ -10,7 +10,7 @@ You must be able to access the following URLs via HTTPS (443) on your target env
 * https://steadybit.github.io (Kubernetes Helm repository)
 * https://ghcr.io and https://github.com (Container Images)
 
-## Supported Architectures
+## Supported architectures
 
 The agent and extension images are multi-architecture and run on x86-64 (`amd64`) as well as on 64-bit ARM (`arm64`) nodes, such as AWS Graviton node groups. No extra Helm values are needed: the DaemonSets are scheduled on every node, and each node pulls the image for its own architecture. Clusters with a mix of x86-64 and ARM nodes work the same way, and all host and container attacks are available on both.
 
@@ -36,11 +36,11 @@ To configure the installation, specify the values on the command line using the 
 
 For more configuration options have a look at our [steadybit/helm-charts repository](https://github.com/steadybit/helm-charts/tree/main/charts/steadybit-agent).
 
-### Configure Container Runtime
+### Configure container runtime
 
 By default, the agent assumes that your cluster uses the `containerd` runtime. If this is not the case, you need to add `--set extension-container.container.engine=docker` or `cri-o`.
 
-#### Determine Container Runtime on a Node
+#### Determine container runtime on a node
 
 In case of a managed Kubernetes service, there might be a vendor-specific method to check the container runtime. In case you have access on the `kubectl`, you can get the container runtime via
 
@@ -50,24 +50,24 @@ kubectl get nodes -o wide
 
 The column `CONTAINER-RUNTIME` shows you the runtime you are using. You can find more details in the [official Kubernetes documentation](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use/).
 
-### Configure custom On-Prem Platform
+### Configure custom on-prem platform
 
 If you are running on-prem, make sure to set the URL of the platform: `--set agent.registerUrl=<your-platform-url>`
 
 ### Extensions
 
-The agent's purpose is to establish communication between the platform and your systems. Discovering your systems, and bringing Chaos Engineering to a given technology, is the job of extensions.
+The agent's purpose is to establish communication between the platform and your systems. Discovering your systems, and bringing chaos engineering to a given technology, is the job of extensions.
 By default, the official Helm chart already installs the extensions [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host), [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http) and [extension-kubernetes](https://hub.steadybit.com/extension/com.steadybit.extension_kubernetes).
 
-In order to discover all extensions in the Kubernetes cluster the agent needs to access the Kubernetes API. For more details, please take a look at the [Kubernetes Auto Registration](extension-registration.md#kubernetes-auto-registration) documentation.
+To discover all extensions in the Kubernetes cluster, the Helm chart adds an auto-registration sidecar to the agent pod, which accesses the Kubernetes API. For more details, please take a look at the [Kubernetes auto registration](extension-registration.md#kubernetes-auto-registration) documentation.
 
-#### Add more Extensions
+#### Add more extensions
 
 Further extensions can be enabled via Helm values of steadybit-agent. For example, [`extension-postman`](https://github.com/steadybit/extension-postman) can be enabled by setting `extension-postman.enabled=true`. See our [GitHub Repository](https://github.com/steadybit/helm-charts/tree/main/charts/steadybit-agent) for a detailed list of all the configuration parameters.
 
 Alternatively, you can also install extensions independently with their own Helm charts. The installation instructions are listed in the GitHub repositories of the extension and can be browsed via the [Reliability Hub](https://hub.steadybit.com/).
 
-#### Disable Default Extensions
+#### Disable default extensions
 
 If you want to disable some, or all, of the default extensions, please set the following values in Helm:
 
@@ -109,7 +109,7 @@ helm template steadybit-agent --namespace steadybit-agent \
 ```
 
 
-### Alternative: Rancher (RKE2 / K3s) Installation
+### Alternative: Rancher (RKE2 / K3s) installation
 
 Rancher's RKE2 and K3s run an embedded containerd whose socket is not at the usual location, so the container extension needs to be pointed at it.
 
@@ -169,7 +169,7 @@ helm upgrade --install steadybit-agent --namespace steadybit-agent \
 ```
 
 
-### Alternative: Generate Kubernetes Manifests
+### Alternative: Generate Kubernetes manifests
 
 We currently don't provide a static Kubernetes manifest, but you can generate it from the Helm chart. We recommend using the Helm chart, as it is easier to update the agent and extensions.
 

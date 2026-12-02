@@ -1,7 +1,7 @@
 ---
-title: Steadybit Docs
-metaTitle: Steadybit Docs
-metaDescription: Steadybit - Chaos Engineering Platform
+title: Steadybit docs
+metaTitle: Steadybit docs
+metaDescription: Steadybit - chaos engineering platform
 ---
 
 # Welcome to Steadybit
@@ -12,7 +12,7 @@ Steadybit provides visibility into your systems to proactively identify resilien
 
 We use an agent-based approach consisting of a central SaaS platform — the center of control for you — and agents deployed in your system to discover running hosts, containers and applications.
 
-If you are new to resilience engineering, use our "Quick Start" to begin and run your first assisted experiments. If you are a pro already, look at the detailed docs and dive into the depth of our software.
+If you are new to resilience engineering, use our "Quick start" to begin and run your first assisted experiments. If you are a pro already, look at the detailed docs and dive into the depth of our software.
 
 [Contact us](https://www.steadybit.com/contact) if you need help.
 

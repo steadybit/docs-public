@@ -1,4 +1,4 @@
-# Manage Properties
+# Manage properties
 
 Properties are key-value pairs that can be used to add additional information to your experiments and runs. They can be used to store metadata about the experiment, such as the experiment's purpose, the team responsible for it, the outcome, or just a note of a specific run or any other relevant information.
 
@@ -20,7 +20,7 @@ Properties consist of three parts:
   * Your administrator assigns the property definition `costCenter` to all experiment designs and marks it as required.
   * You need to fill out the cost center for each experiment you want to run.
 
-## Manage Property Definitions
+## Manage property definitions
 
 Property definitions are the basis for properties in Steadybit.
 
@@ -50,15 +50,15 @@ Properties can also be managed and assigned using the following API endpoint. Ch
 
 * [Manage property definitions](https://platform.steadybit.com/api/swagger/swagger-ui/index.html?configUrl=/api/spec/swagger-config#/Properties)
 
-## Assign Properties
+## Assign properties
 
 An administrator can assign property definitions to each experiment design. They can also mark a property as required, which means that the property must be filled in before the experiment can be run. This allows administrators to enforce certain properties for all experiments in the tenant. The assignment also defines whether the property is editable after the run has been started or if it should be read-only. This can be done in the settings section of the Steadybit platform.
 
-### Property Assignment Configuration
+### Property assignment configuration
 
 A property assignment configuration consists of the following fields:
 
-#### Property Definition API name
+#### Property definition API name
 
 The referenced property definition assigned to the experiment design or run. For the UI, this is automatically given due to the context. For the API, you have to explicitly specify the property's API name.
 
@@ -78,11 +78,11 @@ Properties can also be managed and assigned using the following API endpoint. Ch
 
 * [Manage property assignments](https://platform.steadybit.com/api/swagger/swagger-ui/index.html?configUrl=/api/spec/swagger-config#/Properties)
 
-### Assign Properties Individually
+### Assign properties individually
 
 Additionally, users can assign properties to a single experiment design or run, if they are a member of the team. More details can be found in the [experiment's section of property assignments](../../use-steadybit/experiments/properties/#assign-properties).
 
-## Properties in Experiments
+## Properties in experiments
 
 Properties can be used in experiment designs and runs:
 

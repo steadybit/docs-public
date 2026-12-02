@@ -1,5 +1,5 @@
 ---
-title: Troubleshooting Extension
+title: Troubleshooting extension
 ---
 
 # Extensions
@@ -45,7 +45,7 @@ Violations details: {"[denied by autogke-default-linux-capabilities]":["linux ca
 
 Docker Desktop is not supported by extension-container. Please use minikube instead.
 
-[Minikube](https://minikube.sigs.k8s.io/docs/start/)
+[minikube](https://minikube.sigs.k8s.io/docs/start/)
 
 The error could look like this:
 
