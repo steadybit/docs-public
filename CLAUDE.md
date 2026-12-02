@@ -70,12 +70,13 @@ experiment, team, environment, template, service profile, explorer. Not sure
 whether something is a name? Use lowercase. Anything else: follow Google's
 [developer documentation style guide](https://developers.google.com/style/capitalization).
 
-A word after a colon, after a ` - ` separator, or after numbering starts with a
-capital: `## Step 1 - Get your keys`, `### 1. Latency`, `## Default environment: Global`.
+A word after a colon, after a ` - ` separator, after numbering, or starting a new
+sentence starts with a capital: `## Step 1 - Get your keys`, `### 1. Latency`,
+`## Default environment: Global`, `## Missing an action? Extend Steadybit!`.
 
 The linter flags a capitalized word that isn't in its `NAMES` / `NAME_PHRASES`
 lists in `.github/scripts/docs_lint.py`. If it flags a real name, add the name
-there. It skips headings containing a `?` and doesn't check `SUMMARY.md`.
+there. It doesn't check `SUMMARY.md`.
 
 ### Spelling
 

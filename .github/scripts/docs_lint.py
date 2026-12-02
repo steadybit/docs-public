@@ -402,7 +402,7 @@ def heading_case_violation(title: str) -> str | None:
     """Return the first word that breaks sentence case, or None.
 
     Only the first word and names are capitalized. A word also starts fresh after a
-    colon, a " - " / " — " separator, a sentence end, or a numbering token such as
+    colon, a " - " / " — " separator, a sentence end (". ", "? ", "! "), or a numbering token such as
     "1." or "(2)" — so "Step 1 - Get your keys" and "1. Latency" pass.
     """
     masked = NAME_PHRASE.sub(lambda m: " " * len(m.group(0)), strip_code(title))
@@ -422,7 +422,7 @@ def heading_case_violation(title: str) -> str | None:
             base = re.sub(r"['’]s$", "", part)
             if re.fullmatch(r"[A-Z][a-z]+", base) and base not in NAMES:
                 return token
-        fresh = w.endswith(":") or (w.endswith(".") and w != "vs.")
+        fresh = w.endswith((":", "?", "!")) or (w.endswith(".") and w != "vs.")
     return None
 
 
@@ -431,8 +431,6 @@ def check_heading_case(tree: Tree, res: Result):
         if path == "SUMMARY.md":
             continue                          # GitBook navigation, not prose
         for i, _level, title in headings(tree.read(path) or ""):
-            if "?" in title:
-                continue                      # questions are sentence case already
             token = heading_case_violation(title)
             if token:
                 res.add("heading-case", path,
