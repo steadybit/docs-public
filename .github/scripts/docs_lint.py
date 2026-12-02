@@ -275,12 +275,33 @@ PRODUCT_NAMES = [
     (re.compile(r"\bDocker compose\b"), "Docker Compose"),
     (re.compile(r"\bGithub\b"), "GitHub"),
     (re.compile(r"\bOpenApi\b"), "OpenAPI"),
+    (re.compile(r"\bMinikube\b"), "minikube"),
     (re.compile(r"\bhelm (chart|charts|values|settings|parameter|script|repository)\b"), "Helm"),
 ]
 
-MINOR = {"a", "an", "the", "and", "but", "or", "nor", "for", "so", "yet", "at",
-         "by", "in", "of", "on", "to", "up", "via", "as", "per", "vs", "vs.",
-         "with", "from", "into", "onto", "over", "is", "if"}
+# Words that keep their capital inside a sentence-case heading: product, company and
+# technology names. Acronyms (all caps), words with inner capitals (SteadyBuddy, GitHub)
+# and words with digits pass on their own. If a new name trips the check, add it here.
+NAMES = set("""
+    Steadybit SteadyBuddy Kubernetes Docker Amazon AWS Azure Entra Microsoft Okta Linux Windows
+    Fargate Lambda Kafka Jaeger Prometheus Rancher OpenShift OpenTelemetry OpenID
+    Postgres PostgreSQL Nginx Claude Bedrock Autopilot Markdown Go Java Google GitHub GitLab Helm
+    Datadog Dynatrace Grafana Instana Slack Jira Splunk Relic Gatling Postman Istio Linkerd Spring
+    Boot Chrome Firefox Safari Terraform Backstage Elasticache Redis Cassandra Kong Envoy Loki
+    Tempo Jenkins Python TypeScript Codex Cursor Copilot Prisma I
+""".split())
+
+# Multi-word names whose inner words keep their capitals (Reliability Hub, Docker Compose).
+NAME_PHRASES = [
+    "Reliability Hub", "Steadybit Labs", "Docker Compose", "Docker Desktop", "OpenID Connect",
+    "Elastic Kubernetes Service", "Elastic Load Balancing", "Managed Streaming for Kafka",
+    "Relational Database Service", "Fault Injection Service", "Kubernetes Service", "Kubernetes Engine",
+    "Container Apps", "Network Security Groups", "Event Hub", "Virtual Machines", "Azure Functions",
+    "Cloud Foundry", "Java Virtual Machine", "Event Viewer", "Control Panel", "Entra ID",
+    "Claude Code", "Claude Desktop", "VS Code", "Visual Studio Code", "New Relic",
+    "Application Load Balancer",
+]
+NAME_PHRASE = re.compile("|".join(re.escape(n) for n in NAME_PHRASES))
 
 CODE_SPAN = re.compile(r"`[^`]*`")
 
@@ -377,27 +398,46 @@ def check_product_names(tree: Tree, res: Result):
                             f'"{m.group(0)}" should use the casing "{right}"', i)
 
 
+def heading_case_violation(title: str) -> str | None:
+    """Return the first word that breaks sentence case, or None.
+
+    Only the first word and names are capitalized. A word also starts fresh after a
+    colon, a " - " / " — " separator, a sentence end, or a numbering token such as
+    "1." or "(2)" — so "Step 1 - Get your keys" and "1. Latency" pass.
+    """
+    masked = NAME_PHRASE.sub(lambda m: " " * len(m.group(0)), strip_code(title))
+    masked = re.sub(r"\]\([^)]*\)|<[^>]+>|\{%[^%]*%\}", lambda m: " " * len(m.group(0)), masked)
+    fresh = True
+    for w in masked.split():
+        token = w.strip("*_~()[]{},.\"':;!&/")
+        if re.fullmatch(r"\(?\d+[a-z]?[.)]", w) or w in ("-", "—"):
+            fresh = True
+            continue
+        if not token:
+            continue
+        parts = token.split("-")
+        if fresh:
+            parts = parts[1:]                 # "One-time": only the tail must be lowercase
+        for part in parts:
+            base = re.sub(r"['’]s$", "", part)
+            if re.fullmatch(r"[A-Z][a-z]+", base) and base not in NAMES:
+                return token
+        fresh = w.endswith(":") or (w.endswith(".") and w != "vs.")
+    return None
+
+
 def check_heading_case(tree: Tree, res: Result):
     for path in tree.published():
         if path == "SUMMARY.md":
             continue                          # GitBook navigation, not prose
         for i, _level, title in headings(tree.read(path) or ""):
             if "?" in title:
-                continue                      # question-style headings stay sentence case
-            words = strip_code(title).split()
-            for pos, w in enumerate(words):
-                if pos == 0 or w.endswith(":"):
-                    continue
-                token = w.strip("*_~()[[]],.\"'")
-                head = token.split("-")[0]
-                if not head or not head[0].isalpha():
-                    continue
-                if head.lower() in MINOR or head.isupper() or any(
-                        c in token for c in "./_@") or not head.islower():
-                    continue
+                continue                      # questions are sentence case already
+            token = heading_case_violation(title)
+            if token:
                 res.add("heading-case", path,
-                        f'heading should be title case: "{title}" (lowercase "{token}")', i)
-                break
+                        f'heading should be sentence case: "{title}" (capitalized "{token}"; '
+                        f"if it is a name, add it to NAMES)", i)
 
 
 def check_tables(tree: Tree, res: Result):

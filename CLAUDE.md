@@ -55,18 +55,27 @@ python3 .github/scripts/docs_lint.py --base origin/main
 
 ### Headings
 
-Title case, with minor words (a, an, the, and, or, of, to, in, via, …) lowercase
-unless they start the heading:
+Sentence case, the same rule the Steadybit UI follows: capitalize only the first
+word and names. This applies to headings, page titles (`title:` front matter) and
+the navigation titles in `SUMMARY.md`.
 
-- `## Install Agent and Extensions`
-- `### Configure a Container Runtime`
+- `## Install agent and extensions`
+- `### Configure a container runtime`
+- `### Export templates to Reliability Hub`
 
-**Exception: question-style headings stay in sentence case.** The troubleshooting
-pages are written as questions, and title-casing them reads wrong:
+Names keep their capitals: our products (Steadybit, SteadyBuddy, Reliability Hub),
+other companies' products and tools (Kubernetes, Docker Compose, Azure Kubernetes
+Service), and acronyms (API, SCIM). Our features and objects are not names:
+experiment, team, environment, template, service profile, explorer. Not sure
+whether something is a name? Use lowercase. Anything else: follow Google's
+[developer documentation style guide](https://developers.google.com/style/capitalization).
 
-- `#### Why can't I install extension-container on Docker Desktop?`
+A word after a colon, after a ` - ` separator, or after numbering starts with a
+capital: `## Step 1 - Get your keys`, `### 1. Latency`, `## Default environment: Global`.
 
-The linter skips any heading containing a `?`.
+The linter flags a capitalized word that isn't in its `NAMES` / `NAME_PHRASES`
+lists in `.github/scripts/docs_lint.py`. If it flags a real name, add the name
+there. It skips headings containing a `?` and doesn't check `SUMMARY.md`.
 
 ### Spelling
 
@@ -83,7 +92,7 @@ valid identifier.
 ### Product and technology names
 
 Use the vendor's casing in prose: **WebSocket**, **Docker Compose**, **Helm**
-(the tool is `helm`), **GitHub**, **Kubernetes**, **OpenAPI**, **PostgreSQL**.
+(the tool is `helm`), **GitHub**, **Kubernetes**, **OpenAPI**, **PostgreSQL**, **minikube** (lowercase, even at the start of a heading or navigation title).
 
 This applies to prose only. Identifiers keep whatever casing they really have —
 `STEADYBIT_AGENT_WEBSOCKET_PING_INTERVAL`, `platform.publicWebsocketPort`, the
