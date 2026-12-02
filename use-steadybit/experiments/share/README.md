@@ -1,9 +1,9 @@
 ---
-title: Share Experiments
+title: Share experiments
 navTitle: Share
 ---
 
-# Share Experiments
+# Share experiments
 
 Steadybit offers several ways to share an experiment to make it easy to share knowledge and to enable centrally organized rollouts.
 

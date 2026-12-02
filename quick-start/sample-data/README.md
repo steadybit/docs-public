@@ -1,4 +1,4 @@
-# Explore with Sample Data
+# Explore with sample data
 
 Want to explore Steadybit without installing agents or extensions into your environment?
 You can use sample data to get hands-on experience with Steadybit's features.
@@ -22,9 +22,9 @@ The experiments cannot be executed since they target simulated infrastructure.
 To run real chaos experiments, you'll need to install agents and extensions in your environment.
 {% endhint %}
 
-## Sample Data Content
+## Sample data content
 
-### Service: Online Shop
+### Service: Online shop
 
 The central piece of the sample data is a pre-configured [service](../../use-steadybit/services/README.md) named **Online Shop**.
 The service gives you a single view into your reliability work: it bundles your service's targets, defines what healthy means for your service, and collects all the experiments validating different reliability scenarios.
@@ -39,7 +39,7 @@ The **Online Shop** service is configured with:
 
 Based on this information, Steadybit calculates the associated reliability [risk](../../use-steadybit/services/README.md#risk) to help you prioritize and communicate your reliability work.
 
-#### Provided Experiments
+#### Provided experiments
 
 Provided experiments are automatically generated from the service profile and scoped to Online Shop's targets and validations:
 
@@ -50,7 +50,7 @@ Provided experiments are automatically generated from the service profile and sc
 | **Fill Container Memory Progressively**     | Scalability | Gradually fills the memory of the service's containers to verify graceful handling                    |
 | **Stress Container CPU Progressively**      | Scalability | Gradually stresses the CPU of the service's containers to verify graceful handling                    |
 
-#### Custom Experiments
+#### Custom experiments
 
 Custom experiments are linked to the service to keep all relevant reliability work in one place.
 Most of these are generated from [reliability advice](../../use-steadybit/explorer/advice.md), which automatically creates validation experiments based on your infrastructure configuration.
@@ -63,7 +63,7 @@ Most of these are generated from [reliability advice](../../use-steadybit/explor
 | **Memory Overload of toys-bestseller**                     | Scalability | [Limit Memory Resources](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.k8s-memory-limit)                                                                    | Fills container memory to 80% capacity to verify the application handles memory pressure gracefully, including proper OOM handling and recovery                           |
 | **Unhealthiness of toys-bestseller is detected**           | Redundancy | [Probes Configured](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.k8s-probes)                                                                               | Verifies that Kubernetes detects unhealthy containers via health probes, restarts them, and routes traffic appropriately during recovery                                  |
 
-### Experiment Runs
+### Experiment runs
 
 The sample data includes a history of experiment runs showing:
 
@@ -104,13 +104,13 @@ Each target comes with rich attributes including:
 
 Once you install an agent and the extension, they will [automatically discover targets](../../concepts/discovery/README.md) like these.
 
-## Working with Sample Data
+## Working with sample data
 
 When opening up Steadybit, you're welcomed by the dashboard showing you a summary of the most important activities in your tenant.
 
 ![Dashboard showing sample data](00-dashboard.png)
 
-### Reviewing Service and Service's Risk
+### Reviewing service and service's risk
 
 You can explore the **Online Shop** service by jumping from the dashboard's service widget to the **Online Shop** service.
 Review its target scope, validations, and properties in the header bar and browse the **Provided Experiments**, **Custom Experiments**, and **Advice** tabs to understand how reliability work is bundled for this application.
@@ -119,7 +119,7 @@ Review its target scope, validations, and properties in the header bar and brows
 
 [Learn more about services](../../use-steadybit/services/README.md).
 
-### Checking Experiment Designs
+### Checking experiment designs
 
 Find the experiment designs either
 
@@ -137,7 +137,7 @@ Open any experiment to explore its design, including:
 
 ![Sample experiment design](21-experiment-design.png)
 
-### Viewing Experiment Runs
+### Viewing experiment runs
 
 1. Open a sample experiment
 2. Click on the **Run** tab
@@ -148,7 +148,7 @@ Open any experiment to explore its design, including:
 
 ![Sample experiment run](30-experiment-run.png)
 
-### Reviewing Advice
+### Reviewing advice
 
 Review the reliability recommendations for the sample workloads either
 
@@ -161,7 +161,7 @@ Review the reliability recommendations for the sample workloads either
 ![Explorer showing sample advice for simulated Kubernetes environment](41-advice-explorer.png)
 
 
-### Exploring Targets
+### Exploring targets
 
 Navigate via
 
@@ -171,7 +171,7 @@ Navigate via
 ![Explorer showing a simulated Kubernetes environment](10-explorer.png)
 
 
-## Integrating with Your Environment
+## Integrating with your environment
 
 Once you're ready to start chaos engineering with your own infrastructure, simply [install the Steadybit agent and extensions](../set-up-agents/README.md) in your environment.
 

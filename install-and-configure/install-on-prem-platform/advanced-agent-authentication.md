@@ -1,6 +1,6 @@
-# Advanced Agent Authentication
+# Advanced agent authentication
 
-## Agent Authentication using an Agent Key
+## Agent authentication using an agent key
 
 By default, agents authenticate using the configured agent key.\
 This key is global: every agent in your organization uses the same one.
@@ -9,19 +9,19 @@ This key is global: every agent in your organization uses the same one.
 In case your agent key got compromised and you need to rotate the agent key, contact our [support](https://steadybit.com/contact).
 {% endhint %}
 
-## Agent Authentication using [OpenID Connect](https://openid.net/connect/)
+## Agent authentication using [OpenID Connect](https://openid.net/connect/)
 
 If you want to have more security controls, you can use OIDC for the agent authentication instead of the agent key. This requires an OIDC identity provider (e.g. Keycloak).
 
 For each request to the platform, the agent uses an access token issued by the identity provider. The platform verifies the token.
 
-### Platform Configuration
+### Platform configuration
 
 To instruct the platform to validate all incoming agent requests against a specific identity provider, set `STEADYBIT_AUTH_AGENT_PROVIDER=OAUTH2` and the `STEADYBIT_AUTH_AGENT_OAUTH2_ISSUER_URI` to the issuer URI of your identity provider.
 
 All options are described in [Platform Configuration Options](advanced-configuration.md#openid-connect-authentication).
 
-### Agent Configuration
+### Agent configuration
 
 To tell the agent to use OIDC, set `STEADYBIT_AGENT_AUTH_PROVIDER=OAUTH2`, `STEADYBIT_AGENT_AUTH_OAUTH2_ISSUER_URI` to the issuer URI of your identity provider and the `STEADYBIT_AGENT_AUTH_OAUTH2_CLIENT_ID` to the client ID to use.\
 Alternatively, instead of using the issuer URI, you can configure `STEADYBIT_AGENT_AUTH_OAUTH2_TOKEN_URI` directly to tell the agents where to get the access tokens from. In that case the OIDC discovery endpoint is not read.

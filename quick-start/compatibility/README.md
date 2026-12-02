@@ -6,7 +6,7 @@ These actions can be combined in a timeline-based editor to build your chaos eng
 This page gives you an overview of the supported technologies.\
 A detailed list is available on the [Steadybit Reliability Hub](https://hub.steadybit.com).
 
-## Supported CPU Architectures
+## Supported CPU architectures
 
 All host and container attacks run on both **x86-64** (`amd64`, `x86_64`) and **64-bit ARM** (`arm64`, `aarch64`) Linux. This covers AWS Graviton instances and Graviton-based EKS node groups, the ARM machine types of Azure and Google Cloud, ARM hardware on-prem, and Docker Desktop on Apple Silicon.
 
@@ -18,7 +18,7 @@ The Windows agent and extension-host-windows are x86-64 only, which is why the W
 
 The following capabilities are available when targeting containers, running standalone or in a container orchestration platform like Kubernetes, on x86-64 as well as on 64-bit ARM nodes:
 
-### Network Attacks
+### Network attacks
 
 |                                                                      | Block DNS | Block Traffic | Corrupt Outgoing Packages | Delay Outgoing Traffic | Drop Outgoing Traffic | Limit Outgoing Bandwidth | DNS Error Injection | TCP Reset |
 |----------------------------------------------------------------------|-----------|---------------|---------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
@@ -35,7 +35,7 @@ The following capabilities are available when targeting containers, running stan
 | Azure Kubernetes Service (AKS)                                       | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 | minikube                                                             | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 
-### Resource Attacks
+### Resource attacks
 
 |                                                                      | Fill Disk | Fill Memory | Stress CPU | Stress IO | Stress Memory |
 |----------------------------------------------------------------------|-----------|-------------|------------|-----------|---------------|
@@ -52,7 +52,7 @@ The following capabilities are available when targeting containers, running stan
 | Azure Kubernetes Service (AKS)                                       | ✅         | ✅           | ✅          | ✅         | ✅             |
 | minikube                                                             | ✅         | ✅           | ✅          | ✅         | ✅             |
 
-### State Attacks
+### State attacks
 
 |                                                                      | Pause Container | Stop Container |
 |----------------------------------------------------------------------|-----------------|----------------|
@@ -107,7 +107,7 @@ On top, Steadybit supports attacks based on the Kubernetes API:
 | Azure Kubernetes Service (AKS)              | ✅                   | ✅                    | ✅                         | ✅          | ✅                    | ✅                     |
 | minikube                                    | ✅                   | ✅                    | ✅                         | ✅          | ✅                    | ✅                     |
 
-### Other Actions
+### Other actions
 
 |                                             | Display Pod Count Metrics | Display Kubernetes Event Logs |
 |---------------------------------------------|---------------------------|-------------------------------|
@@ -119,7 +119,7 @@ On top, Steadybit supports attacks based on the Kubernetes API:
 | Azure Kubernetes Service (AKS)              | ✅                         | ✅                             |
 | minikube                                    | ✅                         | ✅                             |
 
-### Ingress Controller Attacks
+### Ingress controller attacks
 
 Steadybit can interfere with traffic routed through ingress controllers in the cluster:
 
@@ -133,11 +133,11 @@ Steadybit can interfere with traffic routed through ingress controllers in the c
 | Azure Kubernetes Service (AKS)            | ✅                     | ✅                     | ✅                   | ✅                   |
 | minikube                                  | ✅                     | ✅                     | ✅                   | ✅                   |
 
-## Physical and Virtual Hosts
+## Physical and virtual hosts
 
 The following attacks are available when working with physical hosts and virtual machines. Every Linux distribution listed below is supported on x86-64 and on 64-bit ARM alike; only the Windows rows are limited to x86-64. See [Supported CPU Architectures](./#supported-cpu-architectures) for details.
 
-### Network Attacks
+### Network attacks
 
 |                           | Block DNS | Block Traffic | Corrupt Outgoing Packages | Delay Outgoing Traffic | Drop Outgoing Traffic | Limit Outgoing Bandwidth | DNS Error Injection | TCP Reset |
 |---------------------------|-----------|---------------|---------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
@@ -154,7 +154,7 @@ The following attacks are available when working with physical hosts and virtual
 Other .exe, .deb and .rpm-based distributions will most likely work, too, but aren't explicitly tested.
 {% endhint %}
 
-### Resource Attacks
+### Resource attacks
 
 |                           | Fill Disk | Fill Memory | Stress CPU | Stress IO | Stress Memory | Limit CPU |
 |---------------------------|-----------|-------------|------------|-----------|---------------|-----------|
@@ -171,7 +171,7 @@ Other .exe, .deb and .rpm-based distributions will most likely work, too, but ar
 Other .deb and .rpm-based distributions will most likely work, too, but aren't explicitly tested.
 {% endhint %}
 
-### State Attacks
+### State attacks
 
 |                           | Shutdown Host | Stop Process | Time Travel |
 |---------------------------|---------------|--------------|-------------|
@@ -188,7 +188,7 @@ Other .deb and .rpm-based distributions will most likely work, too, but aren't e
 Other .deb and .rpm-based distributions will most likely work, too, but aren't explicitly tested.
 {% endhint %}
 
-## Cloud Providers
+## Cloud providers
 
 Steadybit supports fault injection on all major cloud providers and an ever-growing list of managed services.
 
@@ -314,7 +314,7 @@ Steadybit provides capabilities based on the AWS RDS API for RDS clusters and in
 |--------------|--------|------|
 | RDS Instance | ✅      | ✅    |
 
-#### Other AWS Services
+#### Other AWS services
 
 Steadybit has cross-service capabilities like simulating a full [availability zone outage](https://hub.steadybit.com/target/com.steadybit.extension_aws.zone) or [partial zone outage via subnets](https://hub.steadybit.com/target/com.steadybit.extension_aws.ec2-subnet).
 
@@ -392,7 +392,7 @@ Steadybit supports network attacks via Azure NSGs:
 |------------------------|-------------|
 | Network Security Group | ✅           |
 
-#### Other Azure Services
+#### Other Azure services
 
 More Azure services will be added to the [Azure](https://hub.steadybit.com/extension/com.steadybit.extension_azure) extension in the future.
 
@@ -428,7 +428,7 @@ On top, Steadybit supports attacks based on the GCP VMs API:
 |-----------------|-------|--------|------|---------|
 | Virtual Machine | ✅     | ✅      | ✅    | ✅       |
 
-#### Other GCP Services
+#### Other GCP services
 
 More GCP services will be added to the [GCP](https://hub.steadybit.com/extension/com.steadybit.extension_gcp) extension in the future.
 
@@ -440,7 +440,7 @@ Steadybit supports the following capabilities for Cloud Foundry applications:
 |-------------|-----------------|-------------|----------|
 | Application | ✅               | ✅           | ✅        |
 
-## Service Mesh & API Gateway
+## Service mesh & API gateway
 
 Steadybit provides the following fault injections for service meshes and API gateways.
 
@@ -519,7 +519,7 @@ Steadybit integrates with the following CI/CD systems for triggering jobs from e
 
 Triggering a Steadybit experiment from a CI/CD pipeline works with all products by using the [CLI](../../integrate-with-steadybit/cli.md) or the [API](../../integrate-with-steadybit/api/api.md).
 
-## Java Virtual Machine (JVM) / Spring Applications
+## Java Virtual Machine (JVM) / Spring applications
 
 Steadybit supports the following application-level faults for JVM- and Spring-based applications.
 These don't require any dependencies and work at runtime via bytecode manipulation.
@@ -545,7 +545,7 @@ Steadybit supports the following observability-related experiment actions:
 | Splunk Platform                     | ✅                                          | ❌                                     | ❌                                     |
 | StackState                          | ✅                                          | ❌                                     | ❌                                     |
 
-## Load and API Testing
+## Load and API testing
 
 Steadybit integrates with the following load- and API-testing solutions:
 

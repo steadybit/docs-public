@@ -1,9 +1,9 @@
 ---
-title: Monitoring the Steadybit Platform
+title: Monitoring the Steadybit platform
 navTitle: Monitoring
 ---
 
-# Monitoring the Platform
+# Monitoring the platform
 
 {% hint style="info" %}
 This page applies to **on-premise installations** of the Steadybit platform. If you are using our SaaS at [platform.steadybit.com](https://platform.steadybit.com), monitoring is fully managed by Steadybit.
@@ -16,7 +16,7 @@ When you operate the Steadybit platform yourself, observing a small set of metri
 * a downloadable Grafana dashboard — the same one we use internally,
 * a ready-to-use set of **recommended Prometheus alert rules** with the thresholds we run in production.
 
-## Metrics Endpoint
+## Metrics endpoint
 
 The platform exposes Prometheus-compatible metrics on the management port `9090`:
 
@@ -26,7 +26,7 @@ http://<platform-host>:9090/actuator/prometheus
 
 Port `9090` is administrative and is not exposed to end users. Scrape it from your Prometheus instance the same way you would any Spring Boot Actuator endpoint. All metric names referenced on this page come from this endpoint.
 
-## The Four Golden Signals
+## The four golden signals
 
 ### 1. Latency
 
@@ -77,7 +77,7 @@ How "full" the platform is. The two limits to watch:
 
 A connection pool above 80 % is a strong indicator of either long-running transactions on the database or an undersized pool. See the [Database Runbooks](database-runbooks.md) page for cleanup procedures.
 
-## Grafana Dashboard
+## Grafana dashboard
 
 We publish the same Grafana dashboard we use to operate Steadybit SaaS. It is grouped into four sections — Message Queues, Target Ingestion, Platform Chaos Engineering Activity, and Platform Resource Consumption — each backed by the metrics described above.
 
@@ -85,7 +85,7 @@ We publish the same Grafana dashboard we use to operate Steadybit SaaS. It is gr
 
 To install, in Grafana go to **Dashboards → New → Import**, then either upload the file or paste its contents. Select your Prometheus data source when prompted.
 
-## Recommended Prometheus Alert Rules
+## Recommended Prometheus alert rules
 
 The following `PrometheusRule` is the exact configuration we run in production. Adjust the thresholds to your scale, but keep the structure — each rule maps to a Golden Signal above.
 
@@ -179,7 +179,7 @@ spec:
             summary: "HikariCP pool {{ $labels.pool }} > 80 % utilized"
 ```
 
-## When an Alert Fires
+## When an alert fires
 
 | Alert | First thing to check |
 |-------|----------------------|
@@ -190,7 +190,7 @@ spec:
 | HikariCP pool > 80 % | Long-running or blocked transactions. Follow the [Database Runbooks](database-runbooks.md). |
 | Blocked outgoing requests | A user webhook or hub points to a host that is blocked by your egress policy. |
 
-## Related Pages
+## Related pages
 
 * [Database Runbooks](database-runbooks.md) — recover from blocking transactions or disk pressure.
 * [Configuration Options](advanced-configuration.md) — JVM and database tuning parameters.

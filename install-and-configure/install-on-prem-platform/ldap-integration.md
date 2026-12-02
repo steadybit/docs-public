@@ -1,9 +1,9 @@
 ---
-title: LDAP Integration
+title: LDAP integration
 navTitle: LDAP Integration
 ---
 
-# LDAP Integration
+# LDAP integration
 
 The Steadybit Platform supports integration with Lightweight Directory Access Protocol (LDAP) servers for centralized user management.
 This integration enables LDAP-based authentication and automatic team membership assignment based on LDAP group memberships.
@@ -43,7 +43,7 @@ When LDAP-based user synchronization is enabled, manual user management and team
 
 The Steadybit Platform can synchronize users and team associations from LDAP at regular intervals. The synchronization process consists of three phases:
 
-### 1. User Synchronization
+### 1. User synchronization
 
 The platform queries the configured LDAP groups and synchronizes user accounts based on group membership:
 
@@ -54,13 +54,13 @@ Users are created or updated in the Steadybit Platform based on LDAP data. How g
 
 **Note**: Users removed in LDAP are not automatically removed from the platform.
 
-### 2. Team Synchronization
+### 2. Team synchronization
 
 Teams are identified using the LDAP search filter defined in `STEADYBIT_AUTH_LDAP_SYNC_TEAM_SEARCH_FILTER`.
 Teams that do not exist in the Steadybit Platform are created automatically.
 Teams that no longer exist in LDAP are automatically deleted from the platform, provided they were originally created by LDAP synchronization.
 
-### 3. Team Member Synchronization
+### 3. Team member synchronization
 
 Users referenced in LDAP teams, directly or through [nested groups](#group-members-and-nested-groups), are assigned to the corresponding Steadybit teams with the `member` role.
 LDAP-managed members that are no longer referenced in the LDAP group are removed from the team.
@@ -68,7 +68,7 @@ Manually added members on an LDAP-managed team are preserved and not affected by
 
 Only users that exist in the Steadybit Platform (from User Synchronization) can be assigned to teams.
 
-### Group Members and Nested Groups
+### Group members and nested groups
 
 The admin group, the user group, and every team group list their members in `uniqueMember` attributes (`groupOfUniqueNames`) or `member` attributes (`groupOfNames`, and Active Directory's `group`). Each member value is the DN of an entry.
 
@@ -89,7 +89,7 @@ For additional synchronization configuration parameters, refer to [LDAP-Authenti
 
 ## Troubleshooting
 
-### LDAP Connection Closed Errors
+### LDAP connection closed errors
 
 If the platform encounters `LDAP connection has been closed` errors, configure LDAP connection pooling by setting the `JAVA_OPTS` environment variable for the platform process:
 

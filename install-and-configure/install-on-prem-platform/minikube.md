@@ -1,9 +1,9 @@
 ---
-title: Install On-Prem Platform on Minikube
-navTitle: Minikube
+title: Install on-prem platform on minikube
+navTitle: minikube
 ---
 
-# Install on Minikube
+# Install on minikube
 
 {% hint style="info" %}
 This part of the documentation is only intended in the context of a supported PoC (Proof of Concept) together with the Steadybit team. Please, [book an appointment](https://www.steadybit.com/book-demo) to scope your PoC before continuing to evaluate the on-prem solution.
@@ -11,16 +11,16 @@ This part of the documentation is only intended in the context of a supported Po
 If you just want to try out Steadybit, we recommend you [sign up for our SaaS platform](https://signup.steadybit.com).
 {% endhint %}
 
-This guide helps you with the initial installation and deployment of our Steadybit platform on-premise on Minikube with an NGINX ingress. It is explicitly of use for spaces where you just want to try out the platform and can't take advantage of our Software as a Service (SaaS) platform. After completing this getting started, continue by [setting up Steadybit](../install-agent/).
+This guide helps you with the initial installation and deployment of our Steadybit platform on-premise on minikube with an NGINX ingress. It is explicitly of use for spaces where you just want to try out the platform and can't take advantage of our Software as a Service (SaaS) platform. After completing this getting started, continue by [setting up Steadybit](../install-agent/).
 
 Installing and deploying the Steadybit platform on your machine is simple:
 
 * [Step 0 - Check Prerequisites](minikube.md#step-0-check-prerequisites)
 * [Step 1 - Get your keys](minikube.md#step-1-get-your-keys)
-* [Step 2 - Install Minikube](minikube.md#step-2-install-minikube)
+* [Step 2 - Install minikube](minikube.md#step-2-install-minikube)
 * [Step 3 - Deploy Platform](minikube.md#step-3-deploy-platform-on-minikube)
 
-## Step 0 - Check Prerequisites
+## Step 0 - Check prerequisites
 
 Before continuing, make sure that access to the following URLs via HTTPS (443) is possible from your location of installation:
 
@@ -41,9 +41,9 @@ Get in touch with us, and we will provide you with an on-prem license key and an
 
 The agent key is also used to authenticate against our Docker registry `docker.steadybit.io` hosting the platform images. The username is `_` and the password is the agent key. The Helm chart used below automatically creates the Kubernetes image pull secret from your agent key, so no manual `docker login` is required.
 
-## Step 2 - Install Minikube
+## Step 2 - Install minikube
 
-First, install Minikube on your system by following the [Minikube get-started guide](https://minikube.sigs.k8s.io/docs/start).
+First, install minikube on your system by following the [minikube get-started guide](https://minikube.sigs.k8s.io/docs/start).
 
 Start the cluster and enable the ingress resource:
 
@@ -58,7 +58,7 @@ Verify that the ingress is running:
 kubectl get pods -n ingress-nginx
 ```
 
-## Step 3 - Deploy Platform on Minikube
+## Step 3 - Deploy platform on minikube
 
 Add repo and update contents:
 

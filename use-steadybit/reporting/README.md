@@ -13,7 +13,7 @@ You can filter the reports along different dimensions (e.g. service, team, envir
 
 All charts can be downloaded as CSV, PNG or PDF.
 
-## Service Risk
+## Service risk
 
 The **Service Risk** reports answer questions like how risky are services on average, how are they distributed across risk levels, and which reliability categories are driving the risk.
 [Learn more about Steadybit's service risk](../services/README.md#risk).
@@ -30,14 +30,14 @@ You can filter Service Risk reports by:
 
 This lets you focus on services tagged, for example, with `Tier 0 - Mission Critical`, and drill down on [reliability categories](../../install-and-configure/manage-service-profiles/README.md#categories) like 'Scalability'.
 
-### Average Risk Over Time
+### Average risk over time
 
 Track the rolling average risk across your services.
 Useful as a single-pane health number to share with stakeholders or to spot regressions when new services are onboarded or a service profile changes.
 
 ![Average service risk over time](service-risk-average.png)
 
-### Risk Distribution
+### Risk distribution
 
 See how many of your services fall into the low, medium and high risk levels.
 An easy way to show stakeholders the value of your reliability work, as services trend towards the lower risk levels.
@@ -45,7 +45,7 @@ An easy way to show stakeholders the value of your reliability work, as services
 
 ![Example distribution of services by risk level](service-risk-distribution.png)
 
-### Risk by Category
+### Risk by category
 
 Break down the average risk per reliability category (e.g. Redundancy, Scalability, Dependencies) merged globally across all service profiles.
 Use this to identify which dimensions of reliability need the most investment across your services — independent of which service profile a service uses.
@@ -53,7 +53,7 @@ Use this to identify which dimensions of reliability need the most investment ac
 
 ![Example risk by category](service-risk-category.png)
 
-## Experiment Runs
+## Experiment runs
 
 The Experiment Runs report gives you an overview of all experiment runs that have been executed — including their outcomes, what triggered them, and how they move between completed and failed over time.
 Use it to make experiment activity visible across teams and to spot when chaos coverage starts to drift.
@@ -65,13 +65,13 @@ You can filter the reports by the following criteria:
 * Environments
 * Services
 
-### Number of Runs
+### Number of runs
 
 Find out how many experiments your teams have run in total.
 
 ![Example number of experiment runs](experiment-runs-number.png)
 
-### Attack Types
+### Attack types
 
 Identify which attacks your teams have used most frequently.
 
@@ -89,19 +89,19 @@ Drill down into the experiment runs by the result and compare the numbers of com
 
 ![Example experiment run result](experiment-runs-results.png)
 
-### Result (Completed vs. Failed)
+### Result (completed vs. failed)
 
 Compare the proportion of completed experiment runs to failed ones to see how often experiments surface an issue.
 
 ![Example experiment run completed vs. failed](experiment-runs-completed-failed.png)
 
-### Issues Discovered
+### Issues discovered
 
 Identify how many experiment runs turned from completed to failed. We count experiment failures that were immediately preceded by a completed experiment run.
 
 ![Example experiment run discovering issues](experiment-runs-issues-discovered.png)
 
-### Issues Fixed
+### Issues fixed
 
 Identify how many experiment runs turned from failed to completed. We count completed experiment runs that were immediately preceded by a failed one.
 
@@ -118,19 +118,19 @@ You can filter the report by the following criteria:
 * Teams
 * Environments
 
-### Number of Experiments
+### Number of experiments
 
 Find out how many experiments your teams have designed in total.
 
 ![Example number of experiments](experiments-number.png)
 
-### Creation Channel
+### Creation channel
 
 Identify which channel your teams use most to create an experiment: UI, API, or CLI.
 
 ![Example of experiment creation channels](experiments-creation-channel.png)
 
-### Creation Method
+### Creation method
 
 Identify which method your teams use most to create an experiment: from scratch, from a template, or from advice.
 

@@ -2,9 +2,9 @@
 
 Steadybit is highly flexible, and you can seamlessly integrate it into your use cases and processes. For this, we offer various integration points that you can build upon.
 
-## Integration Points
+## Integration points
 
-### Command-Line Interface (CLI)
+### Command-line interface (CLI)
 
 The CLI is ideal for running experiments and checking advice in your Continuous Integration/Continuous Delivery (CI/CD) pipeline, and for keeping experiments, templates, schedules, services, and the platform's configuration as files in Git. Under the hood, it uses the platform's [API](./#api). It is a single binary for Linux, macOS, and Windows, also available as a container image and a GitHub Action, so it works with any CI/CD tool. [Learn more about the CLI](cli.md).
 
@@ -16,11 +16,11 @@ The platform's API lets you perform programmatically every action that can be do
 
 The platform offers integrations via webhooks to get notified of events. We differentiate between a custom webhook, which can listen to events to integrate with external systems, and a preflight webhook, which can allow/disallow the starting of experiment runs. Learn more about [custom webhooks](webhooks/custom-webhooks.md) and [preflight webhooks](webhooks/preflight-webhooks.md).
 
-### Extension Kits
+### Extension kits
 
 Extension Kits allow you to extend the Chaos Engineering capabilities by adding support for additional technologies or proprietary applications. For instance, to support a custom attack, check, load test, or observability integration, you need to implement [DiscoveryKit](extensions/extension-kits.md#discoverykit) and [ActionKit](extensions/extension-kits.md#actionkit). [EventKit](extensions/extension-kits.md#eventkit) is perfect when you want to react to experiment events, and [PreflightKit](extensions/extension-kits.md#preflightkit) is perfect whenever you want to have control over starting an experiment run. Last but not least, [AdviceKit](extensions/extension-kits.md#advicekit) allows you to ease your rollout by checking organization-specific best practices. [Learn more about Extension Kits](extensions/extension-kits.md).
 
-## IP Ranges
+## IP ranges
 
 If your environment restricts outbound or inbound traffic to/from Steadybit (for example, via a firewall or security group), you can allowlist the following fixed CIDR range for our SaaS platform:
 
@@ -37,7 +37,7 @@ This single range covers:
 
 This section highlights some key differentiators. Don't hesitate to reach out to us if you would like to discuss your integration use case.
 
-### Webhooks vs. Extension Kits
+### Webhooks vs. extension kits
 
 |                                                           | Sender   | Interaction Type | Back-channel | Preventing experiment runs | Stop running Experiments | Listening to experiment lifecycle | Changing Properties |
 | --------------------------------------------------------- | -------- | ---------------- | ------------ | :------------------------: | :----------------------: | :-------------------------------: | :-----------------: |

@@ -1,8 +1,8 @@
 ---
-title: Install On-Prem Platform
+title: Install on-prem platform
 ---
 
-# Install On-Prem Platform
+# Install on-prem platform
 
 {% hint style="info" %}
 This part of the documentation is only intended in the context of a supported PoC (Proof of Concept) together with the Steadybit team. Please, [book an appointment](https://www.steadybit.com/book-demo) to scope your PoC before continuing to evaluate the on-prem solution.
@@ -20,7 +20,7 @@ Installing and deploying the Steadybit platform on your servers is simple:
 
 If you need help, please [reach out to us](https://www.steadybit.com/contact).
 
-## Step 0 - Check Prerequisites
+## Step 0 - Check prerequisites
 
 Before continuing, make sure that access to the following URLs via HTTPS (443) is possible from your location of installation:
 
@@ -53,7 +53,7 @@ Get in touch with us, and we will provide you with an on-prem license key and an
 
 The agent key is also used to authenticate against our Docker registry `docker.steadybit.io` hosting the platform images. The username is `_` and the password is the agent key.
 
-## Step 2 - Deploy Platform
+## Step 2 - Deploy platform
 
 It is our goal to make the installation as easy as possible for you, that's why we recommend using our Helm chart that takes a lot of the work out of it and only requires a few parameters from you. If you are not familiar with Helm and would like to learn more about it, check out [Helm's quickstart guide](https://helm.sh/docs/intro/quickstart/).
 
@@ -99,7 +99,7 @@ Now you can set it up by connecting the first agents to it.
 
 We'll show you how to do that in [Install Agent and Extensions](../../quick-start/set-up-agents/), at step 1.
 
-### Production Use
+### Production use
 
 As mentioned above, this guide helped you set up a Steadybit platform quickly.
 
@@ -108,7 +108,7 @@ Before using Steadybit in production:
 * Configure your own Postgres database as [described here](advanced-configuration.md#database-configuration), and make sure the database user has the [required permissions](advanced-configuration.md#database-permissions).
 * Connect your internal authentication service, such as LDAP or an OIDC provider, as [described here](advanced-configuration.md#ldap-authentication). We strongly recommend this.
 
-### Advanced Configuration
+### Advanced configuration
 
 More configuration options can be found in [Advanced Configuration](advanced-configuration.md).
 

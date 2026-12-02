@@ -1,4 +1,4 @@
-# Query Language
+# Query language
 
 ## What is the Query Language?
 
@@ -11,7 +11,7 @@ You can write a query in two ways:
 
 The rest of this page is about the Query Language.
 
-## How to switch between the Query UI and the Query Language
+## How to switch between the query UI and the query language
 
 <figure><img src="../../.gitbook/assets/query-ui-and-language.png" alt=""><figcaption><p>The same query can be expressed with the Query UI on the left and the Query Language on the right</p></figcaption></figure>
 
@@ -21,7 +21,7 @@ The Query UI can only show queries that combine conditions with `AND`. A query l
 
 <figure><img src="../../.gitbook/assets/query-too-complex.png" alt=""><figcaption><p>Complex queries can only be edited in the Query language editor.</p></figcaption></figure>
 
-## Query Examples
+## Query examples
 
 ### Key-value comparison
 
@@ -117,7 +117,7 @@ COUNT(aws.zone) >= 2
 COUNT(k8s.pod.name) = 1
 ```
 
-### Expression Concatenation
+### Expression concatenation
 
 Simple expressions can be chained with AND & OR.
 
@@ -130,7 +130,7 @@ k8s.cluster-name="prod" OR k8s.cluster-name="staging"
 k8s.cluster-name="prod" AND host.hostname="ip-1-2-3-4"
 ```
 
-### Expression Negation
+### Expression negation
 
 You can negate a specific key-value expression using NOT.
 
@@ -147,7 +147,7 @@ Expression blocks can be encapsulated using parentheses.
 (k8s.cluster-name="prod" OR k8s.cluster-name="staging") AND aws.zone="eu-central-1b"
 ```
 
-### Quoting Special Characters
+### Quoting special characters
 
 Keys containing special characters like `:` and `/` need to be quoted to work properly.
 

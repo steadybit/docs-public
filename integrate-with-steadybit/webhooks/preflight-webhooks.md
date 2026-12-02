@@ -1,8 +1,8 @@
 ---
-title: Preflight Webhooks
+title: Preflight webhooks
 ---
 
-# Preflight Webhooks
+# Preflight webhooks
 
 {% hint style="info" %}
 Preflight webhooks are an enterprise feature. Please [reach out to us](https://steadybit.com/contact) if you want to get access.
@@ -26,7 +26,7 @@ A webhook has the following parameters to be specified:
 | **Team**   | If no team is specified, preflight checks will be performed for all teams. If you specify a team, preflight checks are only performed for that team.                                   |
 | **Events** | Right now, there is only one event here: `Execution preflight checks`, which is triggered before starting an experiment run.                                                           |
 
-## Experiment Runs
+## Experiment runs
 
 During the experiment run, you can see the triggered preflight webhooks. If a webhook fails, the experiment run fails, and no targets are attacked.
 
@@ -34,7 +34,7 @@ During the experiment run, you can see the triggered preflight webhooks. If a we
 
 ![Preflight Webhook Failure - Stopped Experiment Run](../../.gitbook/assets/prefligtRunStatusFail.png)
 
-## Developing Webhooks
+## Developing webhooks
 
 A webhook uses an HTTP POST request at an endpoint reachable from the Steadybit platform. The HTTP request sends a body with the content-type `application/json`. Our [OpenAPI specification](https://platform.steadybit.com/api/spec) describes the exact body in `WebhookPayload`.
 
@@ -42,7 +42,7 @@ The webhook must return an HTTP status 2xx to allow an experiment to run. The ex
 
 Optionally, you can return a `message` in the HTTP response to show why the experiment isn't allowed to start. The response body can be found in the [OpenAPI specification](https://platform.steadybit.com/api/spec) as `PreflightWebhookResponseAO`.
 
-### Lifecycle of Preflight Webhooks
+### Lifecycle of preflight webhooks
 
 A preflight webhook can be in one of the following lifecycle statuses, indicated in the experiment run:
 
@@ -187,7 +187,7 @@ curl --request POST \
 }'
 ```
 
-#### Response: Allow Run
+#### Response: Allow run
 
 The webhook must return an HTTP status 2xx to allow an experiment to run.
 
@@ -197,7 +197,7 @@ Optionally, you can return a `message` in the HTTP response to show details on w
 {"message":  "Jane Doe authorized this experiment because it runs in a permitted execution window."}
 ```
 
-#### Response: Disallow Run
+#### Response: Disallow run
 
 To disallow an experiment to run, the webhook must return an HTTP status code other than 2xx.
 
@@ -207,7 +207,7 @@ Optionally, you can return a `message` in the HTTP response to show why the expe
 {"message":  "Jane Doe rejected this experiment run because it needs to run in a permitted execution window."}
 ```
 
-#### Response: Property Modifications
+#### Response: Property modifications
 
 Preflight Webhooks can also modify properties of the experiment execution by returning `modifications` in the response body. Examples:
 
@@ -233,7 +233,7 @@ Currently, two modification types are supported:
 
 Properties need to be `editableInExecution` if inherited from the experiment design. You can learn more about properties [here](../../install-and-configure/manage-properties/).
 
-### Verify Webhook Requests
+### Verify webhook requests
 
 Once the webhook's optional secret is configured, you can verify that a call to the preflight webhook is legitimate by checking its signature. The body's signature is computed using `HMAC SHA-256` and sent as an `X-SB-Signature` HTTP header.
 

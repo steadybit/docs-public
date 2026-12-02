@@ -6,17 +6,17 @@ title: Teams
 
 Teams are the grouping element for multiple users. Each team consists of multiple users and has its own permissions for environments and attacks, allowing fine-grained access control for your experiments and services. Creating teams requires the `admin` permission. A team can also have owners, who manage the team and its members.
 
-## Default Team: Administrators
+## Default team: Administrators
 
 By default, one team is created called `Administrators` (key: `ADM`). It contains only the first user of Steadybit and has access to the [Global environment](../manage-environments/README.md).
 
-## Creating Teams
+## Creating teams
 
 In the create dialog, you first enter a **name** for the team. The name can be edited after creation by admins or team owners.
 
 You must enter a **key** for the team consisting of one to eight characters. The key cannot be changed after the creation. Each experiment belonging to this team is assigned an identifier with the team key as a prefix.
 
-## What Belongs to a Team
+## What belongs to a team
 
 Each experiment and each [service](../../use-steadybit/services/README.md) belongs to exactly one team:
 
@@ -40,7 +40,7 @@ You can think of it as the maximum blast radius this team can attack.
 
 Permissions are checked every time an experiment runs. If you remove an environment or an attack from a team, the team's experiments that use it can no longer run until you grant the permission again or change the experiment. An experiment never switches to another environment on its own, so removing a permission never changes what an experiment attacks. Adding or removing permissions doesn't modify existing experiments.
 
-## Managing Team Members
+## Managing team members
 
 Admins or team owners can add members to or remove members from the team, and assign them either the `member` or `owner` role.
 

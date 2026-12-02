@@ -1,4 +1,4 @@
-# Extension Kits
+# Extension kits
 
 Steadybit's Extension Kits allow you to extend the Chaos Engineering capabilities by adding support for additional technologies or proprietary applications. So, you only need to know about these kits if you are considering authoring a custom extension.
 

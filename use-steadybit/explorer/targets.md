@@ -1,11 +1,11 @@
 ---
-title: Explorer Targets
+title: Explorer targets
 navTitle: Targets
 ---
 
 # Targets
 
-## Table View
+## Table view
 
 The explorer target table gives you an overview of all targets to check, e.g., for completeness of targets or whether a newly installed extension discovers the appropriate target type. You can always see the full details of a target by clicking on it. Depending on your team's permissions, you can select the Global environment to see all discovered targets, or choose a specific environment to list only the targets you have access to.
 

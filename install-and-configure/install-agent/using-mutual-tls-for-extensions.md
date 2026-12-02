@@ -1,27 +1,27 @@
-# Using Mutual TLS for Extensions
+# Using mutual TLS for extensions
 
 For stronger security, the communication between the agent and extensions can be secured using mutual TLS.
 
 You need to configure a client certificate on the agent, which is used to communicate with the extensions, plus a server certificate and client CAs on the extension to verify that client certificate.
 
-## Configuring a Client Certificate for Agent
+## Configuring a client certificate for agent
 
 {% tabs %}
 {% tab title="Using Helm Chart" %}
-### Using a Secret
+### Using a secret
 
 In case the client certificate is stored in a secret, you can directly reference it:
 
 `agent.extensions.tls.clientCertificate.fromSecret=some-client-secret`
 
-### Using a Container Path
+### Using a container path
 
 If you put the client certificate into the container some other way, use this option to tell the agent where to find it:
 
 `agent.extensions.clientCertificate.path=/some/client.crt`\
 `agent.extensions.clientCertificate.key.path=/some/client.key`
 
-### Password Protected Private Keys
+### Password protected private keys
 
 In case the private key is password protected, you can specify it as well:
 
@@ -34,7 +34,7 @@ In case the private key is password protected, you can specify it as well:
 `agent.extensions.tls.clientCertificate.key.password.valueFrom.secretKeyRef.name=some-secret`\
 `agent.extensions.tls.clientCertificate.key.password.valueFrom.secretKeyRef.key=some-key`
 
-### Additional Certificate Authorities
+### Additional certificate authorities
 
 In case the extension uses custom CAs that are not known to the agent, you can add them as well:
 
@@ -54,18 +54,18 @@ If you put the extra CAs into the container another way, you can specify the pat
 {% endtab %}
 
 {% tab title="Using Environment Variables" %}
-### Client Certificate
+### Client certificate
 
 `STEADYBIT_AGENT_EXTENSIONS_CLIENT_CERT_CHAIN_FILE=/some/client.crt`\
 `STEADYBIT_AGENT_EXTENSIONS_CLIENT_CERT_KEY_FILE=/some/client.key`
 
-### Password Protected Private Keys
+### Password protected private keys
 
 In case the private key is password protected, you can specify it as well:
 
 `STEADYBIT_AGENT_EXTENSIONS_CLIENT_CERT_PASSWORD=password123`
 
-### Additional Certificate Authorities
+### Additional certificate authorities
 
 In case the extension uses a custom CA that is not known to the agent, you can add it as well.
 
@@ -81,7 +81,7 @@ If you have successfully configured the client certificate for the agent, the lo
 ```
 {% endcode %}
 
-## Requiring Client Certificates in Extensions
+## Requiring client certificates in extensions
 
 {% tabs %}
 {% tab title="Using Helm Chart" %}
@@ -89,7 +89,7 @@ The `steadybit-agent` Helm charts include all extensions provided by Steadybit u
 
 For the extension to require client certificates, you need to configure both the server certificate and allowed client certificates. If you only specify a server certificate, TLS is used, but client certificates are not mandatory.
 
-### Server Certificate
+### Server certificate
 
 **Using a Secret**
 
@@ -104,7 +104,7 @@ If you put the server certificate into the container some other way, use this op
 `extension-container.tls.server.certificate.path=/some/server.crt`\
 `extension-container.tls.server.certificate.key.path=/some/server.key`
 
-### Client Certificates
+### Client certificates
 
 **Using Secrets**
 
@@ -122,12 +122,12 @@ If you put the client certificates into the container some other way, use this o
 {% endtab %}
 
 {% tab title="Using Environment Variables" %}
-### Server Certificate
+### Server certificate
 
 `STEADYBIT_EXTENSION_TLS_SERVER_CERT=/some/server.crt`\
 `STEADYBIT_EXTENSION_TLS_SERVER_KEY=/some/server.key`
 
-### Client Certificates
+### Client certificates
 
 `STEADYBIT_EXTENSION_TLS_CLIENT_CAS=/some/client.crt,/some/clients/`
 {% endtab %}

@@ -16,7 +16,7 @@ The Steadybit Agent can be installed on **Amazon Elastic Container Service**.
 * You need to know the (private) Subnet-IDs where you want to place the agent and extension tasks.
 * The security group used by the EC2 instances needs to allow inbound traffic to `extension-host` and `extension-container` (ports 8085 and 8086), as they run as a daemon service using the host network.
 
-#### Step-By-Step Guide
+#### Step-by-step guide
 
 1. Copy the required files
 

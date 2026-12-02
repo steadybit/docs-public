@@ -4,7 +4,7 @@ Steadybit's hubs are the home for the chaos engineering community! They allow ev
 
 Steadybit's chaos engineering platform lets you connect to a hub to enable [importing experiment templates](../../install-and-configure/manage-experiment-templates/) or integrating [documentation of an action](../../use-steadybit/experiments/design.md#action-and-template-documentation).
 
-## Hub Connections
+## Hub connections
 
 Admins can manage connected hubs in the platform's settings. By default, the platform connects to our [Reliability Hub](https://hub.steadybit.com/).
 
@@ -12,7 +12,7 @@ Admins can manage connected hubs in the platform's settings. By default, the pla
 On-premise platform installations connect to a bundled local copy of our Reliability Hub's content. Thus, air-gapped environments are supported even when reading data from the hub connection.
 {% endhint %}
 
-### Connect New Hubs
+### Connect new hubs
 
 Steadybit supports connecting your own hub to the platform. An administrator can manage hub connections via `Settings` → `Hubs`. To add a hub, you need to specify the URL to the hub's index.json (see section [hub convention](./#hub-convention)).
 
@@ -20,17 +20,17 @@ Steadybit supports connecting your own hub to the platform. An administrator can
 
 Once you've added your hub, you can [import templates from the hub easily](../../install-and-configure/manage-experiment-templates/) and view documentation of actions integrated into the experiment editor.
 
-### Disconnect Hub
+### Disconnect hub
 
 When you disconnect a connected hub, you can decide to remove imported templates. Experiments created from a template are never deleted when you disconnect a hub.
 
 ![Platform - disconnect hub](../../.gitbook/assets/hub-disconnect.png)
 
-## Host Your Own Hub
+## Host your own hub
 
 You can host your own hub to share content within your organization instead of with the public community. This is especially beneficial when you have developed a proprietary extension or need to share organization-specific templates. So far, we only support hosting a private hub's database and connecting it to the platform. We do not yet support hosting a white-labeled hub UI.
 
-### Hub Convention
+### Hub convention
 
 To host your own hub, you have to serve a JSON-based endpoint via HTTP with a last-modified Unix timestamp (`lastChange`) and path references to templates and action documentation (see below). The platform only updates the referenced content when the Unix timestamp (`lastChange`) has changed.
 
@@ -50,11 +50,11 @@ To host your own hub, you have to serve a JSON-based endpoint via HTTP with a la
 
 You can check out the `index.json` and all referenced content of [Steadybit's Reliability Hub](https://hub.steadybit.com/) in our [open-source GitHub repository](https://github.com/steadybit/reliability-hub-db/blob/main/index.json).
 
-#### Experiment Templates
+#### Experiment templates
 
 Experiment templates that can be [imported into your platform](../../install-and-configure/manage-experiment-templates/) are listed in the `templates` section, and reference the [exported templates](../../install-and-configure/manage-experiment-templates/#export-templates-as-files) from your platform.
 
-#### Action Documentation
+#### Action documentation
 
 The [documentation of an action](../../use-steadybit/experiments/design.md#action-and-template-documentation) references a `description.yml` with the following format:
 

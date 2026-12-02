@@ -54,7 +54,7 @@ sudo mv steadybit /usr/local/bin/
 
 Download [steadybit_windows_amd64.zip](https://github.com/steadybit/cli/releases/latest/download/steadybit_windows_amd64.zip) (x64) or [steadybit_windows_arm64.zip](https://github.com/steadybit/cli/releases/latest/download/steadybit_windows_arm64.zip) (Arm) and put `steadybit.exe` in a folder on your `PATH`.
 
-### Other Ways
+### Other ways
 
 * **Container image**: `steadybit/cli`, for example `docker run --rm -e STEADYBIT_TOKEN steadybit/cli experiment run -k ADM-1 --yes`
 * **GitHub Actions**: `uses: steadybit/cli@v6` installs the CLI on the runner.

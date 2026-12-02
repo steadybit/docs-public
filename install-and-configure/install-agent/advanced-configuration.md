@@ -1,4 +1,4 @@
-# Configuration Options
+# Configuration options
 
 There are plenty of options for the agent that can be controlled using Environment variables.
 

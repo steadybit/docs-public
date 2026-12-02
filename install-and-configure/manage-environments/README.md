@@ -1,18 +1,18 @@
 ---
-title: Manage Environments
+title: Manage environments
 ---
 
-# Manage Environments
+# Manage environments
 
 No one knows your system better than you, so you should be the one who structures the discovered targets.
 
 Each environment should combine a stage (like development, QA, or production) with the part of your system a team is responsible for (like a "bounded context" in domain-driven design).
 
-## Default Environment: Global
+## Default environment: Global
 
 By default, your system contains one environment called `Global`. It contains **every** target that Steadybit has discovered. Using Global to get started is fine while you are trying Steadybit out, but it is dangerous in the long run, so you should create your own environments.
 
-## Define your own Environment
+## Define your own environment
 
 To create or change an environment go to `/settings/environments` and choose to either add an environment or edit an existing one. An environment consists of a
 
@@ -22,7 +22,7 @@ To create or change an environment go to `/settings/environments` and choose to 
 
 The environment editor has two tabs: **Scope** for the name, teams, and environment scope, and **Variables** for the environment's [variables](#environment-variables).
 
-### Define Environment Scope
+### Define environment scope
 
 The environment scope is a query over the [discovery data](../../concepts/discovery/) that decides which targets belong to the environment. It describes the targets by their attributes rather than listing them one by one, so the environment keeps up with your system: a new pod in the team's namespace joins automatically, and a target that no longer matches leaves. Experiments in the environment can only ever attack targets inside its scope, which makes the scope the safety boundary for every team using the environment.
 
@@ -37,7 +37,7 @@ Finally, don't forget to assign the environment to a team and give it a meaningf
 
 ![Create a new environment](../../.gitbook/assets/new_environment.png)
 
-#### Example Scopes
+#### Example scopes
 
 A good environment scope always answers two questions: **which stage** (e.g. staging or production) and **which part of the infrastructure** the team is responsible for. Typically, you'll create one environment per team and stage, using the same query for the team's part and changing only the stage.
 
@@ -88,15 +88,15 @@ OR host.hostname~"shop-stg-"
 
 Queries like this can only be edited with the Query Language, not the Query UI. Check every `OR` branch for the stage: a branch without one, e.g. `host.hostname~"shop-"`, would pull production targets into a staging environment.
 
-### Use Environments
+### Use environments
 
 Once the environments are defined and assigned to teams, you can make use of them when e.g. [designing an experiment](../../use-steadybit/experiments/).
 
-## Environment Variables
+## Environment variables
 
 With an environment often come variables that are useful in an experiment associated with the provided environment (e.g., the name of the Kubernetes cluster, the HTTP base path of a load-balanced ingress, or the AWS account). You can manage environment variables to define those and use them consistently across all your experiments referencing the environment. Each variable can hold a fixed value or a [dynamic value](../../use-steadybit/experiments/variables.md#value-settings) that is resolved from your infrastructure when an experiment run starts. You can [learn more in the experiment's variable section](../../use-steadybit/experiments/variables.md).
 
-### Edit Environment Variables
+### Edit environment variables
 
 Administrators edit an environment's variables in the **Variables** tab of the environment editor. You can already add them while creating an environment, so it is ready to use right away. Changes apply when you save the environment. Before changed or deleted variables are saved, Steadybit asks you to confirm, since every experiment using them will run with the new values and may become invalid. Adding new variables doesn't ask, as no experiment uses them yet.
 

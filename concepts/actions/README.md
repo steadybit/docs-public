@@ -10,7 +10,7 @@ An action is always coming from a Steadybit extension and is submitted via the S
 If you haven't installed any extensions, only one action is available: a simple wait action.
 {% endhint %}
 
-## Kinds of Actions
+## Kinds of actions
 
 The following sections will explain the supported kinds of actions in more detail.
 
@@ -39,13 +39,13 @@ You can incorporate various checks into your experiments. Some examples:
 
 Most checks will immediately abort the experiment run and mark it as _failed_. You can learn about all supported checks within our [Reliability Hub](https://hub.steadybit.com/actions?kind=check).
 
-### Load Tests
+### Load tests
 
 Load tests, within the chaos engineering experiment context, are helpful to introduce a baseline of expected traffic on your system – primarily when operating in non-production environments. Without any load on the system, some effects of attacks may not be observable, e.g., your observability solution might not identify problems for end-users because there were no end-users.
 
 You can learn about all supported load tests within our [Reliability Hub](https://hub.steadybit.com/actions?kind=load_test).
 
-## Supported Actions
+## Supported actions
 
 Check out our [Reliability Hub](https://hub.steadybit.com/actions) to learn about actions you can leverage with Steadybit.
 

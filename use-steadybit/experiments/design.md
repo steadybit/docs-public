@@ -2,7 +2,7 @@
 
 To start and eventually run a Chaos Engineering experiment, you first need to design it. That includes defining, e.g., where to run it (environment), what actions to perform (attacks, checks, load tests), and what should be attacked (targets).
 
-## Basic Elements
+## Basic elements
 
 An experiment generally consists of the following elements:
 
@@ -23,7 +23,7 @@ The team influences the experiment in the following aspects:
 2. **Run/Edit Permissions:** Only team members are allowed to edit or run an experiment.
 3. **Environment and Action Permissions:** A team's permission determines which environments (a set of targets or infrastructure components you can attack) and actions are eligible for an experiment.
 
-## Create New Experiment
+## Create new experiment
 
 In general, you have three options to get started:
 
@@ -33,7 +33,7 @@ In general, you have three options to get started:
 * **From template**: benefit from existing templates and adapt them to your context in a wizard
 * **Upload** a YAML- or JSON-based file containing an exported experiment
 
-### From Scratch
+### From scratch
 
 When creating an experiment from scratch, you land directly into our timeline-based experiment editor. If your team can access only one environment, it is selected automatically. Otherwise, you have to define which environment you want to experiment in. In addition, you can specify the experiment's name and hypothesis at any point you like.
 
@@ -43,19 +43,19 @@ After that, you can add all actions (attacks, checks, and load tests) to your ex
 
 Once you've dropped the action or selected it later, you can define its configuration on the right-hand side.
 
-#### Revealing a Step's Intention
+#### Revealing a step's intention
 
 When designing and running experiments as a team, it is a best practice to reveal every step's intention by renaming it. Click a step's label in the sidebar to rename it, so others can understand it at a glance.
 
 ![Create Experiment - Rename Steps in the Editor](../../.gitbook/assets/create-experiment-blank-step-label.png)
 
-#### Target Selection
+#### Target selection
 
 ![Create Experiment - Target Selection in the Editor](../../.gitbook/assets/create-experiment-blank-target-selection.png)
 
 You can now select the targets you want from your environment, via a target query referencing [discovered attributes](../../concepts/discovery/). Since these attribute values are always discovered live, some can change from one moment to the next. So, it is wise to choose stable attributes. Good examples are labels, namespaces, or symbolic names, whereas a unique identifier of a target (like the container ID) is usually a bad idea. When you run the experiment, these attributes are resolved into a concrete set of targets under attack. You can preview matching targets using the 'show targets' button next to the query.
 
-#### Limiting Targets via Blast Radius
+#### Limiting targets via blast radius
 
 Furthermore, you can randomly limit your targets, so that only a subset of your target selection is attacked rather than all of it at once. You can choose between the basic blast radius, a simple randomizer across all target selections, and the advanced blast radius, allowing you to group your targets on a given attribute hierarchically.
 
@@ -96,13 +96,13 @@ Steadybit rounds mathematically, so, for example, `20% of 2 targets` results in 
 
 In case you use a variable, template placeholder, or the API, you need to define the unit of the radius limit, like `50%` for percentage and `1#` for an absolute number.
 
-#### Action and Attack Settings
+#### Action and attack settings
 
 Depending on the action chosen, you can configure different settings for the step. For instance, the 'fill memory' attack lets you configure how much memory to fill, the 'stop container' attack lets you configure whether the termination is graceful, and the 'HTTP check' lets you configure the expected success rate.
 
 ![Action Settings Example of 'Stress CPU'](../../.gitbook/assets/create-experiment-blank-action-settings.png)
 
-##### Continue on Any Failures or Errors
+##### Continue on any failures or errors
 
 By default, a failed/errored step causes the entire experiment run to fail/error immediately. All steps have a configuration to continue an experiment run even when a failure or error occurred in the step's execution. Once activated, the step is still marked as a failure/error, but the experiment continues running and may still eventually end in `COMPLETED`. This is further described in the [experiment run state documentation](run.md#state-propagation).
 
@@ -110,7 +110,7 @@ Continue with these steps until you've designed your experiment. A reasonable ex
 
 ![Create Experiment - Example in the Editor](../../.gitbook/assets/create-experiment-blank-example.png)
 
-### From Template
+### From template
 
 A second option for creating a new experiment is using an existing template. This approach is best when you want to learn from others' experiences and apply them to your context via a step-by-step wizard. You can browse all available templates, or use our search to find one by the template's **tags**, by the **targets** or **actions** used in the experiment, or by free-text search.
 
@@ -135,11 +135,11 @@ Eventually, you end up in the experiment editor, where you can adjust the experi
 
 ![Create Experiment - Use Template: Further Steps](../../.gitbook/assets/create-experiment-template-wizard3.png)
 
-### Via File Upload
+### Via file upload
 
 The third option for creating a new experiment is to upload a YAML- or JSON-based experiment file. Once you've uploaded the file, the experiment is created in the defined team. Please note that when the experiment file references an explicit team and environment (e.g., `team: "ADM"` or `environment: "Online shop"`), they have to exist. If you want to be flexible, you can use the variable `{{teamKey}}` to apply it to the current team and `{{environmentName}}` to apply it to the team's first environment.
 
-## Action and Template Documentation
+## Action and template documentation
 
 Within the experiment editor, you can read the full documentation of an action or a template by clicking the individual step. It covers the exact details, the use cases, and all of the parameters.
 
@@ -147,6 +147,6 @@ Within the experiment editor, you can read the full documentation of an action o
 
 The documentation of a template is coming from the [experiment template's description](../../install-and-configure/manage-experiment-templates/#template-description). The documentation of an action is provided via the [Hub Connection](../../integrate-with-steadybit/hubs/), and can also be provided for your own custom actions.
 
-## Supported Actions
+## Supported actions
 
 Check out our [Reliability Hub](https://hub.steadybit.com/actions) to learn about actions you can leverage with Steadybit or learn more about the [concept of an action](../../concepts/actions/).

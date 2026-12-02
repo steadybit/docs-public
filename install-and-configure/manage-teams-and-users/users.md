@@ -6,7 +6,7 @@ title: Users
 
 This page describes user roles, how to invite users, and how external identity systems affect user management.
 
-## Role Types
+## Role types
 
 Users have two role types that determine access and permissions:
 
@@ -19,7 +19,7 @@ See [Permissions](permissions.md) for the functional differences between these r
 Users who are not members of any team do not count toward license limits.
 {% endhint %}
 
-## Inviting Users (SaaS only)
+## Inviting users (SaaS only)
 
 New users can be invited by email and directly assigned to teams and roles.
 When an invitation is accepted, the corresponding user is created and gains access to your Steadybit tenant.

@@ -1,15 +1,15 @@
 ---
-title: Share Experiment as Service Provided Experiment
+title: Share experiment as service provided experiment
 navTitle: Service Provided
 ---
 
-# Service Provided Experiment
+# Service provided experiment
 
 A service provided experiment is the strongest form of sharing in Steadybit: the experiment design lives in a single [experiment template](../templates/README.md) and is automatically rolled out, read-only, to every [service](../../../services/README.md) whose [service profile](../../../../install-and-configure/manage-service-profiles/README.md) references it.
 
 Use this when you want a reliability scenario — for example *Pod Redundancy* or *Loss of a Zone* — to be applied identically across many services, while keeping a single place to evolve the design.
 
-## How Sharing Works
+## How sharing works
 
 Three building blocks are involved:
 
@@ -20,7 +20,7 @@ Three building blocks are involved:
 When a service is linked to a profile, Steadybit instantiates each template in the profile on the fly, substituting the service's targets and validations.
 The result is a **provided experiment** that appears on the service detail page under *Provided Experiments*, ready to run without any manual design work.
 
-## Single Source of Truth
+## Single source of truth
 
 | Aspect              | Source of truth                                                                        |
 |---------------------|----------------------------------------------------------------------------------------|
@@ -46,7 +46,7 @@ There is no per-service copy to keep in sync — fix a step or tighten a check o
 
 This is what sets service provided experiments apart from [duplicating an experiment](../duplicate-experiment/README.md) or [instantiating a template](../templates/README.md) into an individual experiment, where the resulting design is detached and changes have to be re-applied manually.
 
-## Lifecycle Considerations
+## Lifecycle considerations
 
 Because provided experiments are derived rather than copied, removing the link between template, profile and service also removes the derived experiments:
 
@@ -58,7 +58,7 @@ Changing a service's profile deletes the provided experiments and runs that are 
 
 Plan template and profile changes accordingly, and prefer evolving an existing template over removing and re-adding it when you want to preserve run history.
 
-## When to Use This Approach
+## When to use this approach
 
 Service provided experiments are the right choice when:
 

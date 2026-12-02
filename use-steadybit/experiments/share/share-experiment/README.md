@@ -1,16 +1,16 @@
 ---
-title: Share Experiment Design With Another Team
+title: Share experiment design with another team
 navTitle: Share Experiment Design
 ---
 
-# Share Experiment Design
+# Share experiment design
 
 Sharing an experiment lets another team run an experiment owned by your team in your environment without creating a copy.
 The experiment design stays in the owning team and remains the single source of truth, while the team it is shared with can run it, schedule it and adjust [per-run custom properties](../../properties/README.md).
 
 Use this when another team should use a specific experiment as-is and the owning team must keep full control over the design.
 
-## How Sharing Works
+## How sharing works
 
 Two teams are involved:
 
@@ -19,7 +19,7 @@ Two teams are involved:
 
 A shared experiment is not duplicated. The receiving team sees the same instance as the owning team, just with restricted edit rights.
 
-## Single Source of Truth
+## Single source of truth
 
 | Aspect              | Source of truth                                                                         |
 |---------------------|-----------------------------------------------------------------------------------------|
@@ -41,7 +41,7 @@ A team that an experiment has been shared with can:
 The receiving team **cannot** edit the experiment design itself.
 Any change to the design has to be done by the owning team.
 
-## Share an Experiment
+## Share an experiment
 
 Open the experiment you want to share and select **Share with teams** in the experiment designer's context menu.
 Choose the team you want to share it with and confirm.
@@ -50,14 +50,14 @@ Choose the team you want to share it with and confirm.
 
 ![Experiment sharing](20-experiment-share.png)
 
-## Find Shared Experiments
+## Find shared experiments
 
 Experiments shared with your team appear in **Experiments** → **Shared Designs** and can be filtered based on the owning team.
 From there you can run, schedule, or override run properties just like for your own experiments.
 
 ![List of shared experiment designs](30-experiment-shared.png)
 
-## When to Use This Approach
+## When to use this approach
 
 Sharing an experiment design is the right choice when:
 

@@ -1,16 +1,16 @@
 ---
-title: Manage Experiment Templates
+title: Manage experiment templates
 ---
 
-# Manage Experiment Templates
+# Manage experiment templates
 
 Experiment templates allow you to easily share knowledge with the teams and make it easy for everyone to do and learn Chaos Engineering. You can create your own custom experiment templates or import existing ones from a Reliability Hub.
 
-## Permissions and Scope
+## Permissions and scope
 
 Only admin users can manage experiment templates and thus create, import, edit, or delete experiment templates. All experiment templates are scoped tenant-wide and automatically shared with all teams and users. Users can even create experiments from experiment templates containing actions they lack permission for (e.g., the template contains a `Shutdown host` attack for which the team lacks permission). However, before being able to run the experiment, they need to remove the action.
 
-## Create Templates
+## Create templates
 
 Create and edit a template via the `Platform's settings` → `Templates` section. Choose the Blank approach to start from scratch. Alternatively, you can upload a template from a file or create one from an existing experiment via `Save as Template`.
 
@@ -44,7 +44,7 @@ Templates can only reference defined property definitions.
 
 Learn more on [managing properties](../manage-properties/) and [using properties in experiments](../../use-steadybit/experiments/properties/).
 
-### Template Placeholder
+### Template placeholder
 
 ![Template's placeholder](../../.gitbook/assets/template-editor-placeholder.png)
 
@@ -54,7 +54,7 @@ A template placeholder defines occurrences where the exact value needs to be spe
 * **Placeholder Key**: defines all occurrences in the template that should be replaced later on (e.g., `[[aws_zone]]` or `[[k8s_deployment]]`)
 * **Placeholder Description**: shown when using the template, to help users understand the value. The description supports Markdown and can include, e.g., the intention of the placeholder and a question to ask for the value.
 
-### Template Description
+### Template description
 
 ![Template's description](../../.gitbook/assets/template-editor-description.png)
 
@@ -64,21 +64,21 @@ Describe your template to make it approachable for users. The template descripti
 * **Details**, which let you provide noteworthy context and describe, e.g., the overall intention of the template or when it is useful. The field supports Markdown.
 * **Tags** to structure your template by assigning it to new or existing tags.
 
-## Edit Templates
+## Edit templates
 
 You can edit a template and change all its content whenever needed. Please note that changes don't affect experiments created from a template.
 
-## Delete Templates
+## Delete templates
 
 After you delete a template, users can't create an experiment from it anymore. However, experiments previously created using that template are never deleted automatically. If you only want to prevent further use for a while, [hide the template](./#hide-templates) instead of deleting it.
 
-## Hide Templates
+## Hide templates
 
 ![Template list provide capability to hide templates](../../.gitbook/assets/template-hide.png)
 
 By default, all saved templates are discoverable when creating a new experiment from a template. However, you can hide a template to prevent users from using it. To hide a template, change the toggle in `Settings` → `Template` of a specific template. Experiments that have already been created from that template are not affected.
 
-## Export Templates as Files
+## Export templates as files
 
 Once you've saved your template, you can export it as a file from the template details modal in `Settings` → `Template`.
 
@@ -86,7 +86,7 @@ Once you've saved your template, you can export it as a file from the template d
 
 The saved file can be imported later on, either as a template or as an experiment (see [import templates](./#import-template-files)). In addition, you can version your template as a file and update it automatically using Steadybit APIs.
 
-## Import Template Files
+## Import template files
 
 You can upload a template file into your Steadybit platform either as a new template so that everyone can create an experiment from it (via `Settings` → `Template` → `Create Template`), or directly as an experiment by uploading it into the experiment creation flow (`Experiments` → `New Experiment`) and running through the template wizard. While the first option is only available to administrators, the second option is available to everyone.
 
@@ -94,11 +94,11 @@ You can upload a template file into your Steadybit platform either as a new temp
 When you export a template, the file contains a unique UUID of the template. Whenever you import the template again, and the UUID already exists, the existing template is overwritten.
 {% endhint %}
 
-## Share Templates
+## Share templates
 
 Instead of sharing template files directly, you can also use Steadybit's [hub connection](../../integrate-with-steadybit/hubs/) to share a template via connected hubs.
 
-### Import Templates from Hub
+### Import templates from hub
 
 The hub connection makes it super easy to benefit from the best practices of the Chaos Engineering community (e.g., via Steadybit's [Reliability Hub](https://hub.steadybit.com/)). Furthermore, if you're using Steadybit on-premise, you can easily keep multiple platforms in sync by using the hub connections via API.
 
@@ -112,7 +112,7 @@ Next, choose the templates you want to import. If your template is already impor
 
 In addition, we provide an API to automate template syncing with connected hubs, and you can also [host your own private hub](../../integrate-with-steadybit/hubs/#host-your-own-hub) to share templates within your organization.
 
-### Export Templates to Reliability Hub
+### Export templates to Reliability Hub
 
 We're always looking forward to your contribution to Steadybit's public [Reliability Hub](https://hub.steadybit.com/). Contributing is easy, just follow these steps:
 

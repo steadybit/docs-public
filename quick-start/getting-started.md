@@ -1,4 +1,4 @@
-# First Steps
+# First steps
 
 You are completely new to Steadybit? Excellent, this section is just right for you! Below you find useful instructions to make your start as smooth as possible.
 
@@ -7,7 +7,7 @@ You are completely new to Steadybit? Excellent, this section is just right for y
 {% hint style="info" %}
 Want to explore Steadybit without installing anything? Use the [built-in sample data](sample-data/README.md) to explore Steadybit.
 
-If you don't want to get started on your own system, you can also use the [sample application on Minikube or AWS EKS](deploy-example-application/README.md).
+If you don't want to get started on your own system, you can also use the [sample application on minikube or AWS EKS](deploy-example-application/README.md).
 {% endhint %}
 
 1. [Sign up for a new account](https://signup.steadybit.com/) for your own Steadybit tenant

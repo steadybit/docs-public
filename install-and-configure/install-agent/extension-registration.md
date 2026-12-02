@@ -1,4 +1,4 @@
-# Extension Registration
+# Extension registration
 
 ## Overview
 
@@ -9,7 +9,7 @@ Extensions need to be registered with the agent. There are multiple ways to do t
 * [Configuration Files](extension-registration.md#using-configuration-files) (default behavior when using Linux packages)
 * [Agent API](extension-registration.md#using-the-agent-api)
 
-### Kubernetes Auto Registration
+### Kubernetes auto registration
 
 The official Helm chart adds the [extension-auto-registration-kubernetes](https://github.com/steadybit/extension-auto-registration-kubernetes) sidecar to the agent pod. The sidecar looks for services and pods with the annotation `steadybit.com/extension-auto-registration` and registers them with the agent through the [Agent API](agent-api.md). Our extensions' Helm charts already add these annotations.
 
@@ -31,7 +31,7 @@ rules:
     verbs: [ "get", "list", "watch" ]
 ```
 
-#### Kubernetes Auto Registration fine-tuning
+#### Kubernetes auto registration fine-tuning
 
 If you want to fine-tune the auto registration, you can configure the mechanism to:
 
@@ -64,7 +64,7 @@ STEADYBIT_EXTENSION_NAMESPACE_FILTER=my-namespace
 {% endtab %}
 {% endtabs %}
 
-### Using Environment Variables
+### Using environment variables
 
 You can specify environment variables via `agent.env` files or directly via the command line.
 
@@ -106,7 +106,7 @@ You can also register extensions without specifying the type, e.g., `STEADYBIT_A
 {% endtab %}
 {% endtabs %}
 
-### Using Configuration Files
+### Using configuration files
 
 Linux package installations use this approach by default. The extensions' package installer writes configuration files to `/etc/steadybit/extensions.d/extension-*.yaml` which are read by the agent.
 
@@ -119,7 +119,7 @@ types:
   - DISCOVERY
 ```
 
-### Using the Agent API
+### Using the agent API
 
 You can also register extensions via the [Agent API](agent-api.md).
 

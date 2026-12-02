@@ -1,5 +1,5 @@
 ---
-title: Explorer Landscape
+title: Explorer landscape
 navTitle: Landscape
 ---
 
@@ -7,7 +7,7 @@ navTitle: Landscape
 
 The Landscape informs your Chaos Engineering journey by letting you analyze the discovered infrastructure components in more detail. You can navigate through potential targets to, for example, look for new experiments to approach a team with, or check whether other components may be affected by a reliability issue you have found.
 
-## Drill-Down Targets
+## Drill-down targets
 
 When using the Landscape, you have the following capabilities at hand to better understand discovered targets:
 
@@ -25,7 +25,7 @@ For every target or group of targets, you can view the discovered target types a
 
 ![Landscape to show targets grouped by type and target's attributes](../../.gitbook/assets/explorer-landscape-details.png)
 
-### Attribute Configuration
+### Attribute configuration
 
 For 'grouping by' an attribute, you can additionally configure:
 
@@ -45,12 +45,12 @@ Once you activate the 'Show Advice' in the sidebar, the targets are colored depe
 
 Learn more about [advice](advice.md) in the corresponding section.
 
-## Create Experiments
+## Create experiments
 
 Once you have identified a relevant group of targets for an experiment, you can click on that group and choose to use the target selection for an experiment. The Landscape provides the exact query so that you can copy it into an experiment design.
 
 ![Creating an experiment from the Landscape](../../.gitbook/assets/landscape-explorer-create-experiment.png)
 
-## Saved Views
+## Saved views
 
 A [saved view](README.md#saved-views) belongs to the whole Explorer and opens on the tab it was saved from. What the Landscape adds to it is the grouping, sizing, and coloring described above, so a view saved here reopens the map exactly as you left it.

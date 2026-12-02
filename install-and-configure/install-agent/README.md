@@ -1,4 +1,4 @@
-# Install Agent and Extensions
+# Install agent and extensions
 
 ## Overview
 
@@ -26,7 +26,7 @@ curl -sfL https://get.steadybit.com/env-check.sh | sh -s
 **Container image retention.** Steadybit publishes container images for the agent and extensions on `ghcr.io/steadybit/...` and retains each image for **1 year** after publication. Older images — including tagged releases — are pruned automatically. If you need to keep specific versions available beyond that window, mirror them into your own registry before they expire.
 {% endhint %}
 
-## Setup of Agents
+## Setup of agents
 
 We offer the following deployment options:
 

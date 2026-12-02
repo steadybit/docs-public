@@ -1,9 +1,9 @@
 ---
-title: OIDC Integration
+title: OIDC integration
 navTitle: OIDC Integration
 ---
 
-# OIDC Integration
+# OIDC integration
 
 The Steadybit Platform supports integration with OpenID Connect (OIDC) for centralized user management.
 This integration enables OIDC-based authentication and automatic team membership assignment.
@@ -48,7 +48,7 @@ The user has the type `user` (see [Permissions](../manage-teams-and-users/permis
 
 For detailed OIDC authentication configuration parameters, refer to [OpenID Connect Authentication](./advanced-configuration.md#openid-connect-authentication).
 
-## Provider Configuration
+## Provider configuration
 
 Some IdPs don't publish their provider configuration at a location derived from the issuer. IBM Security Verify Access, for example, serves it under a path per OIDC definition, while the issuer is the bare host. In that case, tell the platform where to find the endpoints in one of two ways.
 
@@ -63,7 +63,7 @@ STEADYBIT_AUTH_OAUTH2_DISCOVERY_URI=https://idp.example.com/sps/oauth/oauth20/me
 
 The document is fetched as-is, without appending a path. Its `issuer` must equal `STEADYBIT_AUTH_OAUTH2_ISSUER_URI`.
 
-### Explicit Endpoints
+### Explicit endpoints
 
 If the IdP doesn't serve a provider configuration at all, set the endpoints directly:
 
@@ -105,7 +105,7 @@ If the IdP returns team names in a claim called `mygroups`, configure:
 STEADYBIT_AUTH_OAUTH2_CLAIMS_TEAM_NAME_ATTRIBUTE_NAME=mygroups
 ```
 
-#### Team Key Pattern
+#### Team key pattern
 
 By default the team key is the first 16 characters of the claim value. If your group names share a long common prefix (for example `steadybit-team-platform` and `steadybit-team-payments`), the first 16 characters collide and both groups would map to the same team. Configure a regular expression whose first capture group selects the part of the group name that should become the team key:
 

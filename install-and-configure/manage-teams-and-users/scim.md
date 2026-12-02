@@ -1,9 +1,9 @@
 ---
-title: SCIM Provisioning
+title: SCIM provisioning
 navTitle: SCIM Provisioning
 ---
 
-# SCIM Provisioning
+# SCIM provisioning
 
 With SCIM (System for Cross-domain Identity Management), your identity provider manages who has access to Steadybit. It creates users when you assign them, keeps their name and email up to date, and removes their access when you unassign or deactivate them. Groups become Steadybit teams, and an admin group decides who gets the `admin` role.
 
@@ -15,9 +15,9 @@ Steadybit implements SCIM 2.0 (RFC 7643 and RFC 7644) and is tested with **Okta*
 - **Single sign-on on SaaS:** on Steadybit SaaS, your users must sign in through your identity provider. Steadybit sets up this connection for your tenant; ask your Steadybit contact. Steadybit accepts a SCIM token only after an admin has signed in through that connection once.
 - **Reachable from your identity provider (on-prem):** your identity provider must reach `https://<your platform host>/scim/v2` over HTTPS. Cloud identity providers such as Okta and Entra call it from the internet; if your installation is not reachable from there, use your identity provider's on-prem provisioning agent, e.g. the Microsoft Entra provisioning agent.
 
-## Set Up SCIM
+## Set up SCIM
 
-### Step 1 - Create the SCIM Token
+### Step 1 - Create the SCIM token
 
 Go to **Settings → SCIM** in Steadybit, create the SCIM token, and copy it right away; Steadybit shows it only once. There is one token per tenant. It belongs to the tenant, not to you, so it keeps working if your own account is removed. The page also shows the SCIM base URL:
 
@@ -30,7 +30,7 @@ Go to **Settings → SCIM** in Steadybit, create the SCIM token, and copy it rig
 Creating the token switches SCIM on. From then on, your identity provider manages the users it provisions, and some actions in Steadybit are locked for them — see [How Steadybit Behaves](#how-steadybit-behaves). Groups have no effect until you map them in step 3.
 {% endhint %}
 
-### Step 2 - Connect Your Identity Provider
+### Step 2 - Connect your identity provider
 
 #### Okta
 
@@ -66,7 +66,7 @@ In Entra, members of a group that is assigned to the application count as assign
 To provision only some of the users who can sign in, add a **scoping filter** to the user mapping, e.g. on `userPrincipalName`. Assigned users outside the filter can still sign in, but are not provisioned.
 {% endhint %}
 
-### Step 3 - Map Groups to Teams and Roles
+### Step 3 - Map groups to teams and roles
 
 Back on **Settings → SCIM**, decide what your identity provider's groups mean. Until you save these settings, every group your identity provider sends is stored without effect: it creates no team, and roles stay as you manage them in Steadybit.
 
@@ -83,7 +83,7 @@ How the team key is derived from a group name: Steadybit takes the pattern's fir
 
 ![Saving a team-key pattern lets you try it on a group name and see the resulting team key](../../.gitbook/assets/scim-group-mapping.png)
 
-## What Is Supported
+## What is supported
 
 | Area                 | Supported                                                                                                                                 |
 |----------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
@@ -94,7 +94,7 @@ How the team key is derived from a group name: Steadybit takes the pattern's fir
 | Authentication       | The tenant's SCIM token as a bearer token                                                                                                 |
 | Not supported        | Bulk operations, sorting, ETags, and password changes                                                                                     |
 
-## How Steadybit Behaves
+## How Steadybit behaves
 
 ### Users
 
@@ -132,15 +132,15 @@ Changing the team-key pattern maps only groups that are not mapped yet. A group 
 - **Your identity provider decides.** Steadybit applies role changes exactly as your identity provider sends them, even when they take the admin role from your tenant's last admin. Keep at least one person in your admin group.
 - **Saving the settings never leaves your tenant without an admin.** If a new group for Admin role assignment would take the admin role from every admin of your tenant, synced or not, Steadybit refuses to save it. You can make yourself a `user` this way, as long as another admin remains.
 
-### Single Sign-On and SCIM
+### Single sign-on and SCIM
 
 - **SCIM decides who has access, single sign-on how people sign in.** While SCIM is on, signing in no longer adds anyone to your tenant or changes their teams. Teams that sign-ins created from a groups claim stay as they are, unless a SCIM group maps to the same team key and takes them over; the members the sign-ins added then stay as members you manage in Steadybit.
 - **A sign-in has to find its provisioned user.** Steadybit looks the user up by user name first and by email second. Provision the user name people sign in with — the default mappings do (Okta: `userName`, Entra: `userPrincipalName`) — or make sure the email your identity provider provisions is exactly the one the sign-in sends, including upper and lower case. A sign-in that finds no provisioned user gets an account without access to your tenant.
 
-### Users and Teams Steadybit Manages
+### Users and teams Steadybit manages
 
 Users you invited before SCIM, and users your identity provider does not provision, stay as they are: you can still change their role or remove them. While SCIM is on, inviting new users is turned off, and users provisioned by SCIM can only be removed in your identity provider. The Users and Teams pages can be filtered by what manages an entry, and the SCIM page lists members that SCIM does not manage.
 
-### Switch SCIM Off
+### Switch SCIM off
 
 **Disable SCIM Provisioning** on the SCIM page deletes the SCIM token and switches SCIM off. Every team SCIM manages is handed back to Steadybit with its current members, and everyone keeps their current role. Your identity provider can no longer reach Steadybit. Creating a token again switches SCIM back on: the groups take their teams over again, and roles follow the admin group again.

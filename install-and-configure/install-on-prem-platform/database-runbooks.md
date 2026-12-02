@@ -1,9 +1,9 @@
 ---
-title: Database Runbooks
+title: Database runbooks
 navTitle: Database Runbooks
 ---
 
-# Database Runbooks
+# Database runbooks
 
 {% hint style="info" %}
 This page applies to **on-premise installations** of the Steadybit platform. It assumes you are running a PostgreSQL 15+ database that the platform connects to. See [Database Configuration](advanced-configuration.md#database-configuration) for connection settings.
@@ -20,7 +20,7 @@ In both cases, monitoring should give you advance warning — see [Monitoring th
 The queries below modify production data. Always run a `SELECT` first to confirm the scope, and take a backup before running `DELETE` or `pg_terminate_backend`. If you are unsure, [contact Steadybit support](https://www.steadybit.com/contact) before proceeding.
 {% endhint %}
 
-## Blocking Transactions
+## Blocking transactions
 
 **Symptom:** the `SteadybitHikariPoolCritical` alert fires, target updates from agents are not being processed, or the UI feels stuck on operations that read or write the `target` table.
 
@@ -75,7 +75,7 @@ SELECT pg_terminate_backend(<pid>);
 * Check the `Datasource connections` panel; `hikaricp_connections_active` should fall back to its baseline.
 * Confirm that the message queue lead time (`queue_lead_time`) starts decreasing.
 
-## Running Out of Disk Space
+## Running out of disk space
 
 **Symptom:** Postgres logs report `could not extend file` or `No space left on device`, or your storage monitoring is approaching the volume capacity.
 
@@ -140,7 +140,7 @@ If the database is still close to full after vacuuming, the safest fix is to inc
 
 Plan ahead by reviewing your [Machine Requirements](advanced-configuration.md#rds-machine-requirements) — at ~100 k targets we recommend at least 20 GB of database storage.
 
-## Preventive Maintenance
+## Preventive maintenance
 
 The platform performs automatic maintenance on a configurable schedule. The defaults are sensible for most installations; review them if you operate at scale or have observed bloat.
 
@@ -152,7 +152,7 @@ The platform performs automatic maintenance on a configurable schedule. The defa
 
 Combined with the alerts described in [Monitoring the Platform](monitoring.md), this is usually enough to keep the database healthy without manual intervention.
 
-## Related Pages
+## Related pages
 
 * [Monitoring the Platform](monitoring.md) — alerts that warn you before these situations become critical.
 * [Configuration Options › Database Configuration](advanced-configuration.md#database-configuration) — connection and maintenance settings.

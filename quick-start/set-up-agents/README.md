@@ -1,9 +1,9 @@
 ---
-title: Set Up Agents
+title: Set up agents
 navTitle: Set Up Agents
 ---
 
-# Install Agent and Extensions
+# Install agent and extensions
 
 This guide helps you with the initial setup of Steadybit by installing an agent and useful extensions.
 
@@ -14,7 +14,7 @@ In case something is not working out for you, [let us help you](https://www.stea
 * You have already signed up for an account [on our website](https://signup.steadybit.com/)
 * You are able to log in to the [Steadybit SaaS platform](https://platform.steadybit.com/)
 
-## Step 1 - Install Agent and Extensions
+## Step 1 - Install agent and extensions
 
 Our agent is the communication channel into your environment.
 The agent is connected to various extensions that continuously discover and deliver target data to the platform and help you create targeted experiments based on data that is always up-to-date.
@@ -32,7 +32,7 @@ Simply copy the script matching your technology and run it in the environment yo
 
 ![Steadybit Onboarding - Setup Scripts](set-up-agents-step1.png)
 
-> If you need a demo application to play around with, you can [deploy our Shopping Demo into a Minikube or AWS EKS cluster](../deploy-example-application/).
+> If you need a demo application to play around with, you can [deploy our Shopping Demo into a minikube or AWS EKS cluster](../deploy-example-application/).
 
 Once an agent is rolled out, it connects to the platform and appears at the bottom of the page.
 This may take a few minutes.
@@ -44,7 +44,7 @@ Now, the agent and extensions are busy discovering your system to give you an ov
 
 ![Steadybit Onboarding - System Discovery](set-up-agents-step2.png)
 
-## Step 3 - Install More Extensions (Optional)
+## Step 3 - Install more extensions (optional)
 
 Are you missing support for further technologies? That's why Steadybit supports extensions! Extensions enable you to make Steadybit your own – either by using an official or open source extension or by writing your own! Learn more about extensions in our [dedicated documentation](../../integrate-with-steadybit/extensions/).
 

@@ -10,7 +10,7 @@ Target discovery is always performed by a Steadybit extension. The discovered me
 If you haven't installed any extensions, you aren't seeing any targets and can't make use of Steadybit's Chaos Engineering platform.
 {% endhint %}
 
-## Supported Targets
+## Supported targets
 
 Check out our [Reliability Hub](https://hub.steadybit.com/targets) to learn about which targets are discovered by a Steadybit extension.
 
