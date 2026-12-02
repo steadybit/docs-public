@@ -59,7 +59,7 @@ Experiment badges always link to a single existing experiment. If you want to re
 
 <figure><img src="../../.gitbook/assets/badge-example-2.png" alt="Tag badge when multiple experiments with the chosen tag exist" width="200"><figcaption><p>Tag badge when multiple experiments with the chosen tag exist</p></figcaption></figure>
 
-To create a tag badge, navigate to the Steadybit dashboard and click on 'Create a Badge'.
+To create a tag badge, navigate to the Steadybit dashboard and click on 'Create a badge'.
 
 ![Steadybit Dashboard - Create a Badge](../../.gitbook/assets/tag-badge-1.png)
 

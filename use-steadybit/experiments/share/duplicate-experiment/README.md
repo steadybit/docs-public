@@ -14,8 +14,8 @@ Once you expect the design to be reused more widely across teams, consider the [
 
 Two artifacts are involved:
 
-* **Original Experiment** — the source of the duplicate. After duplication, it continues to live and evolve independently.
-* **Duplicated Experiment** — a new, independent experiment placed into a team and environment of your choice. Once created, it has no link back to the original.
+* **Original experiment** — the source of the duplicate. After duplication, it continues to live and evolve independently.
+* **Duplicated experiment** — a new, independent experiment placed into a team and environment of your choice. Once created, it has no link back to the original.
 
 Because the duplicate is a detached copy, design changes do not propagate in either direction.
 
@@ -31,7 +31,7 @@ For sharing where design changes should propagate, use [Service provided experim
 
 ## Duplicate via experiment list
 
-On the experiments overview page, every experiment row has a 3-dot menu. Choose **Duplicate Experiment**.
+On the experiments overview page, every experiment row has a 3-dot menu. Choose **Duplicate experiment**.
 
 ![Duplicate via Experiment List](duplicateViaList.png)
 

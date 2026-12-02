@@ -34,7 +34,7 @@ How SteadyBuddy is enabled depends on whether you use the Steadybit SaaS platfor
 For SaaS customers, SteadyBuddy is **off by default** and must be explicitly enabled by a tenant administrator.
 This is an opt-in step because chat and suggestions are processed by an external model provider (see [Data processing and privacy](#data-processing-and-privacy)).
 
-To enable SteadyBuddy, access it from the navigation or go to **Settings → Data & Access**.
+To enable SteadyBuddy, access it from the navigation or go to **Settings → Data & access**.
 Once enabled, every user within your tenant can start using SteadyBuddy.
 
 If you are not an administrator, ask one of your tenant admins to enable it for you.
@@ -114,7 +114,7 @@ SteadyBuddy asks clarifying questions when needed, then shows an experiment draf
 ![SteadyBuddy chat showing an experiment draft and the question whether to save it](chat-create-experiment.png)
 
 - **Yes, save it** adds the experiment to your team. SteadyBuddy then offers to run it.
-- **Decline** saves nothing. **Open Experiment Draft** and **Run Experiment** let you still review the draft in the editor or run it yourself.
+- **Decline** saves nothing. **Open experiment draft** and **Run experiment** let you still review the draft in the editor or run it yourself.
 
 To run an existing experiment, name it — for example *"Run ADM-20"* — and confirm.
 The chat shows the run with a stop button and, if it fails, offers to [analyze it](#analyze-an-experiment-run).

@@ -18,13 +18,13 @@ The first step is to think about the scenario you want to test. Good sources of 
 
 In our case, we want to identify how our shopping demo behaves when one of the product backend services is unavailable. We can simply use one of the existing templates to create this experiment step-by-step.
 
-In the Steadybit platform, go to 'Experiments' → 'New Experiment' → 'From Template' and search for a template with the tag `Shopping Demo Quick Start`.
+In the Steadybit platform, go to 'Experiments' → 'New experiment' → 'From template' and search for a template with the tag `Shopping Demo Quick Start`.
 
 ![Run Experiment - Step 1: Use Template](../../.gitbook/assets/run-experiment-step-1.png)
 
-You can see the overall experiment structure in the template details or continue this tutorial by choosing 'Use This Template'.
+You can see the overall experiment structure in the template details or continue this tutorial by choosing 'Use this template'.
 
-> If this experiment template is missing from your Steadybit platform, you can [download the resulting experiment here](experiment.json) and import it via 'Experiments' → 'New Experiment' → 'Upload'. Continue to [Step 3 - Experiment design](./#step-3-experiment-design). In the future, the template will also be available in your tenant.
+> If this experiment template is missing from your Steadybit platform, you can [download the resulting experiment here](experiment.json) and import it via 'Experiments' → 'New experiment' → 'Upload'. Continue to [Step 3 - Experiment design](./#step-3-experiment-design). In the future, the template will also be available in your tenant.
 
 ## Step 2 - Define experiment
 
@@ -54,7 +54,7 @@ In the next step, we specify the expected HTTP success rate. Since the shop's la
 
 The last step is to define the recovery time. How long do we expect it to take until all pods of `hot-deals` start up again and are ready to serve traffic? In our example, we expect 60 seconds to be sufficient.
 
-Finalize the template's wizard by clicking 'Create Experiment'.
+Finalize the template's wizard by clicking 'Create experiment'.
 
 ## Step 3 - Experiment design
 
@@ -66,7 +66,7 @@ Our experiment was already designed by using the template, so we can save and ru
 
 ## Step 4 - Run experiment
 
-When hitting the 'Run Experiment'-button you see the Steadybit run view. As soon as the agent has connected, the experiment starts to validate the HTTP endpoint `/products` and the number of ready pods for the deployment `hot-deals`. When isolating the deployment's containers, we start noticing faults in the HTTP responses as `hot-deals`' products can't be requested anymore. This is undesirable as there are other products of `fashion-bestseller` and `toys-bestseller` which could have been shown on the shop's landing page. You can improve this behavior by adding appropriate fallbacks or scaling the services.
+When hitting the 'Run experiment' button you see the Steadybit run view. As soon as the agent has connected, the experiment starts to validate the HTTP endpoint `/products` and the number of ready pods for the deployment `hot-deals`. When isolating the deployment's containers, we start noticing faults in the HTTP responses as `hot-deals`' products can't be requested anymore. This is undesirable as there are other products of `fashion-bestseller` and `toys-bestseller` which could have been shown on the shop's landing page. You can improve this behavior by adding appropriate fallbacks or scaling the services.
 
 ![Run Experiment - Experiment Run View](../../.gitbook/assets/run-experiment-step-6.png)
 

@@ -12,7 +12,7 @@ The Landscape informs your chaos engineering journey by letting you analyze the 
 When using the Landscape, you have the following capabilities at hand to better understand discovered targets:
 
 * **Environment** to define the maximum set of targets you would like to explore
-* **Filter targets via Query** to include targets you are interested in and exclude all targets that do not match
+* **Filter targets via query** to include targets you are interested in and exclude all targets that do not match
 * **Group by** to group targets by an attribute value and bring them next to each other. You can nest subgroups as deeply as you like.
 * **Size by** to size targets according to how many distinct values one of their attributes has
 * **Color by** to highlight and differentiate attribute values
@@ -39,7 +39,7 @@ Buckets are also available in the attribute configuration of 'color by'.
 
 ## Advice
 
-Once you activate the 'Show Advice' in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
+Once you activate the 'Show advice' in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
 
 ![Explorer Landscape showing you targets and advice](../../.gitbook/assets/advice-explorer-landscape.png)
 

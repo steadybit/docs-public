@@ -18,7 +18,7 @@ When the configuration dialog opens, you can manage multiple experiment schedule
 
 ### One-time schedule
 
-The configuration is straightforward if you decide to run it once. Just select a date and time in the future and save the schedule. Please keep the "Activate Schedule" toggle enabled. Otherwise, the schedule will be ignored and not run.
+The configuration is straightforward if you decide to run it once. Just select a date and time in the future and save the schedule. Please keep the "Activate schedule" toggle enabled. Otherwise, the schedule will be ignored and not run.
 
 ![Scheduling Experiments just once](../../../.gitbook/assets/create-experiment-schedule-once.png)
 
@@ -52,7 +52,7 @@ If the experiment is making use of an [environment, service, or experiment varia
 
 Two toggles decide what a schedule does when it is due while experiments are already running:
 
-* **Run Experiments in parallel**: run even when another experiment is running.
+* **Run experiments in parallel**: run even when another experiment is running.
 * **Run while this experiment is running**: run even when a run of this same experiment is still in progress. Both runs may attack the same targets, so it is off by default.
 
 A scheduled run held back by either is recorded as a canceled run, with the reason on its page.

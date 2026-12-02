@@ -14,8 +14,8 @@ Use this when you want a proven scenario to be a **starting point** that other t
 
 Two artifacts are involved:
 
-* **Experiment Template** — the shared, reusable design. It can declare placeholders and environment variables so that team-specific values are filled in at instantiation time.
-* **Instantiated Experiment** — a concrete experiment created from the template. Once instantiated, it is a regular experiment owned by the instantiating team.
+* **Experiment template** — the shared, reusable design. It can declare placeholders and environment variables so that team-specific values are filled in at instantiation time.
+* **Instantiated experiment** — a concrete experiment created from the template. Once instantiated, it is a regular experiment owned by the instantiating team.
 
 Templates are tenant-wide: every team can see the catalog and instantiate any template into their own team and environment.
 
@@ -39,7 +39,7 @@ See [Permissions](../../../../install-and-configure/manage-teams-and-users/permi
 
 ## Save experiment as template
 
-Open the experiment you want to share and select **Save as Template** in the save-split button.
+Open the experiment you want to share and select **Save as template** in the save-split button.
 
 ![Experiment Editor - Save as Template](experiment-save-as-template.png)
 

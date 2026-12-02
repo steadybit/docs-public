@@ -7,18 +7,18 @@ navTitle: Service provided
 
 A service provided experiment is the strongest form of sharing in Steadybit: the experiment design lives in a single [experiment template](../templates/README.md) and is automatically rolled out, read-only, to every [service](../../../services/README.md) whose [service profile](../../../../install-and-configure/manage-service-profiles/README.md) references it.
 
-Use this when you want a reliability scenario — for example *Pod Redundancy* or *Loss of a Zone* — to be applied identically across many services, while keeping a single place to evolve the design.
+Use this when you want a reliability scenario — for example *Pod redundancy* or *Loss of a zone* — to be applied identically across many services, while keeping a single place to evolve the design.
 
 ## How sharing works
 
 Three building blocks are involved:
 
-* **Experiment Template** — the canonical experiment design. It is authored once and contains placeholders such as `[[SERVICE]]` that are filled in per service.
-* **Service Profile** — groups multiple experiment templates into categories (e.g. Scalability, Redundancy, Dependencies) and defines which templates a service is expected to fulfill.
+* **Experiment template** — the canonical experiment design. It is authored once and contains placeholders such as `[[SERVICE]]` that are filled in per service.
+* **Service profile** — groups multiple experiment templates into categories (e.g. Scalability, Redundancy, Dependencies) and defines which templates a service is expected to fulfill.
 * **Service** — links to exactly one service profile and contributes its target scope and validations.
 
 When a service is linked to a profile, Steadybit instantiates each template in the profile on the fly, substituting the service's targets and validations.
-The result is a **provided experiment** that appears on the service detail page under *Provided Experiments*, ready to run without any manual design work.
+The result is a **provided experiment** that appears on the service detail page under *Provided experiments*, ready to run without any manual design work.
 
 ## Single source of truth
 

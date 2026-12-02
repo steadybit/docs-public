@@ -8,7 +8,7 @@ You must be able to access the following URLs via HTTPS (443) on your target env
 
 * https://platform.steadybit.com (Platform)
 * https://steadybit.github.io (Kubernetes Helm repository)
-* https://ghcr.io and https://github.com (Container Images)
+* https://ghcr.io and https://github.com (Container images)
 
 ## Supported architectures
 

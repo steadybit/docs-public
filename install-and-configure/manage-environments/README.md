@@ -18,7 +18,7 @@ To create or change an environment go to `/settings/environments` and choose to 
 
 * **Name**: A meaningful name helps you find the environment later (e.g. "Onlineshop DEV" or "Contract Management PROD").
 * **Team**: To use an environment for running an experiment, you need to assign a team to it. You can do this from the environment side (`/settings/environments`) as well as from the team side (`/settings/teams`). This restricts a team's users to certain environments, and therefore to certain targets.
-* **Environment Scope**: The environment scope defines targets belonging to an environment by using our [discovery data](../../concepts/discovery/). This is the upper limit of targets that can be attacked when running an experiment in a certain environment.
+* **Environment scope**: The environment scope defines targets belonging to an environment by using our [discovery data](../../concepts/discovery/). This is the upper limit of targets that can be attacked when running an experiment in a certain environment.
 
 The environment editor has two tabs: **Scope** for the name, teams, and environment scope, and **Variables** for the environment's [variables](#environment-variables).
 
@@ -29,7 +29,7 @@ The environment scope is a query over the [discovery data](../../concepts/discov
 You can write the scope in two ways:
 
 * **Query UI** (default): pick keys and values from dropdowns. All conditions are combined with `AND`, which is enough for simple scopes like one namespace in one cluster.
-* **Query Language**: write the query as text, with auto-completion for keys and values. On top of what the Query UI offers, it supports `OR`, `NOT`, parentheses, partial and case-insensitive matches, lists of values, presence checks, and comments. As soon as a scope spans more than one part of your system — like the combined example below — you need the Query Language.
+* **Query language**: write the query as text, with auto-completion for keys and values. On top of what the Query UI offers, it supports `OR`, `NOT`, parentheses, partial and case-insensitive matches, lists of values, presence checks, and comments. As soon as a scope spans more than one part of your system — like the combined example below — you need the query language.
 
 For the full syntax, see the [query language documentation](../../concepts/query-language/).
 
@@ -100,6 +100,6 @@ With an environment often come variables that are useful in an experiment associ
 
 Administrators edit an environment's variables in the **Variables** tab of the environment editor. You can already add them while creating an environment, so it is ready to use right away. Changes apply when you save the environment. Before changed or deleted variables are saved, Steadybit asks you to confirm, since every experiment using them will run with the new values and may become invalid. Adding new variables doesn't ask, as no experiment uses them yet.
 
-Members of a team the environment is assigned to can edit its variables too, without an administrator — for example, to keep a shared URL up to date. In the environments list, they open an environment's variables via the `fx` icon or the environment's name, and save their changes with **Save Variables**. They can't change the environment's scope or teams.
+Members of a team the environment is assigned to can edit its variables too, without an administrator — for example, to keep a shared URL up to date. In the environments list, they open an environment's variables via the `fx` icon or the environment's name, and save their changes with **Save variables**. They can't change the environment's scope or teams.
 
 ![Environment variables in the Variables tab of the environment editor](../../.gitbook/assets/variable-environment.png)

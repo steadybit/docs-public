@@ -31,7 +31,7 @@ Properties copied from the experiment design to a run cannot be removed later.
 
 A property assignment configuration consists of the following fields:
 
-* **Property Definition Key**: The referenced property definition assigned to the experiment design or run.
+* **Property definition key**: The referenced property definition assigned to the experiment design or run.
 * **Mandatory**: A checkbox indicating whether a value is required or not. If checked, the property must be filled in before the experiment can be run.
 * **Allow editing the value in the experiment run**: A checkbox indicating whether the property can be edited at run-level. If checked, the property can be edited in the run details page.
 

@@ -19,9 +19,9 @@ An experiment generally consists of the following elements:
 
 The team influences the experiment in the following aspects:
 
-1. **Short Handle:** Each experiment gets a unique key with a team prefix (e.g., `SRE-23`), which is used, e.g., to trigger an experiment via the [API](../../integrate-with-steadybit/api/api.md).
-2. **Run/Edit Permissions:** Only team members are allowed to edit or run an experiment.
-3. **Environment and Action Permissions:** A team's permission determines which environments (a set of targets or infrastructure components you can attack) and actions are eligible for an experiment.
+1. **Short handle:** Each experiment gets a unique key with a team prefix (e.g., `SRE-23`), which is used, e.g., to trigger an experiment via the [API](../../integrate-with-steadybit/api/api.md).
+2. **Run/edit permissions:** Only team members are allowed to edit or run an experiment.
+3. **Environment and action permissions:** A team's permission determines which environments (a set of targets or infrastructure components you can attack) and actions are eligible for an experiment.
 
 ## Create new experiment
 
@@ -59,13 +59,13 @@ You can now select the targets you want from your environment, via a target quer
 
 Furthermore, you can randomly limit your targets, so that only a subset of your target selection is attacked rather than all of it at once. You can choose between the basic blast radius, a simple randomizer across all target selections, and the advanced blast radius, allowing you to group your targets on a given attribute hierarchically.
 
-**Basic Blast Radius**
+**Basic blast radius**
 
 The basic blast radius simply randomizes all selected targets and limits the subset by a percentage or a fixed number. The total number of attacked targets is shown at the top of the sidebar.
 
 ![Create Experiment - Limiting Targets in the Editor via Basic Blast Radius](../../.gitbook/assets/create-experiment-blank-limit-targets-basic-blast-radius.png)
 
-**Advanced Blast Radius**
+**Advanced blast radius**
 
 The advanced blast radius allows you to hierarchically group your targets on a given attribute and attack only a subset of the groups. This is perfect whenever you need to add context to the randomization to express a more realistic blast radius.
 
