@@ -16,7 +16,7 @@ You can open the scheduling configuration dialog in the platform either in the e
 
 When the configuration dialog opens, you can manage multiple experiment schedules. Each schedule can run the experiment just once or repeatedly in the future.
 
-### One-Time Schedule
+### One-time schedule
 
 The configuration is straightforward if you decide to run it once. Just select a date and time in the future and save the schedule. Please keep the "Activate Schedule" toggle enabled. Otherwise, the schedule will be ignored and not run.
 
@@ -26,7 +26,7 @@ The configuration is straightforward if you decide to run it once. Just select a
 The date and time selections are done in the user’s configured timezone.
 {% endhint %}
 
-### Recurring Schedule
+### Recurring schedule
 
 Experiments can be scheduled to run repeatedly (like every hour or every Friday morning). To do so, you have to configure a cron-like expression.
 
@@ -36,17 +36,30 @@ Experiments can be scheduled to run repeatedly (like every hour or every Friday 
 **Just so you know**, we are using the [Quartz cron trigger syntax](http://www.quartz-scheduler.org/documentation/quartz-2.3.0/tutorials/crontrigger.html). The Quartz cron expression is evaluated in the user’s configured timezone. The currently configured timezone will also be shown for the next experiment run.
 {% endhint %}
 
-### Schedules Overview
+### Schedules overview
 
 In the experiment list section on the left-hand side, you can find a quick overview of all configured schedules. Here you can see when each schedule will next be triggered, and enable, disable or delete it.
 
 ![Scheduled Experiment overview](../../../.gitbook/assets/experiment-schedule-overview.png)
 
-### Experiment Variable Overrides
+### Experiment variable overrides
 
 If the experiment is making use of an [environment, service, or experiment variable](../variables.md), you can override them in the schedule. As in the experiment editor, the experiment is validated when you enter unsupported values (e.g. entering "name" into a duration variable). Schedule variables override the environment, service and experiment values for every run triggered by this schedule.
 
 ![Experiment Schedule override](../../../.gitbook/assets/experiment-schedule-overrides.png)
+
+### Run in parallel
+
+Two toggles decide what a schedule does when it is due while experiments are already running:
+
+* **Run Experiments in parallel**: run even when another experiment is running.
+* **Run while this experiment is running**: run even when a run of this same experiment is still in progress. Both runs may attack the same targets, so it is off by default.
+
+A scheduled run held back by either is recorded as a canceled run, with the reason on its page.
+
+![Schedule toggles to run in parallel with other experiments and while the experiment itself is running](../../../.gitbook/assets/experiment-schedule-run-again.png)
+
+Via the API, these are the schedule's `allowParallel` and `allowRunningAgain` fields.
 
 ## Scheduling via API
 

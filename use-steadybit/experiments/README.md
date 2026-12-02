@@ -8,10 +8,10 @@ Once designed, you can [run the experiment](run.md) directly and see everything 
 
 - [Design](design.md)
 - [Run](run.md)
-- [Run History](run-history.md)
+- [Run history](run-history.md)
 - [Schedule](schedule/README.md)
 - [Variables](variables.md)
 - [Properties](properties/)
-- [Emergency Stop](emergencyStop.md)
+- [Emergency stop](emergencyStop.md)
 - [Share](share/README.md)
-- [OpenTelemetry Integration](opentelemetry-integration/)
+- [OpenTelemetry integration](opentelemetry-integration/)

@@ -9,9 +9,37 @@ Once your [experiment is fully designed](./), you can use the `Run` button to ex
 
 Otherwise, you'll get an error message and the experiment is not started.
 
-## Run View
+## Stop a run
 
-As soon as the experiment starts, the platform automatically switches over to the run view. The first step of the platform is to establish the connection to the matching agents. In addition, a running experiment is indicated by the run icon in the top right.
+While the experiment runs, the `Run Experiment` button in the experiment editor turns into a `Stop` button. With one run in progress, it shows the remaining time and stops the run with a click.
+
+![Stop button with the remaining time of the run in progress](../../.gitbook/assets/run-experiment-stop-single-run.png)
+
+With several runs in progress, it shows how many there are and opens a list of them, where you stop one run or all of them.
+
+![Stop button listing two runs in progress, each with its own stop, and Stop all](../../.gitbook/assets/run-experiment-stop-several-runs.png)
+
+Each run's page also has a `Stop run` button next to the run's state. To stop every running experiment at once, use the [emergency stop](emergencyStop.md).
+
+In the experiment list and on service cards, the round button of a running experiment stops its run. With several runs in progress, it shows how many there are and opens the same list.
+
+![Experiment list with a running experiment's stop button showing two runs in progress](../../.gitbook/assets/experiment-list-runs-in-progress.png)
+
+## Run an experiment again
+
+You can start another run of an experiment while a run of it is still in progress, for example with a [variables override](variables.md#run) or another environment. Open the menu of the `Stop` button and choose **Run experiment again**, or **Run again with variables override** or **Run again with sample values** for the [run-scoped options](variables.md#run-with-sample-values). Choosing one starts the run right away; if another experiment is running, you are asked whether to run in parallel, as for any run.
+
+![Stop button menu offering Run experiment again, Run again with variables override, and Run again with sample values](../../.gitbook/assets/run-experiment-run-again-menu.png)
+
+{% hint style="warning" %}
+Runs of the same experiment attack the same targets. Start another run only when that is what you want to test.
+{% endhint %}
+
+A [schedule](schedule/README.md#run-in-parallel) starts a run while the experiment is still running only when it is configured to. Through the [API](../../integrate-with-steadybit/api/api.md#example-run-an-experiment-again), a request for a running experiment returns the run in progress unless it asks to run again.
+
+## Run view
+
+As soon as the experiment starts, the platform automatically switches over to the run view. The first step of the platform is to establish the connection to the matching agents. In addition, a running experiment is indicated by the `Stop` button in the top right (see [Stop a run](run.md#stop-a-run)).
 
 ![Experiment Run View](../../.gitbook/assets/run-experiment.png)
 
@@ -27,7 +55,7 @@ The run view itself consists of the following elements.
 * **Monitoring Events**: In case your admin has installed a monitoring extension into Steadybit (see [monitoring extensions in Reliability Hub](https://hub.steadybit.com/extensions?tags=Monitoring)) you can see occurring events and alerts of your setup directly in the run view.
 * **Run Analysis**: If [SteadyBuddy](../steadybuddy/README.md) is enabled, a failed or errored run offers to explain itself — verdict, root cause, a judgment on your hypothesis, and a recommendation. See [analyze an experiment run](../steadybuddy/README.md#analyze-an-experiment-run).
 
-### Run Modal
+### Run modal
 
 You can click on each experiment step in the 'run timeline'- or 'run status'-widgets to get more details. The modal allows you to see the actions' configuration, the exact timing and affected targets (e.g., containers attacked by the blackhole-attack).
 
@@ -37,7 +65,7 @@ The run modal also details more information whenever a step — and thus the exp
 
 ![Experiment Run Modal - Failed Step](../../.gitbook/assets/run-experiment-modal-failed.png)
 
-#### Advanced Blast Radius
+#### Advanced blast radius
 
 Whenever you have used the [advanced blast radius](design.md#limiting-targets-via-blast-radius), you can see the picked values at the top of the run modal.
 
@@ -53,7 +81,7 @@ An experiment run has states at three different levels:
 
 The state from a lower level is propagated to the upper level, as described [below](run.md#state-propagation).
 
-### Experiment Run
+### Experiment run
 
 An experiment run is in one of the following states:
 
@@ -85,7 +113,7 @@ Every step that is executed as part of an experiment run is in one of the follow
 | FAILED    | The step failed because of a failed check, such as an _HTTP Check_ that did not reach the required success rate, or because it had no matching targets anymore.                                                                                                    |
 | ERRORED   | The step's action errored due to some technical reasons, such as `I/O error on POST request: Connection refused` or `Agent disconnected unexpectedly`.                                                                                                             |
 
-### Target Execution
+### Target execution
 
 For every step, there are one or more target executions. The actual number depends on the number of targets selected in the experiment design and the nature of the step. The target executions are listed as 'selected targets' in the [run modal](run.md#run-modal).
 
@@ -102,13 +130,13 @@ Each target execution is in one of the following states:
 | FAILED    | The action performed on the selected target noticed a deviation in the check, such as an _HTTP Check_ that did not reach the required success rate.                                                                                                                                   |
 | ERRORED   | The action performed on the selected target errored due to some technical reasons, such as `I/O error on POST request: Connection refused` or `Agent disconnected unexpectedly`.                                                                                                      |
 
-### State Propagation
+### State propagation
 
 The different levels of states (**experiment run**, **step**, **target execution**) can be propagated to higher levels (e.g., state `FAILED` at target execution level is propagated to step being `FAILED` and experiment run being `FAILED`). They also change the states of adjacent instances at the same level (e.g., a `FAILED` step causes subsequent steps to be `SKIPPED`) and at the level below (e.g., for a `SKIPPED` step, all target executions are `SKIPPED` as well).
 
 A step and its target executions therefore always agree on whether anything was actually executed: a step is only `CANCELED` if at least one of its target executions was `RUNNING`. If none of them ever started, the step and all of its target executions are `SKIPPED` — even if the action had already been sent to the agents.
 
-#### Example: State Propagation
+#### Example: State propagation
 
 The following example shows the state propagation in action:
 
@@ -122,7 +150,7 @@ The following example shows the state propagation in action:
 6. Steps already performed **(4)** beforehand don't change their state (i.e., `COMPLETED`).
 7. The experiment will stop immediately in the state `FAILED` **(5)**.
 
-#### Example: Continue on Any Failures / Errors
+#### Example: Continue on any failures / errors
 
 In some cases, state propagation is not desirable. Especially when running an experiment that attacks a large number of targets, single targets becoming unavailable may be expected and shouldn't cause the experiment to stop immediately. For these cases, you can configure a step to [continue on any failures or errors](design.md#continue-on-any-failures-or-errors) in the experiment design.
 

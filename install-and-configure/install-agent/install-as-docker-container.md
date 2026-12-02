@@ -1,6 +1,6 @@
 # Install using Docker Compose
 
-This method will install the Steadybit Agent on your machine using Docker Compose. It will run the agent as well as the [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http), [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), and [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host).
+This method will install the Steadybit agent on your machine using Docker Compose. It will run the agent as well as the [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http), [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), and [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host).
 
 ## Prerequisites
 
@@ -10,7 +10,7 @@ To install the agent, you must be able to access the following URLs via HTTPS (4
 * https://get.steadybit.com (Setup Scripts)
 * https://ghcr.io and https://github.com (Container Images)
 
-## Supported Platforms:
+## Supported platforms:
 
 * Linux (needs the Docker and Docker Compose plugin installed)
 * Windows (using Docker Desktop using the WSL2 engine)
@@ -24,7 +24,7 @@ The agent and extension images are multi-architecture, so they run on x86-64 and
 **Windows Subsystem for Linux:** With the default kernel you won't be able to execute network attacks.
 {% endhint %}
 
-## Agent Installation
+## Agent installation
 
 To deploy the agent to Docker, you can copy the installation script from the [setup page](https://platform.steadybit.com/settings/agents/setup) in the SaaS platform.
 
@@ -47,9 +47,9 @@ chmod a+x agent.sh
 In case you don't want to deploy to Docker directly using the script or you need to modify it, you can use the `config` command to print the Docker Compose configuration and apply it yourself.
 {% endhint %}
 
-### Configure HTTP Proxy Server
+### Configure HTTP proxy server
 
-The Steadybit Agent uses HTTP and WebSockets to communicate with the platform. To simplify the agent deployment, consider allowing direct communication to our platform.
+The Steadybit agent uses HTTP and WebSockets to communicate with the platform. To simplify the agent deployment, consider allowing direct communication to our platform.
 
 If a single entry into and out of your network is required, you can configure the agent to use an HTTP proxy. Export the following environment variables before running the script or edit the Docker Compose configuration printed by the `config` command.
 
@@ -62,6 +62,6 @@ export STEADYBIT_AGENT_PROXY_PASSWORD="<password of the proxy (if needed)>"
 ./agent.sh --key <agent-key> <command>
 ```
 
-## Additional Extensions
+## Additional extensions
 
 To use additional extensions (e.g. [extension-jvm](https://hub.steadybit.com/extension/com.steadybit.extension_jvm) for attacking Java applications), you need to edit the Docker Compose file generated using the `config` command: Add the extension as an additional service in the Docker Compose file and register it via environment variables to the agent. See [extension installation](../../integrate-with-steadybit/extensions/extension-installation.md) to learn more about extension registration.

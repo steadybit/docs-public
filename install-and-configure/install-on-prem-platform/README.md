@@ -1,8 +1,8 @@
 ---
-title: Install On-Prem Platform
+title: Install on-prem platform
 ---
 
-# Install On-Prem Platform
+# Install on-prem platform
 
 {% hint style="info" %}
 This part of the documentation is only intended in the context of a supported PoC (Proof of Concept) together with the Steadybit team. Please, [book an appointment](https://www.steadybit.com/book-demo) to scope your PoC before continuing to evaluate the on-prem solution.
@@ -14,13 +14,13 @@ This guide helps you with the initial installation and deployment of our Steadyb
 
 Installing and deploying the Steadybit platform on your servers is simple:
 
-* [Step 0 - Check Prerequisites](./#step-0-check-prerequisites)
+* [Step 0 - Check prerequisites](./#step-0-check-prerequisites)
 * [Step 1 - Get your keys](./#step-1-get-your-keys)
-* [Step 2 - Deploy Platform](./#step-2-deploy-platform)
+* [Step 2 - Deploy platform](./#step-2-deploy-platform)
 
 If you need help, please [reach out to us](https://www.steadybit.com/contact).
 
-## Step 0 - Check Prerequisites
+## Step 0 - Check prerequisites
 
 Before continuing, make sure that access to the following URLs via HTTPS (443) is possible from your location of installation:
 
@@ -34,15 +34,17 @@ The platform itself exposes the following ports:
 * Port `8080`: Application port for UI/API/agents
 * Port `7878`: WebSocket port for agents
 
+Each platform instance needs at least 2 vCPUs and 4 GB of memory; with more than 100k targets, plan for 4 vCPUs and 8 GB. See [Machine requirements](advanced-configuration.md#machine-requirements).
+
 ### Database
 
-The platform needs a PostgreSQL 15 database. For a quick evaluation, the Helm chart can deploy one for you (see [Step 2](./#step-2-deploy-platform)); for production use, bring your own PostgreSQL instance. In that case prepare the following before the first start:
+The platform needs a **PostgreSQL 15** database with at least **2 vCPUs**, **8 GiB of memory**, and **10 GB of disk**; with around 100k targets, plan for 4 vCPUs (see [RDS machine requirements](advanced-configuration.md#rds-machine-requirements)). For a quick evaluation, the Helm chart can deploy one for you (see [Step 2](./#step-2-deploy-platform)); for production use, bring your own PostgreSQL instance. In that case prepare the following before the first start:
 
 * An empty database (e.g. `steadybitdb`) and an application user for the platform. The user does **not** need to be a superuser, but it must be allowed to `CONNECT` to and `CREATE` schemas in that database: the platform creates the schemas `steadybit` and `sb_onprem` on startup and owns all objects inside them.
 * The PostgreSQL extensions `pg_trgm` and `btree_gin` in the `public` schema. Both are trusted extensions, so the platform installs missing ones itself if the user has `CREATE` on schema `public`; alternatively, install them beforehand. No superuser is required at any point.
 * Database and platform clocks in sync.
 
-The exact `GRANT` and `CREATE EXTENSION` statements are listed under [Database Permissions](advanced-configuration.md#database-permissions).
+The exact `GRANT` and `CREATE EXTENSION` statements are listed under [Database permissions](advanced-configuration.md#database-permissions).
 
 ## Step 1 - Get your keys
 
@@ -51,7 +53,7 @@ Get in touch with us, and we will provide you with an on-prem license key and an
 
 The agent key is also used to authenticate against our Docker registry `docker.steadybit.io` hosting the platform images. The username is `_` and the password is the agent key.
 
-## Step 2 - Deploy Platform
+## Step 2 - Deploy platform
 
 It is our goal to make the installation as easy as possible for you, that's why we recommend using our Helm chart that takes a lot of the work out of it and only requires a few parameters from you. If you are not familiar with Helm and would like to learn more about it, check out [Helm's quickstart guide](https://helm.sh/docs/intro/quickstart/).
 
@@ -95,9 +97,9 @@ Done, the platform is running. The default login for the on-prem platform is
 
 Now you can set it up by connecting the first agents to it.
 
-We'll show you how to do that in [Install Agent and Extensions](../../quick-start/set-up-agents/), at step 1.
+We'll show you how to do that in [Install agent and extensions](../../quick-start/set-up-agents/), at step 1.
 
-### Production Use
+### Production use
 
 As mentioned above, this guide helped you set up a Steadybit platform quickly.
 
@@ -106,9 +108,9 @@ Before using Steadybit in production:
 * Configure your own Postgres database as [described here](advanced-configuration.md#database-configuration), and make sure the database user has the [required permissions](advanced-configuration.md#database-permissions).
 * Connect your internal authentication service, such as LDAP or an OIDC provider, as [described here](advanced-configuration.md#ldap-authentication). We strongly recommend this.
 
-### Advanced Configuration
+### Advanced configuration
 
-More configuration options can be found in [Advanced Configuration](advanced-configuration.md).
+More configuration options can be found in [Advanced configuration](advanced-configuration.md).
 
 ### Troubleshooting
 

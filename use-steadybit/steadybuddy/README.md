@@ -9,7 +9,7 @@ Instead of clicking through the experiment editor, you can describe what you wan
 
 ![SteadyBuddy chat overview with experiment suggestions](landing-page-suggestions.png)
 
-## How SteadyBuddy Works
+## How SteadyBuddy works
 
 SteadyBuddy acts **on your behalf** and only sees what you are allowed to see.
 Every question, suggestion, and experiment draft is scoped to:
@@ -17,22 +17,22 @@ Every question, suggestion, and experiment draft is scoped to:
 - **Your team** — only the actions, environments, and targets available to your currently selected team are used as context.
 - **Your permissions** — SteadyBuddy reads the same data you can read in the UI/API. It cannot surface targets, environments, or runs you have no access to.
 
-{% hint style="warning" %}
-**SteadyBuddy never performs destructive operations on its own.**
-Today, it performs **read-only** operations: it reads your actions, environments, targets, advice, and experiment runs to answer questions and to draft experiments.
-It does not create, modify, or delete anything without an explicit, human-initiated action — for example, you clicking a button in the UI.
+SteadyBuddy reads your actions, environments, targets, advice, and experiment runs to answer questions and to draft experiments.
+It can also **save experiments and run them** for you.
 
-As the assistant gains the ability to take more actions on your behalf, we will add additional safeguards around potentially destructive operations.
+{% hint style="warning" %}
+**SteadyBuddy asks before it changes anything**, unless you turn on [auto mode](#approve-or-let-steadybuddy-act-on-its-own) for a conversation.
+Either way, it can only save and run what you are allowed to.
 {% endhint %}
 
-## Availability and Setup
+## Availability and setup
 
 How SteadyBuddy is enabled depends on whether you use the Steadybit SaaS platform or run Steadybit on-prem.
 
-### SaaS — Opt In
+### SaaS — Opt in
 
 For SaaS customers, SteadyBuddy is **off by default** and must be explicitly enabled by a tenant administrator.
-This is an opt-in step because chat and suggestions are processed by an external model provider (see [Data Processing and Privacy](#data-processing-and-privacy)).
+This is an opt-in step because chat and suggestions are processed by an external model provider (see [Data processing and privacy](#data-processing-and-privacy)).
 
 To enable SteadyBuddy, access it from the navigation or go to **Settings → Data & Access**.
 Once enabled, every user within your tenant can start using SteadyBuddy.
@@ -41,14 +41,14 @@ If you are not an administrator, ask one of your tenant admins to enable it for 
 
 ![SaaS opt-in to enable SteadyBuddy](opt-in.png)
 
-### On-Prem — Configure a Provider
+### On-prem — Configure a provider
 
 For self-hosted (on-prem) installations, there is no separate opt-in: SteadyBuddy is available once you configure a model provider in the platform's environment variables and the AI capability is part of your license.
 On-prem deployments run against your own AI provider.
 
 See [configuration options / AI](../../install-and-configure/install-on-prem-platform/advanced-configuration.md#steadybuddy) for the provider, model, and retention settings.
 
-## Where to Use SteadyBuddy
+## Where to use SteadyBuddy
 
 There are two ways to talk to SteadyBuddy:
 
@@ -69,7 +69,7 @@ With a context in place you can just ask *"Why did this fail?"* without naming t
 
 ![SteadyBuddy sidebar generating experiment suggestions for a service](sidebar-service-suggestions.png)
 
-## Data Processing and Privacy
+## Data processing and privacy
 
 SteadyBuddy only sends the context needed to answer your request.
 Depending on what you do, this can include: your typed messages, the names and metadata of actions and environments available to your team, target type and attribute summaries for the selected environment, reliability advice, and experiment run results.
@@ -86,9 +86,9 @@ No data ever leaves your infrastructure — neither to a Steadybit-hosted servic
 Chat history is retained for a limited time (30 days by default), and you can [delete any individual chat](#work-with-your-chat-history) at any time.
 On-prem, retention periods are [configurable](../../install-and-configure/install-on-prem-platform/advanced-configuration.md#steadybuddy).
 
-## What You Can Do
+## What you can do
 
-### Get Experiment Suggestions
+### Get experiment suggestions
 
 Ask SteadyBuddy what to test and it analyzes the targets it finds to propose ready-to-run experiment ideas.
 Each suggestion comes with a short description and a **More details** view; from there you can **Build experiment** to open it in the editor.
@@ -106,22 +106,39 @@ The suggestions are scoped to that service's targets and its environment, and ap
 
 Experiment suggestions use the same flow described in [the following section](#create-experiments-from-scratch-via-chat).
 
-### Create Experiments from Scratch via Chat
+### Create experiments from scratch via chat
 
 Describe the experiment you want in your own words — for example, *"Test how my checkout service behaves when one of its pods is killed"*.
-SteadyBuddy asks clarifying questions when needed, then produces an experiment draft.
-You can:
+SteadyBuddy asks clarifying questions when needed, then shows an experiment draft and asks whether to save it, or to save and run it if you asked for a run.
 
-- **Open Experiment Draft** to review and edit it in the experiment editor, or
-- **Run Experiment** to execute it immediately.
+![SteadyBuddy chat showing an experiment draft and the question whether to save it](chat-create-experiment.png)
 
-The draft is scoped to your selected environment and uses only actions and targets your team can access.
+- **Yes, save it** adds the experiment to your team. SteadyBuddy then offers to run it.
+- **Decline** saves nothing. **Open Experiment Draft** and **Run Experiment** let you still review the draft in the editor or run it yourself.
 
-![SteadyBuddy chat conversation showing an inline experiment draft with Open/Run options](chat-create-experiment.png)
+To run an existing experiment, name it — for example *"Run ADM-20"* — and confirm.
+The chat shows the run with a stop button and, if it fails, offers to [analyze it](#analyze-an-experiment-run).
 
-The experiment draft must be saved manually before it appears in the Experiments section or can be run later.
+### Approve or let SteadyBuddy act on its own
 
-### Analyze an Experiment Run
+The message box shows the conversation's mode:
+
+- **Manual** — the default. SteadyBuddy asks before every save or run.
+- **Auto** — SteadyBuddy saves and runs without asking while you have the chat open. If you leave, it asks again and waits for your answer.
+
+Switch the mode there, or answer a question with **Yes, and switch to auto mode**.
+A new chat starts in the mode you last chose in this browser.
+
+![SteadyBuddy mode switch in the message box with Manually approve and Automatically approve](chat-mode-switch.png)
+
+{% hint style="warning" %}
+Running an experiment injects **real faults** into your infrastructure.
+Only use auto mode where you would agree to every save and run SteadyBuddy proposes.
+{% endhint %}
+
+Auto mode only skips the question: what you may not do yourself is still refused, and an offer to *run* an experiment is still put to you.
+
+### Analyze an experiment run
 
 The [run view](../experiments/run.md#run-view) shows you *what* happened — every step, target, timing, metric and log line.
 SteadyBuddy's run analysis adds the *why*.
@@ -144,7 +161,7 @@ You can also ask in your own words — *"Why did my last experiment fail?"* — 
 
 ![Run page panel showing a structured AI analysis of a failed experiment run — verdict, root cause, hypothesis and recommendation](experiment-run-analysis.png)
 
-### Work With Your Chat History
+### Work with your chat history
 
 SteadyBuddy keeps a history of your past conversations.
 On the SteadyBuddy page it lives in a collapsible panel on the left — use the panel toggle to show or hide it, and **New chat** to start a fresh conversation at any time.
@@ -161,7 +178,7 @@ Your previous conversations appear under **Recent chats**. From there you can:
 
 Your chat history is scoped to you and your currently selected team, and follows the same [retention rules](#data-processing-and-privacy) as the rest of SteadyBuddy.
 
-### Usage Limits
+### Usage limits
 
 AI usage is subject to a budget tied to your plan.
 When the budget for the current period is reached, the chat and suggestions are no longer available.

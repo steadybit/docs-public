@@ -1,16 +1,16 @@
 ---
-title: Manage Service Profiles
+title: Manage service profiles
 ---
 
 
 
-# Manage Service Profiles
+# Manage service profiles
 
 A service profile defines the set of experiments provided to a [service](../../use-steadybit/services).
 It specifies which reliability categories matter (e.g., Scalability, Redundancy, Dependencies) and which experiment templates are instantiated per service per category.
 When a service is linked to a profile, Steadybit automatically generates concrete experiments from those templates using the service's target scope and validations.
 
-## Service Profile Structure
+## Service profile structure
 
 A service profile consists of **categories** and **experiment templates** within those categories.
 
@@ -19,7 +19,7 @@ A service profile consists of **categories** and **experiment templates** within
 Categories group related experiments and are shown as filter options on the service detail page (e.g., Redundancy, Scalability, Dependencies).
 They help teams focus on one reliability dimension at a time.
 
-### Experiment Templates
+### Experiment templates
 
 Each [experiment template](../../use-steadybit/experiments/share/templates/) in a profile defines the structure of an experiment to be generated for each service.
 When a service uses a profile, Steadybit instantiates a profile's template on the fly by substituting the service into the template — producing ready-to-run experiments scoped to that specific service.
@@ -35,7 +35,7 @@ Be aware that removing a template from a service profile results in deleting pro
 If you delete a template from one category and assign it to another one, without saving in between, no experiments are deleted.
 {% endhint %}
 
-### Linking a Service Profile to a Service
+### Linking a service profile to a service
 
 A service profile is selected when creating or editing a service via the **Customize** tab in the [service settings](../../use-steadybit/services/README.md#customize).
 Every service must be linked to exactly one service profile.
@@ -44,11 +44,11 @@ Every service must be linked to exactly one service profile.
 Be aware that changing a service's service profile results in deleting provided experiments and experiment runs that aren't part of the newly associated profile anymore.
 {% endhint %}
 
-## Service Profiles
+## Service profiles
 You can use the built-in service profiles that Steadybit ships, which capture reliability best practices and give you an easy start.
 Alternatively, you can create your own service profile to match organizational standards.
 
-### Built-in Starter Service Profile
+### Built-in starter service profile
 
 Steadybit ships with a built-in Starter profile.
 The **Steadybit Starter** profile makes it easy to begin with services.
@@ -56,7 +56,7 @@ It contains a broad set of experiment templates covering impactful reliability s
 
 We recommend creating your own custom service profile for rolling Steadybit out into your organization.
 
-### Custom Service Profiles
+### Custom service profiles
 
 Administrators can create custom service profiles to define organization-specific reliability standards.
 This allows you to:

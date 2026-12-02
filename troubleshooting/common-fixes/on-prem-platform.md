@@ -1,5 +1,5 @@
 ---
-title: Troubleshooting OnPrem Platform
+title: Troubleshooting OnPrem platform
 navTitle: Troubleshooting
 ---
 

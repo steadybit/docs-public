@@ -1,6 +1,6 @@
-# Configuration Options
+# Configuration options
 
-There are plenty of options for the agent that can be controlled using Environment variables.
+There are plenty of options for the agent that can be controlled using environment variables.
 
 | Environment Variable                                                      | Description                                                                                                                                                |
 |---------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -18,7 +18,6 @@ There are plenty of options for the agent that can be controlled using Environme
 | `STEADYBIT_AGENT_EXTENSIONS_TIMEOUT_CONNECT`                              | <p>Connect timeout for extension communication<br><strong>Default</strong>: <code>10s</code></p>                                                           |
 | `STEADYBIT_AGENT_EXTENSIONS_TIMEOUT_READ`                                 | <p>Read timeout for extension communication<br><strong>Default</strong>: <code>30s</code></p>                                                              |
 | `STEADYBIT_AGENT_EXTENSIONS_TIMEOUT_CALL`                                 | <p>Call timeout for extension communication<br><strong>Default</strong>: <code>30s</code></p>                                                              |
-| `STEADYBIT_AGENT_EXTENSIONS_AUTOREGISTRATION_NAMESPACE`                   | <p>Filter extension auto registration in Kubernetes to a given namespace.<br><strong>Default</strong>: <code>null</code></p>                               |
 | `SERVER_PORT`                                                             | <p>HTTP endpoint port<br><strong>Default:</strong> <code>42899</code></p>                                                                                  |
 | `STEADYBIT_AGENT_PROXY_HOST`                                              | <p>Hostname of a proxy to access Steadybit platform<br></p>                                                                                                |
 | `STEADYBIT_AGENT_PROXY_PORT`                                              | <p>Port of a proxy to access Steadybit platform<br></p>                                                                                                    |
@@ -26,6 +25,9 @@ There are plenty of options for the agent that can be controlled using Environme
 | `STEADYBIT_AGENT_PROXY_USER`                                              | <p>Username of a proxy to access Steadybit platform<br></p>                                                                                                |
 | `STEADYBIT_AGENT_PROXY_PASSWORD`                                          | <p>Password of a proxy to access Steadybit platform<br></p>                                                                                                |
 | `STEADYBIT_AGENT_IDENTIFIER`                                              | <p>The identifier which will be used to register the agent at the platform<br><strong>Default:</strong> The agent will use the hostname as identifier</p>  |
+| `STEADYBIT_AGENT_API_AUTH_ENABLED`                                        | <p>Require basic auth for <a href="agent-api.md">Agent API</a> calls from other hosts<br><strong>Default:</strong> <code>true</code></p>                   |
+| `STEADYBIT_AGENT_API_AUTH_USERNAME`                                       | <p>Username for the <a href="agent-api.md">Agent API</a><br><strong>Default:</strong> <code>_</code></p>                                                   |
+| `STEADYBIT_AGENT_API_AUTH_PASSWORD`                                       | <p>Password for the <a href="agent-api.md">Agent API</a><br><strong>Default:</strong> the agent key</p>                                                    |
 | `STEADYBIT_AGENT_AUTH_PROVIDER`                                           | <p>The auth mechanism to use - <code>OAUTH2</code> or <code>AGENT-KEY</code></p><p><strong>Default:</strong> <code>AGENT-KEY</code></p>                    |
 | `STEADYBIT_AGENT_AUTH_OAUTH2_CLIENT_ID`                                   | The public identifier of your OAuth 2.0 Client                                                                                                             |
 | `STEADYBIT_AGENT_AUTH_OAUTH2_CLIENT_SECRET`                               | The client secret                                                                                                                                          |
@@ -44,3 +46,5 @@ There are plenty of options for the agent that can be controlled using Environme
 | `RESILIENCE4J.RETRY_INSTANCES_HTTPDISCOVERY_EXPONENTIALBACKOFFMULTIPLIER` | Optional - Resilience4j: The multiplier for exponential backoff for DiscoveryKit resources                                                                 |
 | `STEADYBIT_AGENT_HTTP_DISCOVERY_USE_RETRY`                                | Optional - Resilience4j: Enable/Disable the retry mechanism. Default is true / enabled                                                                     |
 | `STEADYBIT_AGENT_WEBCLIENT_USE_POOL`                                      | Optional - Be able to disable the netty connection pooling by setting environment variable STEADYBIT_AGENT_WEBCLIENT_USE_POOL=false. Default is true.      |
+
+The namespace and label filters of the Kubernetes extension auto-registration are set on the auto-registration sidecar, not on the agent. See [Kubernetes auto registration fine-tuning](extension-registration.md#kubernetes-auto-registration-fine-tuning).

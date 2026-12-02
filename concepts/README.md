@@ -2,4 +2,4 @@
 
 - [Actions](actions/README.md)
 - [Discovery](discovery/README.md)
-- [Query Language](query-language/README.md)
+- [Query language](query-language/README.md)

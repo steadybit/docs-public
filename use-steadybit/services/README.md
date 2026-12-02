@@ -9,7 +9,7 @@ Instead of managing scattered experiments, validations, and reports separately, 
 
 ![Services overview](./service-overview.png)
 
-## What Makes Up a Service
+## What makes up a service
 
 A service is defined by three core elements:
 
@@ -22,14 +22,14 @@ A service is always linked to a **service profile**, which defines the set of ex
 
 Based on how thoroughly and how recently those have been validated, Steadybit derives a service's reliability [risk](#risk) — a single indicator that summarizes the service's current reliability posture and makes it easy to compare services with each other.
 
-## Service Detail
+## Service detail
 
 Once a service is set up, its detail view gives you a tab per profile category (e.g., Scalability, Redundancy, Dependencies).
 Within each tab, it distinguishes between _Provided Experiments_, _Custom Experiments_, and _Advice_ (see below).
 
 The header bar always shows you a quick summary of the service — the environment it uses, the number of resolved targets, active validations, any service properties, and the associated [risk](#risk).
 
-### Provided Experiments
+### Provided experiments
 
 Provided experiments are automatically generated from the linked service profile.
 Each experiment template in the profile is instantiated with your service's targets and validations, giving you ready-to-run experiments without manual setup.
@@ -44,7 +44,7 @@ The generated experiments use your service's targets and validations directly �
 
 ![Service's provided experiment for pod redundancy](./service-detail-provided-experiment.png)
 
-### Custom Experiments
+### Custom experiments
 
 Beyond provided experiments, you can link any existing experiment to the service to keep all relevant reliability work in one place.
 
@@ -77,7 +77,7 @@ You can see both the overall risk and the per-category breakdown in the header o
 The riskier the service, the higher the risk value: 100 is the highest risk, and 10 the lowest achievable one.
 The risk never reaches zero, because reliability is a continuous effort: the service always needs ongoing validation to stay trustworthy.
 
-### How to Reduce the Risk
+### How to reduce the risk
 
 The following factors reduce the risk of a service:
 
@@ -90,7 +90,7 @@ The product surfaces inline guidance next to each experiment and category, showi
 
 ![Suggestions on how to lower the risk](service-risk-suggestions.png)
 
-### Comparing Services
+### Comparing services
 
 The risk is also surfaced outside the service detail page so you can spot where to invest next:
 
@@ -99,7 +99,7 @@ The risk is also surfaced outside the service detail page so you can spot where 
 
 ![Dashboard featuring the service with the highest risk](dashboard-service.png)
 
-## Exploring Services
+## Exploring services
 
 You can explore the targets of a service directly from two entry points:
 
@@ -114,20 +114,20 @@ Every target that belongs to a service is enriched with two additional attribute
 - `service.name` — the name of the service
 
 These attributes are available throughout Steadybit: use them in the Explorer to filter or group by service, and in experiment design to target specific services or reference them in queries.
-[Learn more about Explorer's capabilities](/use-steadybit/explorer/).
+[Learn more about explorer's capabilities](/use-steadybit/explorer/).
 
 ![Exploring services](explore-services.png)
 
-## Managing Services
+## Managing services
 
 Create a new service via **Services** → **New Service** and configure it through four tabs: _Target Scope_, _Validations_, _Properties_, and _Customize_.
 A service can be created and edited by administrators or team owners.
 A team member can instantiate and run experiments, link custom experiments, and validate advice.
 
-### Target Scope
+### Target scope
 
 The target scope determines which infrastructure targets belong to this service.
-You select an [environment](../../install-and-configure/manage-environments) to restrict available infrastructure components, and then use a **query** (either Query UI or [Query Language](../../concepts/query-language)) to filter targets precisely.
+You select an [environment](../../install-and-configure/manage-environments) to restrict available infrastructure components, and then use a **query** (either Query UI or [Query language](../../concepts/query-language)) to filter targets precisely.
 
 ![Editing service's target scope](./service-edit-target.png)
 
@@ -176,7 +176,7 @@ You can [learn more in the variable section](../../use-steadybit/experiments/var
 ### Properties
 
 Custom properties let you attach metadata to a service — for example, service ownership, business criticality, or links to runbooks.
-Properties are defined globally and can be managed in [Manage Properties](../../install-and-configure/manage-properties/README.md#manage-property-definitions).
+Properties are defined globally and can be managed in [Manage properties](../../install-and-configure/manage-properties/README.md#manage-property-definitions).
 You can associate properties [to all services via settings](/install-and-configure/manage-properties/README.md#assign-properties) or to [individual services](/install-and-configure/manage-properties/README.md#assign-properties-individually).
 
 ![Editing service's properties](./service-edit-properties.png)
@@ -192,10 +192,10 @@ Be aware that changing a service's service profile results in deleting provided 
 
 ![Editing service's profile and look and feel](./service-edit-customize.png)
 
-## Service Profiles
+## Service profiles
 
 Every service is linked to a service profile that defines which experiment categories and templates are provided.
 Steadybit ships with a default Starter profile — a focused set of experiments to get started with reliability testing quickly.
 
 Administrators can create custom service profiles tailored to organizational standards, which is highly recommended when rolling out Steadybit.
-See [Manage Service Profiles](../../install-and-configure/manage-service-profiles/README.md) for details.
+See [Manage service profiles](../../install-and-configure/manage-service-profiles/README.md) for details.

@@ -1,4 +1,4 @@
-# Agent State
+# Agent state
 
 The agent keeps most of its state in memory.
 
@@ -21,14 +21,14 @@ Another option is to use [Redis](https://redis.io/) as a state provider. The fol
 | `STEADYBIT_AGENT_STATE_REDIS_DB`          | no       | The redis database, defaults to `0`                                                          |
 | `STEADYBIT_AGENT_STATE_REDIS_SSL_ENABLED` | no       | Should SSL be used                                                                           |
 
-## Extension Registrations
+## Extension registrations
 
-The agent persists extension registrations to ensure they are not lost after a restart. Extension registrations can be maintained via the agent API, see [Extension Registration](extension-registration.md).
+The agent persists extension registrations to ensure they are not lost after a restart. Extension registrations can be maintained via the agent API, see [Extension registration](extension-registration.md).
 
 If redis is used as the state provider, existing file-based extension registrations are ignored.
 
 Auto-discovered extensions from Kubernetes are independently registered and not persisted via the configured persistence provider. They are also not visible or manageable via the agent API.
 
-## Execution State
+## Execution state
 
 The agent keeps track of an experiment's current execution state. This state is persisted so that actions can be rolled back in case of an agent restart.
