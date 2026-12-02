@@ -1,6 +1,6 @@
 ---
 title: SCIM provisioning
-navTitle: SCIM Provisioning
+navTitle: SCIM provisioning
 ---
 
 # SCIM provisioning
@@ -27,7 +27,7 @@ Go to **Settings → SCIM** in Steadybit, create the SCIM token, and copy it rig
 ![The SCIM page before a token is created, showing the SCIM base URL](../../.gitbook/assets/scim-activate.png)
 
 {% hint style="info" %}
-Creating the token switches SCIM on. From then on, your identity provider manages the users it provisions, and some actions in Steadybit are locked for them — see [How Steadybit Behaves](#how-steadybit-behaves). Groups have no effect until you map them in step 3.
+Creating the token switches SCIM on. From then on, your identity provider manages the users it provisions, and some actions in Steadybit are locked for them — see [How Steadybit behaves](#how-steadybit-behaves). Groups have no effect until you map them in step 3.
 {% endhint %}
 
 ### Step 2 - Connect your identity provider

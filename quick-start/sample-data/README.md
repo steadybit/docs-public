@@ -3,7 +3,7 @@
 Want to explore Steadybit without installing agents or extensions into your environment?
 You can use sample data to get hands-on experience with Steadybit's features.
 
-## What is Sample Data?
+## What is sample data?
 
 Sample data is a pre-configured dataset that simulates a realistic Kubernetes-based microservice application.
 It allows you to:
@@ -31,10 +31,10 @@ The service gives you a single view into your reliability work: it bundles your 
 
 The **Online Shop** service is configured with:
 
-- **[Target Scope](../../use-steadybit/services/README.md#target-scope)** — Kubernetes resources of the services `gateway`, `hot-deals`, and `toys-bestseller` in the Sample environment, resolved via the query `k8s.service.name IN ("gateway", "hot-deals", "toys-bestseller")`. See [targets below](#targets)
+- **[Target scope](../../use-steadybit/services/README.md#target-scope)** — Kubernetes resources of the services `gateway`, `hot-deals`, and `toys-bestseller` in the Sample environment, resolved via the query `k8s.service.name IN ("gateway", "hot-deals", "toys-bestseller")`. See [targets below](#targets)
 - **[Validations](../../use-steadybit/services/README.md#validations)** — a periodic HTTP check that verifies the shop's endpoint returns `2xx` while experiments run, defining what 'healthy' means for the **Online Shop** service
-- **[Provided Experiments](../../use-steadybit/services/README.md#provided-experiments)** — ready-to-run [provided experiments](../../use-steadybit/services/README.md#provided-experiments) automatically generated from the linked [service profile](../../install-and-configure/manage-service-profiles/README.md), covering Redundancy, Dependency, and Scalability categories
-- **[Custom Experiments](../../use-steadybit/services/README.md#custom-experiments)** — linked [custom experiments](../../use-steadybit/services/README.md#custom-experiments) demonstrating advice-based and manually-designed reliability scenarios
+- **[Provided experiments](../../use-steadybit/services/README.md#provided-experiments)** — ready-to-run [provided experiments](../../use-steadybit/services/README.md#provided-experiments) automatically generated from the linked [service profile](../../install-and-configure/manage-service-profiles/README.md), covering Redundancy, Dependency, and Scalability categories
+- **[Custom experiments](../../use-steadybit/services/README.md#custom-experiments)** — linked [custom experiments](../../use-steadybit/services/README.md#custom-experiments) demonstrating advice-based and manually-designed reliability scenarios
 - **[Advice](../../use-steadybit/services/README.md#advice)** — reliability recommendations surfaced for the targets within the service's scope
 
 Based on this information, Steadybit calculates the associated reliability [risk](../../use-steadybit/services/README.md#risk) to help you prioritize and communicate your reliability work.

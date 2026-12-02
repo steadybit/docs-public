@@ -1,6 +1,6 @@
 ---
 title: Share experiment as service provided experiment
-navTitle: Service Provided
+navTitle: Service provided
 ---
 
 # Service provided experiment

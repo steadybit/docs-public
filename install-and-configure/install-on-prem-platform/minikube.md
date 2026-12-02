@@ -15,10 +15,10 @@ This guide helps you with the initial installation and deployment of our Steadyb
 
 Installing and deploying the Steadybit platform on your machine is simple:
 
-* [Step 0 - Check Prerequisites](minikube.md#step-0-check-prerequisites)
+* [Step 0 - Check prerequisites](minikube.md#step-0-check-prerequisites)
 * [Step 1 - Get your keys](minikube.md#step-1-get-your-keys)
 * [Step 2 - Install minikube](minikube.md#step-2-install-minikube)
-* [Step 3 - Deploy Platform](minikube.md#step-3-deploy-platform-on-minikube)
+* [Step 3 - Deploy platform](minikube.md#step-3-deploy-platform-on-minikube)
 
 ## Step 0 - Check prerequisites
 

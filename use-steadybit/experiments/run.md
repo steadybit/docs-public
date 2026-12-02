@@ -39,7 +39,7 @@ A [schedule](schedule/README.md#run-in-parallel) starts a run while the experime
 
 ## Run view
 
-As soon as the experiment starts, the platform automatically switches over to the run view. The first step of the platform is to establish the connection to the matching agents. In addition, a running experiment is indicated by the `Stop` button in the top right (see [Stop a Run](run.md#stop-a-run)).
+As soon as the experiment starts, the platform automatically switches over to the run view. The first step of the platform is to establish the connection to the matching agents. In addition, a running experiment is indicated by the `Stop` button in the top right (see [Stop a run](run.md#stop-a-run)).
 
 ![Experiment Run View](../../.gitbook/assets/run-experiment.png)
 

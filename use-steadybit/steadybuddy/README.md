@@ -32,7 +32,7 @@ How SteadyBuddy is enabled depends on whether you use the Steadybit SaaS platfor
 ### SaaS — Opt in
 
 For SaaS customers, SteadyBuddy is **off by default** and must be explicitly enabled by a tenant administrator.
-This is an opt-in step because chat and suggestions are processed by an external model provider (see [Data Processing and Privacy](#data-processing-and-privacy)).
+This is an opt-in step because chat and suggestions are processed by an external model provider (see [Data processing and privacy](#data-processing-and-privacy)).
 
 To enable SteadyBuddy, access it from the navigation or go to **Settings → Data & Access**.
 Once enabled, every user within your tenant can start using SteadyBuddy.

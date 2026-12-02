@@ -45,7 +45,7 @@ You can see given pieces of advice in the Steadybit Explorer. The Explorer Lands
 
 ### Landscape
 
-Once you activate the 'Show Advice' in the sidebar, the targets are colored depending on the worst advice state (see [Advice Lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
+Once you activate the 'Show Advice' in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
 
 ![Explorer Landscape showing you targets and advice](../../.gitbook/assets/advice-explorer-landscape.png)
 
@@ -65,7 +65,7 @@ The environment and the target filter are [shared with the other two tabs](READM
 
 ## Query language
 
-Steadybit's [Query Language](../../concepts/query-language/) fully supports advice to guide you on the Chaos Engineering journey. You can, e.g., filter targets in the Landscape and Experiments, or size targets in the Landscape by using the following attributes:
+Steadybit's [Query language](../../concepts/query-language/) fully supports advice to guide you on the Chaos Engineering journey. You can, e.g., filter targets in the Landscape and Experiments, or size targets in the Landscape by using the following attributes:
 
 * `advice.applicable` provides a set of advice definition IDs that apply to the target, no matter in which lifecycle state.
 * `advice.status.action-needed` contains for a given target all advice in the lifecycle state 'Action Needed'

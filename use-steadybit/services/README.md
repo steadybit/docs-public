@@ -114,7 +114,7 @@ Every target that belongs to a service is enriched with two additional attribute
 - `service.name` — the name of the service
 
 These attributes are available throughout Steadybit: use them in the Explorer to filter or group by service, and in experiment design to target specific services or reference them in queries.
-[Learn more about Explorer's capabilities](/use-steadybit/explorer/).
+[Learn more about explorer's capabilities](/use-steadybit/explorer/).
 
 ![Exploring services](explore-services.png)
 
@@ -127,7 +127,7 @@ A team member can instantiate and run experiments, link custom experiments, and 
 ### Target scope
 
 The target scope determines which infrastructure targets belong to this service.
-You select an [environment](../../install-and-configure/manage-environments) to restrict available infrastructure components, and then use a **query** (either Query UI or [Query Language](../../concepts/query-language)) to filter targets precisely.
+You select an [environment](../../install-and-configure/manage-environments) to restrict available infrastructure components, and then use a **query** (either Query UI or [Query language](../../concepts/query-language)) to filter targets precisely.
 
 ![Editing service's target scope](./service-edit-target.png)
 
@@ -176,7 +176,7 @@ You can [learn more in the variable section](../../use-steadybit/experiments/var
 ### Properties
 
 Custom properties let you attach metadata to a service — for example, service ownership, business criticality, or links to runbooks.
-Properties are defined globally and can be managed in [Manage Properties](../../install-and-configure/manage-properties/README.md#manage-property-definitions).
+Properties are defined globally and can be managed in [Manage properties](../../install-and-configure/manage-properties/README.md#manage-property-definitions).
 You can associate properties [to all services via settings](/install-and-configure/manage-properties/README.md#assign-properties) or to [individual services](/install-and-configure/manage-properties/README.md#assign-properties-individually).
 
 ![Editing service's properties](./service-edit-properties.png)
@@ -198,4 +198,4 @@ Every service is linked to a service profile that defines which experiment categ
 Steadybit ships with a default Starter profile — a focused set of experiments to get started with reliability testing quickly.
 
 Administrators can create custom service profiles tailored to organizational standards, which is highly recommended when rolling out Steadybit.
-See [Manage Service Profiles](../../install-and-configure/manage-service-profiles/README.md) for details.
+See [Manage service profiles](../../install-and-configure/manage-service-profiles/README.md) for details.

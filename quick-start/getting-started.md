@@ -20,4 +20,4 @@ If you feel comfortable and want to take the next steps, how about the following
 
 - [How to install more agents](../install-and-configure/install-agent/README.md)
 - [Invite more users and group them to teams](../install-and-configure/manage-teams-and-users/README.md)
-- [Structure your system by setting up Environments](../install-and-configure/manage-environments/README.md)
+- [Structure your system by setting up environments](../install-and-configure/manage-environments/README.md)

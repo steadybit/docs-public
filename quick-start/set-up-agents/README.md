@@ -1,6 +1,6 @@
 ---
 title: Set up agents
-navTitle: Set Up Agents
+navTitle: Set up agents
 ---
 
 # Install agent and extensions
@@ -32,7 +32,7 @@ Simply copy the script matching your technology and run it in the environment yo
 
 ![Steadybit Onboarding - Setup Scripts](set-up-agents-step1.png)
 
-> If you need a demo application to play around with, you can [deploy our Shopping Demo into a minikube or AWS EKS cluster](../deploy-example-application/).
+> If you need a demo application to play around with, you can [deploy our shopping demo into a minikube or AWS EKS cluster](../deploy-example-application/).
 
 Once an agent is rolled out, it connects to the platform and appears at the bottom of the page.
 This may take a few minutes.
@@ -53,6 +53,6 @@ Are you missing support for further technologies? That's why Steadybit supports 
 ## Step 4 - Start using Steadybit!
 
 That's it!
-You are welcomed by our Dashboard, and you are ready to take off by [designing and running your first Chaos Engineering experiment](../run-experiment/).
+You are welcomed by our Dashboard, and you are ready to take off by [designing and running your first chaos engineering experiment](../run-experiment/).
 
 ![Steadybit Dashboard](set-up-agents-step4.png)

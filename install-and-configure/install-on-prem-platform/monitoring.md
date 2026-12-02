@@ -75,7 +75,7 @@ How "full" the platform is. The two limits to watch:
 | JVM heap memory | `jvm_memory_used_bytes{area="heap"}` / `jvm_memory_max_bytes{area="heap"}` | > 80 % for 5 min | — |
 | Database connection pool | `hikaricp_connections_active` / `hikaricp_connections_max` | > 60 % for 5 min | > 80 % for 5 min |
 
-A connection pool above 80 % is a strong indicator of either long-running transactions on the database or an undersized pool. See the [Database Runbooks](database-runbooks.md) page for cleanup procedures.
+A connection pool above 80 % is a strong indicator of either long-running transactions on the database or an undersized pool. See the [Database runbooks](database-runbooks.md) page for cleanup procedures.
 
 ## Grafana dashboard
 
@@ -187,12 +187,12 @@ spec:
 | GET / POST latency | Database, then JVM heap. |
 | 5xx error rate | Platform logs (`Platform Log Events` panel) for stack traces. |
 | JVM heap > 80 % | Capture a heap dump as described in [Troubleshooting › On-prem platform](../../troubleshooting/common-fixes/on-prem-platform.md#create-a-heap-dump). |
-| HikariCP pool > 80 % | Long-running or blocked transactions. Follow the [Database Runbooks](database-runbooks.md). |
+| HikariCP pool > 80 % | Long-running or blocked transactions. Follow the [Database runbooks](database-runbooks.md). |
 | Blocked outgoing requests | A user webhook or hub points to a host that is blocked by your egress policy. |
 
 ## Related pages
 
-* [Database Runbooks](database-runbooks.md) — recover from blocking transactions or disk pressure.
-* [Configuration Options](advanced-configuration.md) — JVM and database tuning parameters.
-* [Maintenance & Incident Support](maintenance-and-incident-support.md) — communicate planned maintenance and incidents to your users.
+* [Database runbooks](database-runbooks.md) — recover from blocking transactions or disk pressure.
+* [Configuration options](advanced-configuration.md) — JVM and database tuning parameters.
+* [Maintenance & incident support](maintenance-and-incident-support.md) — communicate planned maintenance and incidents to your users.
 * [Troubleshooting › On-prem platform](../../troubleshooting/common-fixes/on-prem-platform.md) — common fixes for installation issues.

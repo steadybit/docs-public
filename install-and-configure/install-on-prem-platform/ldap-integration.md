@@ -1,6 +1,6 @@
 ---
 title: LDAP integration
-navTitle: LDAP Integration
+navTitle: LDAP integration
 ---
 
 # LDAP integration
@@ -50,7 +50,7 @@ The platform queries the configured LDAP groups and synchronizes user accounts b
 - **Administrator Users**: Retrieved from the LDAP group specified in `STEADYBIT_AUTH_LDAP_SYNC_ADMIN_GROUP_DN`
 - **Regular Users**: Retrieved from the LDAP group specified in `STEADYBIT_AUTH_LDAP_SYNC_USER_GROUP_DN`
 
-Users are created or updated in the Steadybit Platform based on LDAP data. How group members are read is described in [Group Members and Nested Groups](#group-members-and-nested-groups).
+Users are created or updated in the Steadybit Platform based on LDAP data. How group members are read is described in [Group members and nested groups](#group-members-and-nested-groups).
 
 **Note**: Users removed in LDAP are not automatically removed from the platform.
 

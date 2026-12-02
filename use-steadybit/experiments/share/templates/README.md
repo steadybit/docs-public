@@ -29,7 +29,7 @@ Templates are tenant-wide: every team can see the catalog and instantiate any te
 
 {% hint style="warning" %}
 Template changes are **not** propagated to experiments that were already instantiated from it.
-For a single source of truth that propagates updates, use [Service Provided Experiments](../service-provided/README.md) instead.
+For a single source of truth that propagates updates, use [Service provided experiments](../service-provided/README.md) instead.
 {% endhint %}
 
 ## Permissions
@@ -73,6 +73,6 @@ Sharing an experiment as a template is the right choice when:
 * Other teams should start from your design but adapt it with team-specific targets, validations, or parameters
 * The instantiated experiments should evolve independently per team
 * You want to publish a reliability scenario to the wider community via the Reliability Hub
-* You want to prepare for [Service Provided Experiments](../service-provided/README.md)
+* You want to prepare for [Service provided experiments](../service-provided/README.md)
 
 For other sharing needs, see the [overview of sharing options](../README.md).

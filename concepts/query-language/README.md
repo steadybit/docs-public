@@ -1,6 +1,6 @@
 # Query language
 
-## What is the Query Language?
+## What is the query language?
 
 A query selects targets from Steadybit's [discovery data](../discovery/) by their attributes. You use queries wherever targets need to be narrowed down: in an [environment's scope](/install-and-configure/manage-environments/#define-environment-scope), a service's target scope, an experiment's [blast radius](/use-steadybit/experiments/design.md#basic-elements), and the target explorer.
 

@@ -31,7 +31,7 @@ You can write the scope in two ways:
 * **Query UI** (default): pick keys and values from dropdowns. All conditions are combined with `AND`, which is enough for simple scopes like one namespace in one cluster.
 * **Query Language**: write the query as text, with auto-completion for keys and values. On top of what the Query UI offers, it supports `OR`, `NOT`, parentheses, partial and case-insensitive matches, lists of values, presence checks, and comments. As soon as a scope spans more than one part of your system — like the combined example below — you need the Query Language.
 
-For the full syntax, see the [Query Language documentation](../../concepts/query-language/).
+For the full syntax, see the [Query language documentation](../../concepts/query-language/).
 
 Finally, don't forget to assign the environment to a team and give it a meaningful name. That's it, you are ready to use that environment in an experiment!
 

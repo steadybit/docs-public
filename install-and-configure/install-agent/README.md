@@ -2,7 +2,7 @@
 
 ## Overview
 
-Before installing the agent, we recommend familiarizing yourself with the general [Agent Architecture](agent-architecture.md).
+Before installing the agent, we recommend familiarizing yourself with the general [Agent architecture](agent-architecture.md).
 
 ## Prerequisites
 
@@ -35,4 +35,4 @@ We offer the following deployment options:
 * [Host](install-on-linux-hosts.md)
 * [Windows](install-on-windows-hosts.md)
 
-More configuration options can be found in [Advanced Configuration](advanced-configuration.md).
+More configuration options can be found in [Advanced configuration](advanced-configuration.md).

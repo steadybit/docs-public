@@ -32,7 +32,7 @@ The roles in Steadybit are associated with permissions, which cannot be altered.
 |-----------------------------------------------------------------------------------------------------------|-------|------------|-------------|------------------------------|------------------------|
 | [Work within services](/use-steadybit/services/)[^6]                                                      | ✅     | ✅          | ✅           | ❌                            | ❌                      |
 | [Design experiments](/use-steadybit/experiments/design.md)                                                | ✅     | ✅          | ✅           | ❌                            | ❌                      |
-| [Share Experiment](/use-steadybit/experiments/share/share-experiment/)                                    | ✅     | ✅          | ❌           | ❌                            | ❌                      |
+| [Share experiment](/use-steadybit/experiments/share/share-experiment/)                                    | ✅     | ✅          | ❌           | ❌                            | ❌                      |
 | [Run](/use-steadybit/experiments/run.md), and [schedule experiments](/use-steadybit/experiments/schedule) | ✅     | ✅          | ✅           | ✅                            | ❌                      |
 | [Capture properties](/use-steadybit/experiments/properties/)                                              | ✅     | ✅          | ✅           | [☑️](#user-content-fn-5)[^5] | ❌                      |
 | [View experiments](/use-steadybit/experiments/)                                                           | ✅     | ✅          | ✅           | ✅                            | ✅                      |

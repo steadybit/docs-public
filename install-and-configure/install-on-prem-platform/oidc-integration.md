@@ -1,6 +1,6 @@
 ---
 title: OIDC integration
-navTitle: OIDC Integration
+navTitle: OIDC integration
 ---
 
 # OIDC integration
@@ -46,7 +46,7 @@ ID tokens are accepted with every signature algorithm the keys in the IdP's JWK 
 When a user authenticates via OIDC in the Steadybit Platform for the first time, a corresponding Steadybit user object is created.
 The user has the type `user` (see [Permissions](../manage-teams-and-users/permissions.md)). If the ID token contains a groups claim, the user is automatically assigned to the corresponding teams (see [Synchronization](#synchronization)).
 
-For detailed OIDC authentication configuration parameters, refer to [OpenID Connect Authentication](./advanced-configuration.md#openid-connect-authentication).
+For detailed OIDC authentication configuration parameters, refer to [OpenID Connect authentication](./advanced-configuration.md#openid-connect-authentication).
 
 ## Provider configuration
 
@@ -95,7 +95,7 @@ STEADYBIT_AUTH_OAUTH2_CLAIMS_TEAM_NAME_ATTRIBUTE_NAME
 
 - The claim value must be a JSON array of team keys (for example, `["ADM", "TEAM1", "TEAM2"]`).
 - By default, the platform expects the claim to be named `groups`. You can change it to any other claim name your IdP provides.
-- Additional OAuth-related configuration options are listed under [OpenID-Connect authentication](./advanced-configuration.md#openid-connect-authentication).
+- Additional OAuth-related configuration options are listed under [OpenID Connect authentication](./advanced-configuration.md#openid-connect-authentication).
 
 #### Usage example
 

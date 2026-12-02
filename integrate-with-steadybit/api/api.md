@@ -71,7 +71,7 @@ curl -X 'POST' \
 }'
 ```
 
-Details on the Access Token API endpoint can be found in the specification linked from the [OpenAPI Specification](#openapi-specification) section.
+Details on the Access Token API endpoint can be found in the specification linked from the [OpenAPI specification](#openapi-specification) section.
 
 ### Creating an admin token via internal API (on-prem)
 

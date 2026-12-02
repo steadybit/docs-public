@@ -7,7 +7,7 @@ You need to configure a client certificate on the agent, which is used to commun
 ## Configuring a client certificate for agent
 
 {% tabs %}
-{% tab title="Using Helm Chart" %}
+{% tab title="Using Helm chart" %}
 ### Using a secret
 
 In case the client certificate is stored in a secret, you can directly reference it:
@@ -53,7 +53,7 @@ If you put the extra CAs into the container another way, you can specify the pat
 `agent.extraCertificates.path=/some/ca-certs/`
 {% endtab %}
 
-{% tab title="Using Environment Variables" %}
+{% tab title="Using environment variables" %}
 ### Client certificate
 
 `STEADYBIT_AGENT_EXTENSIONS_CLIENT_CERT_CHAIN_FILE=/some/client.crt`\
@@ -84,7 +84,7 @@ If you have successfully configured the client certificate for the agent, the lo
 ## Requiring client certificates in extensions
 
 {% tabs %}
-{% tab title="Using Helm Chart" %}
+{% tab title="Using Helm chart" %}
 The `steadybit-agent` Helm charts include all extensions provided by Steadybit using an `extension-*` prefix. This sample is for `extension-container`; the options shown here apply to the other extensions as well. If you use an extension's Helm chart directly, strip the prefix from the examples.
 
 For the extension to require client certificates, you need to configure both the server certificate and allowed client certificates. If you only specify a server certificate, TLS is used, but client certificates are not mandatory.
@@ -121,7 +121,7 @@ If you put the client certificates into the container some other way, use this o
 `extension-container.tls.client.certificates.paths[1]=/some/clients/`
 {% endtab %}
 
-{% tab title="Using Environment Variables" %}
+{% tab title="Using environment variables" %}
 ### Server certificate
 
 `STEADYBIT_EXTENSION_TLS_SERVER_CERT=/some/server.crt`\

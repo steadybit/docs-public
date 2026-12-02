@@ -1,12 +1,12 @@
 ---
 title: Database runbooks
-navTitle: Database Runbooks
+navTitle: Database runbooks
 ---
 
 # Database runbooks
 
 {% hint style="info" %}
-This page applies to **on-premise installations** of the Steadybit platform. It assumes you are running a PostgreSQL 15+ database that the platform connects to. See [Database Configuration](advanced-configuration.md#database-configuration) for connection settings.
+This page applies to **on-premise installations** of the Steadybit platform. It assumes you are running a PostgreSQL 15+ database that the platform connects to. See [Database configuration](advanced-configuration.md#database-configuration) for connection settings.
 {% endhint %}
 
 The Steadybit platform stores its state in PostgreSQL. This page covers two operational scenarios:
@@ -14,7 +14,7 @@ The Steadybit platform stores its state in PostgreSQL. This page covers two oper
 1. [The connection pool is saturated by long-running or blocked transactions.](#blocking-transactions)
 2. [The database is running out of disk space.](#running-out-of-disk-space)
 
-In both cases, monitoring should give you advance warning — see [Monitoring the Platform](monitoring.md) for the alerts we recommend.
+In both cases, monitoring should give you advance warning — see [Monitoring the platform](monitoring.md) for the alerts we recommend.
 
 {% hint style="warning" %}
 The queries below modify production data. Always run a `SELECT` first to confirm the scope, and take a backup before running `DELETE` or `pg_terminate_backend`. If you are unsure, [contact Steadybit support](https://www.steadybit.com/contact) before proceeding.
@@ -111,7 +111,7 @@ The most common offenders are:
 
 ### Step 2 — Reclaim space with VACUUM
 
-The platform runs scheduled `VACUUM`/`ANALYZE` (see `STEADYBIT_DB_MAINTENANCE_*` in [Configuration Options](advanced-configuration.md#database-maintenance)). When you need to reclaim space immediately, run a full vacuum **in a low-traffic window** — `VACUUM FULL` takes an exclusive lock on the affected table:
+The platform runs scheduled `VACUUM`/`ANALYZE` (see `STEADYBIT_DB_MAINTENANCE_*` in [Configuration options](advanced-configuration.md#database-maintenance)). When you need to reclaim space immediately, run a full vacuum **in a low-traffic window** — `VACUUM FULL` takes an exclusive lock on the affected table:
 
 ```sql
 -- Releases space back to the OS but locks the table.
@@ -138,7 +138,7 @@ After a large delete, run `VACUUM FULL` on the affected table again to release t
 
 If the database is still close to full after vacuuming, the safest fix is to increase the underlying volume. On AWS RDS this is a non-disruptive operation; on a self-hosted Postgres, follow your storage provider's resize procedure.
 
-Plan ahead by reviewing your [Machine Requirements](advanced-configuration.md#rds-machine-requirements) — at ~100 k targets we recommend at least 20 GB of database storage.
+Plan ahead by reviewing your [Machine requirements](advanced-configuration.md#rds-machine-requirements) — at ~100 k targets we recommend at least 20 GB of database storage.
 
 ## Preventive maintenance
 
@@ -148,12 +148,12 @@ The platform performs automatic maintenance on a configurable schedule. The defa
 |----------|---------|-------------|
 | `STEADYBIT_DB_MAINTENANCE_ENABLED` | `true` | Enable automatic VACUUM/ANALYZE. |
 | `STEADYBIT_DB_MAINTENANCE_CRON` | `0 0 0 ? * SAT *` | Saturday at midnight. |
-| `STEADYBIT_DB_MAINTENANCE_TABLES` | see [Configuration Options](advanced-configuration.md#database-maintenance) | Tables included in the maintenance window. |
+| `STEADYBIT_DB_MAINTENANCE_TABLES` | see [Configuration options](advanced-configuration.md#database-maintenance) | Tables included in the maintenance window. |
 
-Combined with the alerts described in [Monitoring the Platform](monitoring.md), this is usually enough to keep the database healthy without manual intervention.
+Combined with the alerts described in [Monitoring the platform](monitoring.md), this is usually enough to keep the database healthy without manual intervention.
 
 ## Related pages
 
-* [Monitoring the Platform](monitoring.md) — alerts that warn you before these situations become critical.
-* [Configuration Options › Database Configuration](advanced-configuration.md#database-configuration) — connection and maintenance settings.
+* [Monitoring the platform](monitoring.md) — alerts that warn you before these situations become critical.
+* [Configuration options › Database configuration](advanced-configuration.md#database-configuration) — connection and maintenance settings.
 * [Troubleshooting › On-prem platform](../../troubleshooting/common-fixes/on-prem-platform.md) — installation-time database issues.

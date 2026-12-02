@@ -1,6 +1,6 @@
 ---
 title: Advanced platform configuration
-navTitle: Advanced Configuration
+navTitle: Advanced configuration
 ---
 
 # Configuration options
@@ -49,7 +49,7 @@ On startup the platform creates and migrates its own database objects; nothing h
 * `CREATE SCHEMA IF NOT EXISTS steadybit` — shared, non-tenant data (users, sessions, background jobs)
 * `CREATE SCHEMA IF NOT EXISTS sb_onprem` — tenant data (experiments, targets, executions, ...)
 * `CREATE EXTENSION IF NOT EXISTS ... SCHEMA public` for `pg_trgm` and `btree_gin`
-* all tables, indexes, functions and triggers inside the two schemas (including migrations on upgrades and the indexes created by the [Target Index Advisor](#target-index-advisor))
+* all tables, indexes, functions and triggers inside the two schemas (including migrations on upgrades and the indexes created by the [Target index advisor](#target-index-advisor))
 
 Consequently, the database user does not need to be a superuser, but it needs the following privileges. Replace `<steadybitdb>` and `<user>` with your database name and application user:
 
@@ -336,9 +336,9 @@ On-prem, it is **disabled until you configure a model provider** and requires th
 
 | Environment Variable                    | Required | Description                                                                                                                                                                                                                                                                                                                                                                              | Default Value      |
 |-----------------------------------------|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------|
-| `STEADYBIT_STEADYBUDDY_PROVIDER`        | yes      | Enables SteadyBuddy and selects the model provider. See [AI Provider Settings](#ai-provider-settings) for available options. When unset, the entire AI feature is disabled.                                                                                                                                                                                                              | none — AI disabled |
+| `STEADYBIT_STEADYBUDDY_PROVIDER`        | yes      | Enables SteadyBuddy and selects the model provider. See [AI provider settings](#ai-provider-settings) for available options. When unset, the entire AI feature is disabled.                                                                                                                                                                                                              | none — AI disabled |
 | `STEADYBIT_STEADYBUDDY_REQUEST_TIMEOUT` |          | Per-request timeout for LLM calls.                                                                                                                                                                                                                                                                                                                                                       | <code>120s</code>  |
-| `STEADYBIT_STEADYBUDDY_TRACING_ENABLED` |          | When <code>true</code>, every chat turn and suggestion records a debug trace in the database. The trace exposes the full assembled context (system prompt, action catalog, environments). For support requests, the Steadybit team may ask you to share the trace to improve the provided answers. See [Data Retention Settings](#data-retention-settings) for how long traces are kept. | <code>false</code> |
+| `STEADYBIT_STEADYBUDDY_TRACING_ENABLED` |          | When <code>true</code>, every chat turn and suggestion records a debug trace in the database. The trace exposes the full assembled context (system prompt, action catalog, environments). For support requests, the Steadybit team may ask you to share the trace to improve the provided answers. See [Data retention settings](#data-retention-settings) for how long traces are kept. | <code>false</code> |
 
 ### AI provider settings
 

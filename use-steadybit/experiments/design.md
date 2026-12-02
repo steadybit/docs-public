@@ -145,7 +145,7 @@ Within the experiment editor, you can read the full documentation of an action o
 
 ![Experiment Editor - Action Documentation](../../.gitbook/assets/experiment-action-documentation.png)
 
-The documentation of a template is coming from the [experiment template's description](../../install-and-configure/manage-experiment-templates/#template-description). The documentation of an action is provided via the [Hub Connection](../../integrate-with-steadybit/hubs/), and can also be provided for your own custom actions.
+The documentation of a template is coming from the [experiment template's description](../../install-and-configure/manage-experiment-templates/#template-description). The documentation of an action is provided via the [Hub connection](../../integrate-with-steadybit/hubs/), and can also be provided for your own custom actions.
 
 ## Supported actions
 

@@ -1,6 +1,6 @@
 ---
 title: Share experiment design with another team
-navTitle: Share Experiment Design
+navTitle: Share experiment design
 ---
 
 # Share experiment design

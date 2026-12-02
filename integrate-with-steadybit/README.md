@@ -18,7 +18,7 @@ The platform offers integrations via webhooks to get notified of events. We diff
 
 ### Extension kits
 
-Extension Kits allow you to extend the Chaos Engineering capabilities by adding support for additional technologies or proprietary applications. For instance, to support a custom attack, check, load test, or observability integration, you need to implement [DiscoveryKit](extensions/extension-kits.md#discoverykit) and [ActionKit](extensions/extension-kits.md#actionkit). [EventKit](extensions/extension-kits.md#eventkit) is perfect when you want to react to experiment events, and [PreflightKit](extensions/extension-kits.md#preflightkit) is perfect whenever you want to have control over starting an experiment run. Last but not least, [AdviceKit](extensions/extension-kits.md#advicekit) allows you to ease your rollout by checking organization-specific best practices. [Learn more about Extension Kits](extensions/extension-kits.md).
+Extension Kits allow you to extend the Chaos Engineering capabilities by adding support for additional technologies or proprietary applications. For instance, to support a custom attack, check, load test, or observability integration, you need to implement [DiscoveryKit](extensions/extension-kits.md#discoverykit) and [ActionKit](extensions/extension-kits.md#actionkit). [EventKit](extensions/extension-kits.md#eventkit) is perfect when you want to react to experiment events, and [PreflightKit](extensions/extension-kits.md#preflightkit) is perfect whenever you want to have control over starting an experiment run. Last but not least, [AdviceKit](extensions/extension-kits.md#advicekit) allows you to ease your rollout by checking organization-specific best practices. [Learn more about extension kits](extensions/extension-kits.md).
 
 ## IP ranges
 
@@ -33,7 +33,7 @@ This single range covers:
 - **Inbound** — agents, users, and API clients connecting to the Steadybit platform.
 - **Outbound** — webhooks, preflight checks, and any other call originated by the Steadybit platform back to your systems.
 
-## When to use which Integration Point?
+## When to use which integration point?
 
 This section highlights some key differentiators. Don't hesitate to reach out to us if you would like to discuss your integration use case.
 
@@ -41,8 +41,8 @@ This section highlights some key differentiators. Don't hesitate to reach out to
 
 |                                                           | Sender   | Interaction Type | Back-channel | Preventing experiment runs | Stop running Experiments | Listening to experiment lifecycle | Changing Properties |
 | --------------------------------------------------------- | -------- | ---------------- | ------------ | :------------------------: | :----------------------: | :-------------------------------: | :-----------------: |
-| [Preflight Webhook](webhooks/preflight-webhooks.md)       | Platform | Synchronous      | ✅            |              ✅             |             ❌            |                 ❌                 |          ✅          |
-| [Custom Webhook](webhooks/custom-webhooks.md)             | Platform | Asynchronous     | ❌            |              ❌             |             ❌            |                 ✅                 |          ❌          |
+| [Preflight webhook](webhooks/preflight-webhooks.md)       | Platform | Synchronous      | ✅            |              ✅             |             ❌            |                 ❌                 |          ✅          |
+| [Custom webhook](webhooks/custom-webhooks.md)             | Platform | Asynchronous     | ❌            |              ❌             |             ❌            |                 ✅                 |          ❌          |
 | [PreflightKit](extensions/extension-kits.md#preflightkit) | Agent    | Asynchronous     | ✅            |              ✅             |             ✅            |                 ❌                 |          ✅          |
 | [EventKit](extensions/extension-kits.md#eventkit)         | Agent    | Asynchronous     | ❌            |              ❌             |             ❌            |                 ✅                 |          ❌          |
 | [ActionKit](extensions/extension-kits.md#actionkit)       | Agent    | Asynchronous     | ✅            |              ❌             |         ️✅/❌[^1]         |                 ❌                 |          ✅          |

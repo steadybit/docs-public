@@ -24,7 +24,7 @@ In the Steadybit platform, go to 'Experiments' → 'New Experiment' → 'From Te
 
 You can see the overall experiment structure in the template details or continue this tutorial by choosing 'Use This Template'.
 
-> If this experiment template is missing from your Steadybit platform, you can [download the resulting experiment here](experiment.json) and import it via 'Experiments' → 'New Experiment' → 'Upload'. Continue to [Step 3 - Experiment Design](./#step-3-experiment-design). In the future, the template will also be available in your tenant.
+> If this experiment template is missing from your Steadybit platform, you can [download the resulting experiment here](experiment.json) and import it via 'Experiments' → 'New Experiment' → 'Upload'. Continue to [Step 3 - Experiment design](./#step-3-experiment-design). In the future, the template will also be available in your tenant.
 
 ## Step 2 - Define experiment
 
@@ -32,7 +32,7 @@ Now, you need to define step-by-step template-specific experiment details to val
 
 ### (1) Environment
 
-The first option is always to select the environment where you want to run the experiment. The environment limits the set of attackable targets and thus prevents you from affecting the wrong stage or interfering with other teams. Check out [Manage Environments](../../install-and-configure/manage-environments/) later. If you haven't set up environments yet, you can continue with the `Global` environment, which contains everything Steadybit discovered.
+The first option is always to select the environment where you want to run the experiment. The environment limits the set of attackable targets and thus prevents you from affecting the wrong stage or interfering with other teams. Check out [Manage environments](../../install-and-configure/manage-environments/) later. If you haven't set up environments yet, you can continue with the `Global` environment, which contains everything Steadybit discovered.
 
 ![Run Experiment - Template Wizard Step 1: Environment](../../.gitbook/assets/run-experiment-step-2.png)
 

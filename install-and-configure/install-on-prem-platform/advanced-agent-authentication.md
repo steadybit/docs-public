@@ -19,14 +19,14 @@ For each request to the platform, the agent uses an access token issued by the i
 
 To instruct the platform to validate all incoming agent requests against a specific identity provider, set `STEADYBIT_AUTH_AGENT_PROVIDER=OAUTH2` and the `STEADYBIT_AUTH_AGENT_OAUTH2_ISSUER_URI` to the issuer URI of your identity provider.
 
-All options are described in [Platform Configuration Options](advanced-configuration.md#openid-connect-authentication).
+All options are described in [Platform configuration options](advanced-configuration.md#openid-connect-authentication).
 
 ### Agent configuration
 
 To tell the agent to use OIDC, set `STEADYBIT_AGENT_AUTH_PROVIDER=OAUTH2`, `STEADYBIT_AGENT_AUTH_OAUTH2_ISSUER_URI` to the issuer URI of your identity provider and the `STEADYBIT_AGENT_AUTH_OAUTH2_CLIENT_ID` to the client ID to use.\
 Alternatively, instead of using the issuer URI, you can configure `STEADYBIT_AGENT_AUTH_OAUTH2_TOKEN_URI` directly to tell the agents where to get the access tokens from. In that case the OIDC discovery endpoint is not read.
 
-All options are described in [Agent Configuration Options](../install-agent/advanced-configuration.md).
+All options are described in [Agent configuration options](../install-agent/advanced-configuration.md).
 
 #### Using client credentials flow
 

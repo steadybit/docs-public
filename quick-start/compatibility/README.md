@@ -1,6 +1,6 @@
 # Compatibility
 
-Steadybit offers a wide variety of fault injections, checks and integrations (called [actions](../../concepts/actions/)) for Chaos experiments. They are provided by Steadybit's open-source [extensions](../../integrate-with-steadybit/extensions/).\
+Steadybit offers a wide variety of fault injections, checks and integrations (called [actions](../../concepts/actions/)) for chaos experiments. They are provided by Steadybit's open-source [extensions](../../integrate-with-steadybit/extensions/).\
 These actions can be combined in a timeline-based editor to build your chaos engineering experiment.
 
 This page gives you an overview of the supported technologies.\
@@ -135,7 +135,7 @@ Steadybit can interfere with traffic routed through ingress controllers in the c
 
 ## Physical and virtual hosts
 
-The following attacks are available when working with physical hosts and virtual machines. Every Linux distribution listed below is supported on x86-64 and on 64-bit ARM alike; only the Windows rows are limited to x86-64. See [Supported CPU Architectures](./#supported-cpu-architectures) for details.
+The following attacks are available when working with physical hosts and virtual machines. Every Linux distribution listed below is supported on x86-64 and on 64-bit ARM alike; only the Windows rows are limited to x86-64. See [Supported CPU architectures](./#supported-cpu-architectures) for details.
 
 ### Network attacks
 
@@ -260,13 +260,13 @@ Steadybit supports attacks based on the AWS ALB API:
 |-----|------------------------|
 | ALB | ✅                      |
 
-#### AWS Elasticache
+#### AWS ElastiCache
 
-Steadybit supports attacks based on the AWS Elasticache API:
+Steadybit supports attacks based on the AWS ElastiCache API:
 
 |             | Node Group Failover |
 |-------------|---------------------|
-| Elasticache | ✅                   |
+| ElastiCache | ✅                   |
 
 #### AWS Fault Injection Service (FIS)
 

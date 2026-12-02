@@ -47,4 +47,4 @@ There are plenty of options for the agent that can be controlled using Environme
 | `STEADYBIT_AGENT_HTTP_DISCOVERY_USE_RETRY`                                | Optional - Resilience4j: Enable/Disable the retry mechanism. Default is true / enabled                                                                     |
 | `STEADYBIT_AGENT_WEBCLIENT_USE_POOL`                                      | Optional - Be able to disable the netty connection pooling by setting environment variable STEADYBIT_AGENT_WEBCLIENT_USE_POOL=false. Default is true.      |
 
-The namespace and label filters of the Kubernetes extension auto-registration are set on the auto-registration sidecar, not on the agent. See [Kubernetes Auto Registration Fine-Tuning](extension-registration.md#kubernetes-auto-registration-fine-tuning).
+The namespace and label filters of the Kubernetes extension auto-registration are set on the auto-registration sidecar, not on the agent. See [Kubernetes auto registration fine-tuning](extension-registration.md#kubernetes-auto-registration-fine-tuning).

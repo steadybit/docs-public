@@ -27,7 +27,7 @@ Because the file is a snapshot, file import/export creates a **detached copy** r
 | Experiment runs     | Per imported experiment                              |
 
 There is no propagation of design changes after import.
-To apply updates, re-export and re-import — or use [Service Provided Experiments](../service-provided/README.md) for a single source of truth that propagates.
+To apply updates, re-export and re-import — or use [Service provided experiments](../service-provided/README.md) for a single source of truth that propagates.
 
 ## Export an experiment
 

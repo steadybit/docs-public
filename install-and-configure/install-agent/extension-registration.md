@@ -4,9 +4,9 @@
 
 Extensions need to be registered with the agent. There are multiple ways to do that:
 
-* [Kubernetes Auto Registration](extension-registration.md#kubernetes-auto-registration) (default behavior when using Kubernetes with our Helm charts)
-* [Environment Variables](extension-registration.md#using-environment-variables)
-* [Configuration Files](extension-registration.md#using-configuration-files) (default behavior when using Linux packages)
+* [Kubernetes auto registration](extension-registration.md#kubernetes-auto-registration) (default behavior when using Kubernetes with our Helm charts)
+* [Environment variables](extension-registration.md#using-environment-variables)
+* [Configuration files](extension-registration.md#using-configuration-files) (default behavior when using Linux packages)
 * [Agent API](extension-registration.md#using-the-agent-api)
 
 ### Kubernetes auto registration
@@ -40,7 +40,7 @@ If you want to fine-tune the auto registration, you can configure the mechanism 
 * include only extensions from a specific namespace
 
 {% tabs %}
-{% tab title="Using Helm Chart" %}
+{% tab title="Using Helm chart" %}
 ```yaml
 agent:
   extensions:
@@ -53,7 +53,7 @@ agent:
 ```
 {% endtab %}
 
-{% tab title="Using Environment Variables" %}
+{% tab title="Using environment variables" %}
 Set these on the auto-registration sidecar container, not on the agent:
 
 ```
@@ -127,7 +127,7 @@ Extension registrations are persisted using the configured persistence provider.
 
 You can find detailed information about the agent API in the [Agent API](agent-api.md) documentation.
 
-Calls from the agent's own host or pod need no credentials. Calls from other hosts need basic authentication; see [Access and Authentication](agent-api.md#access-and-authentication).
+Calls from the agent's own host or pod need no credentials. Calls from other hosts need basic authentication; see [Access and authentication](agent-api.md#access-and-authentication).
 
 Example:
 

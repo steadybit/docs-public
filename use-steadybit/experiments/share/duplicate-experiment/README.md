@@ -27,7 +27,7 @@ Because the duplicate is a detached copy, design changes do not propagate in eit
 | Experiment design   | Detached copy at the time of duplication           |
 | Experiment runs     | Per duplicate                                      |
 
-For sharing where design changes should propagate, use [Service Provided Experiments](../service-provided/README.md) or [Share Experiment](../share-experiment/README.md) instead.
+For sharing where design changes should propagate, use [Service provided experiments](../service-provided/README.md) or [Share experiment](../share-experiment/README.md) instead.
 
 ## Duplicate via experiment list
 
