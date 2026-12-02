@@ -18,7 +18,7 @@ In case something is not working out for you, [let us help you](https://www.stea
 
 Our agent is the communication channel into your environment.
 The agent is connected to various extensions that continuously discover and deliver target data to the platform and help you create targeted experiments based on data that is always up-to-date.
-Therefore, it is necessary that you deploy the agents and extensions to the locations in which you want to perform Chaos Engineering experiments.
+Therefore, it is necessary that you deploy the agents and extensions to the locations in which you want to perform chaos engineering experiments.
 
 {% hint style="info" %}
 Without agents, there is no connection to your environment.

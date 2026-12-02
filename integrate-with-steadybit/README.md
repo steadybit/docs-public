@@ -18,7 +18,7 @@ The platform offers integrations via webhooks to get notified of events. We diff
 
 ### Extension kits
 
-Extension Kits allow you to extend the Chaos Engineering capabilities by adding support for additional technologies or proprietary applications. For instance, to support a custom attack, check, load test, or observability integration, you need to implement [DiscoveryKit](extensions/extension-kits.md#discoverykit) and [ActionKit](extensions/extension-kits.md#actionkit). [EventKit](extensions/extension-kits.md#eventkit) is perfect when you want to react to experiment events, and [PreflightKit](extensions/extension-kits.md#preflightkit) is perfect whenever you want to have control over starting an experiment run. Last but not least, [AdviceKit](extensions/extension-kits.md#advicekit) allows you to ease your rollout by checking organization-specific best practices. [Learn more about extension kits](extensions/extension-kits.md).
+Extension kits allow you to extend the chaos engineering capabilities by adding support for additional technologies or proprietary applications. For instance, to support a custom attack, check, load test, or observability integration, you need to implement [DiscoveryKit](extensions/extension-kits.md#discoverykit) and [ActionKit](extensions/extension-kits.md#actionkit). [EventKit](extensions/extension-kits.md#eventkit) is perfect when you want to react to experiment events, and [PreflightKit](extensions/extension-kits.md#preflightkit) is perfect whenever you want to have control over starting an experiment run. Last but not least, [AdviceKit](extensions/extension-kits.md#advicekit) allows you to ease your rollout by checking organization-specific best practices. [Learn more about extension kits](extensions/extension-kits.md).
 
 ## IP ranges
 
@@ -47,7 +47,7 @@ This section highlights some key differentiators. Don't hesitate to reach out to
 | [EventKit](extensions/extension-kits.md#eventkit)         | Agent    | Asynchronous     | ❌            |              ❌             |             ❌            |                 ✅                 |          ❌          |
 | [ActionKit](extensions/extension-kits.md#actionkit)       | Agent    | Asynchronous     | ✅            |              ❌             |         ️✅/❌[^1]         |                 ❌                 |          ✅          |
 
-The remaining Extension Kits ([AdviceKit](extensions/extension-kits.md#advicekit) and [DiscoveryKit](extensions/extension-kits.md#discoverykit)) serve different purposes and are therefore not included in this comparison.
+The remaining extension kits ([AdviceKit](extensions/extension-kits.md#advicekit) and [DiscoveryKit](extensions/extension-kits.md#discoverykit)) serve different purposes and are therefore not included in this comparison.
 
 ### CLI vs. API
 

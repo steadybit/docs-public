@@ -5,7 +5,7 @@ navTitle: Templates
 
 # Experiment templates
 
-Saving an experiment as a template makes its design available to every team in your Steadybit tenant — and optionally to the wider Chaos Engineering community via the Reliability Hub.
+Saving an experiment as a template makes its design available to every team in your Steadybit tenant — and optionally to the wider chaos engineering community via the Reliability Hub.
 Each team can then instantiate the template into their own experiment, with team-specific values filled in via placeholders or environment variables.
 
 Use this when you want a proven scenario to be a **starting point** that other teams adapt to their context, rather than a frozen experiment they run as-is.
@@ -63,7 +63,7 @@ You can also share deep links to a template's details page.
 
 ### Sharing with the community
 
-You can publish valuable templates to the Chaos Engineering community via Steadybit's [Reliability Hub](https://hub.steadybit.com/).
+You can publish valuable templates to the chaos engineering community via Steadybit's [Reliability Hub](https://hub.steadybit.com/).
 Read more in the [manage experiment template section](../../../../install-and-configure/manage-experiment-templates/README.md#share-templates).
 
 ## When to use this approach

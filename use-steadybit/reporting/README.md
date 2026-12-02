@@ -150,12 +150,12 @@ Track the progress of your Steadybit rollout by following the number of invited 
 
 ### Teams
 
-Easily report on the number of teams that have access to safe Chaos Engineering in your organization.
+Easily report on the number of teams that have access to safe chaos engineering in your organization.
 
 ![Example of teams](others-teams.png)
 
 ### Environments
 
-Find out how many environments you have created to roll out safe Chaos Engineering across your organization.
+Find out how many environments you have created to roll out safe chaos engineering across your organization.
 
 ![Example of environments](others-environments.png)

@@ -1,6 +1,6 @@
 # Install on Kubernetes/OpenShift
 
-This method will install the Steadybit Agent on your Kubernetes Cluster using [Helm](https://helm.sh), so you need to have Helm installed.
+This method will install the Steadybit agent on your Kubernetes cluster using [Helm](https://helm.sh), so you need to have Helm installed.
 
 ## Prerequisites
 
@@ -56,7 +56,7 @@ If you are running on-prem, make sure to set the URL of the platform: `--set age
 
 ### Extensions
 
-The agent's purpose is to establish communication between the platform and your systems. Discovering your systems, and bringing Chaos Engineering to a given technology, is the job of extensions.
+The agent's purpose is to establish communication between the platform and your systems. Discovering your systems, and bringing chaos engineering to a given technology, is the job of extensions.
 By default, the official Helm chart already installs the extensions [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host), [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http) and [extension-kubernetes](https://hub.steadybit.com/extension/com.steadybit.extension_kubernetes).
 
 To discover all extensions in the Kubernetes cluster, the Helm chart adds an auto-registration sidecar to the agent pod, which accesses the Kubernetes API. For more details, please take a look at the [Kubernetes auto registration](extension-registration.md#kubernetes-auto-registration) documentation.

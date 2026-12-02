@@ -9,7 +9,7 @@ You can write a query in two ways:
 * **Query UI** (default): pick keys and values from dropdowns. All conditions are combined with `AND`, which covers simple queries like "cluster `prod`, namespace `shop`".
 * **Query Language**: write the query as text. It supports everything the Query UI does, plus `OR`, `NOT`, parentheses, partial and case-insensitive matches, lists of values, presence checks, aggregations, and comments.
 
-The rest of this page is about the Query Language.
+The rest of this page is about the query language.
 
 ## How to switch between the query UI and the query language
 

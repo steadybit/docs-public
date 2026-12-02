@@ -4,7 +4,7 @@ title: Manage experiment templates
 
 # Manage experiment templates
 
-Experiment templates allow you to easily share knowledge with the teams and make it easy for everyone to do and learn Chaos Engineering. You can create your own custom experiment templates or import existing ones from a Reliability Hub.
+Experiment templates allow you to easily share knowledge with the teams and make it easy for everyone to do and learn chaos engineering. You can create your own custom experiment templates or import existing ones from a Reliability Hub.
 
 ## Permissions and scope
 
@@ -100,7 +100,7 @@ Instead of sharing template files directly, you can also use Steadybit's [hub co
 
 ### Import templates from hub
 
-The hub connection makes it super easy to benefit from the best practices of the Chaos Engineering community (e.g., via Steadybit's [Reliability Hub](https://hub.steadybit.com/)). Furthermore, if you're using Steadybit on-premise, you can easily keep multiple platforms in sync by using the hub connections via API.
+The hub connection makes it super easy to benefit from the best practices of the chaos engineering community (e.g., via Steadybit's [Reliability Hub](https://hub.steadybit.com/)). Furthermore, if you're using Steadybit on-premise, you can easily keep multiple platforms in sync by using the hub connections via API.
 
 To import a template from a hub, go to `Settings` → `Templates` → `Create Template` → `From Hub`. You first have to select a connected hub ([learn how to connect a new hub](../../integrate-with-steadybit/hubs/#connect-new-hubs)).
 

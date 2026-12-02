@@ -5,7 +5,7 @@ navTitle: Landscape
 
 # Landscape
 
-The Landscape informs your Chaos Engineering journey by letting you analyze the discovered infrastructure components in more detail. You can navigate through potential targets to, for example, look for new experiments to approach a team with, or check whether other components may be affected by a reliability issue you have found.
+The Landscape informs your chaos engineering journey by letting you analyze the discovered infrastructure components in more detail. You can navigate through potential targets to, for example, look for new experiments to approach a team with, or check whether other components may be affected by a reliability issue you have found.
 
 ## Drill-down targets
 

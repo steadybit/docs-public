@@ -43,7 +43,7 @@ The package repositories have a pull limit. If you're installing the packages on
 
 ### Configure HTTP proxy server
 
-The Steadybit Agent uses HTTP and WebSockets to communicate with the platform and to download updates. To simplify the agent deployment, consider allowing direct communication to our platform.
+The Steadybit agent uses HTTP and WebSockets to communicate with the platform and to download updates. To simplify the agent deployment, consider allowing direct communication to our platform.
 
 If you require a single entry into and out of your network, you can configure the agent to use a proxy:
 
@@ -156,7 +156,7 @@ systemctl restart steadybit-extension-host
 
 ### Agent host
 
-* Install the Agent as usual
+* Install the agent as usual
 * For each extension running on a different host, create a `/etc/steadybit/extensions.d/extension-*.yaml` to configure the remote-located extensions
 
 {% code title="/etc/steadybit/extensions.d/extension-container-172-31-16-248.yaml" %}

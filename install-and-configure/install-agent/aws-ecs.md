@@ -1,6 +1,6 @@
 # Install on Amazon ECS
 
-The Steadybit Agent can be installed on **Amazon Elastic Container Service**.
+The Steadybit agent can be installed on **Amazon Elastic Container Service**.
 
 ## Amazon ECS with EC2
 

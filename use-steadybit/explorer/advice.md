@@ -1,6 +1,6 @@
 # Advice
 
-Steadybit helps you on your Chaos Engineering journey to a reliable system by providing best practices applied to your system as advice. Advice checks whether your infrastructure configuration is appropriate and, if so, suggests, e.g., Chaos Engineering experiments to validate that your reliability mechanisms actually work. In addition, advice is fully extensible to allow you to add more best practices or customize existing ones.
+Steadybit helps you on your chaos engineering journey to a reliable system by providing best practices applied to your system as advice. Advice checks whether your infrastructure configuration is appropriate and, if so, suggests, e.g., chaos engineering experiments to validate that your reliability mechanisms actually work. In addition, advice is fully extensible to allow you to add more best practices or customize existing ones.
 
 ## Advice lifecycle
 
@@ -65,7 +65,7 @@ The environment and the target filter are [shared with the other two tabs](READM
 
 ## Query language
 
-Steadybit's [Query language](../../concepts/query-language/) fully supports advice to guide you on the Chaos Engineering journey. You can, e.g., filter targets in the Landscape and Experiments, or size targets in the Landscape by using the following attributes:
+Steadybit's [query language](../../concepts/query-language/) fully supports advice to guide you on the chaos engineering journey. You can, e.g., filter targets in the Landscape and Experiments, or size targets in the Landscape by using the following attributes:
 
 * `advice.applicable` provides a set of advice definition IDs that apply to the target, no matter in which lifecycle state.
 * `advice.status.action-needed` contains for a given target all advice in the lifecycle state 'Action Needed'

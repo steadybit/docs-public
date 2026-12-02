@@ -1,7 +1,7 @@
 ---
 title: Steadybit docs
 metaTitle: Steadybit docs
-metaDescription: Steadybit - Chaos Engineering Platform
+metaDescription: Steadybit - chaos engineering platform
 ---
 
 # Welcome to Steadybit

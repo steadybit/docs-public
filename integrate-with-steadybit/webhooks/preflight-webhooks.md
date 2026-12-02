@@ -209,7 +209,7 @@ Optionally, you can return a `message` in the HTTP response to show why the expe
 
 #### Response: Property modifications
 
-Preflight Webhooks can also modify properties of the experiment execution by returning `modifications` in the response body. Examples:
+Preflight webhooks can also modify properties of the experiment execution by returning `modifications` in the response body. Examples:
 
 ```json
 {"modifications": [

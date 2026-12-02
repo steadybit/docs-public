@@ -1,6 +1,6 @@
 # Install on Windows hosts
 
-Steadybit Agent is packaged as a Windows _.msi_ installer. Unlike the Linux installation, the [extension-host-windows](https://hub.steadybit.com/target/com.steadybit.extension_host_windows.host) is not bundled and has to be installed separately.
+The Steadybit agent is packaged as a Windows _.msi_ installer. Unlike the Linux installation, the [extension-host-windows](https://hub.steadybit.com/target/com.steadybit.extension_host_windows.host) is not bundled and has to be installed separately.
 
 ## Agent installation
 
@@ -27,7 +27,7 @@ msiexec /i SteadybitAgentInstaller.msi \`
 
 ### Configure HTTP proxy server
 
-The Steadybit Agent uses HTTP and WebSockets to communicate with the platform. To simplify the agent deployment, consider allowing direct communication to our platform.
+The Steadybit agent uses HTTP and WebSockets to communicate with the platform. To simplify the agent deployment, consider allowing direct communication to our platform.
 
 If you require a single entry into and out of your network, you can configure the agent to use a proxy server. Enter your proxy server settings during installation in the GUI or add the following command line flags to the terminal installation command:
 
@@ -102,13 +102,13 @@ Additional JVM options — for example to tune the heap size — go into the age
 
 ## Certificates
 
-By default, the Steadybit Agent (version 2.2.2 and later) will pick up the certificates trusted by the system.
+By default, the Steadybit agent (version 2.2.2 and later) will pick up the certificates trusted by the system.
 
 If you don't want this, remove the option `-Djavax.net.ssl.trustStoreType=Windows-ROOT` from the agent's [JVM options file](#java-virtual-machine-options) and restart the _SteadybitAgent_ service. It will then use the bundled Java runtime's keystore, which can be managed using `keytool`. The runtime is located at `C:\Program Files\Steadybit GmbH\Steadybit Agent\runtime` (≥ 2.4.0) or `C:\Program Files\Steadybit GmbH\Steadybit Agent\Core\jre` (< 2.4.0).
 
 ## Uninstalling the Steadybit agent
 
-Here are two methods to remove the Steadybit Agent from your Windows computer:
+Here are two methods to remove the Steadybit agent from your Windows computer:
 
 ### Method 1: Using Windows settings
 
@@ -128,7 +128,7 @@ This method uses the modern Windows Settings panel, which is common in Windows 1
    * Click the three vertical dots (`...`) next to "Steadybit Agent" and select **Uninstall**.
 6. **Follow Uninstaller Prompts:**
    * A confirmation pop-up might appear asking if you're sure. Click **Uninstall** again if prompted.
-   * The Steadybit Agent's own uninstaller will then launch. Follow any instructions it provides to complete the removal.
+   * The Steadybit agent's own uninstaller will then launch. Follow any instructions it provides to complete the removal.
 
 ### Method 2: Using Control Panel
 
@@ -147,4 +147,4 @@ This method uses the traditional Control Panel interface, which has been around 
    * An **Uninstall** button (or sometimes "Uninstall/Change") will appear at the top of the list or when you right-click the entry. Click this button.
 5. **Follow Uninstaller Prompts:**
    * A confirmation pop-up might appear. Confirm that you want to uninstall.
-   * The Steadybit Agent's own uninstaller will then launch. Follow any instructions it provides to complete the removal.
+   * The Steadybit agent's own uninstaller will then launch. Follow any instructions it provides to complete the removal.

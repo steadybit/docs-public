@@ -1,10 +1,10 @@
 # Extension kits
 
-Steadybit's Extension Kits allow you to extend the Chaos Engineering capabilities by adding support for additional technologies or proprietary applications. So, you only need to know about these kits if you are considering authoring a custom extension.
+Steadybit's extension kits allow you to extend the chaos engineering capabilities by adding support for additional technologies or proprietary applications. So, you only need to know about these kits if you are considering authoring a custom extension.
 
 Steadybit provides development kits for the following purposes:
 
-* [ActionKit](extension-kits.md#actionkit) to create your own custom Chaos Engineering attacks, checks (e.g., into your observability tooling), and load test integrations
+* [ActionKit](extension-kits.md#actionkit) to create your own custom chaos engineering attacks, checks (e.g., into your observability tooling), and load test integrations
 * [AdviceKit](extension-kits.md#advicekit) to implement your own [advice](../../use-steadybit/explorer/advice.md) and make it easier to identify experiments and track progress
 * [DiscoveryKit](extension-kits.md#discoverykit) to support discovery of new infrastructure components
 * [EventKit](extension-kits.md#eventkit) to send events about running experiments from Steadybit to other third-party applications (e.g., observability)

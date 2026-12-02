@@ -82,4 +82,4 @@ You have now successfully run an experiment with Steadybit in a Kubernetes envir
 
 Check how the shop's behavior differs when using a [different implementation of the products endpoint](https://github.com/steadybit/shopping-demo?tab=readme-ov-file#products-rest-endpoint). Alternatively, explore your next experiment using the [explorer landscape](../../use-steadybit/explorer/landscape.md) and get [advice](../../use-steadybit/explorer/advice.md) to learn how to improve your system's reliability.
 
-Eventually, before rolling it out to more users, make sure to [set up proper environments](../../install-and-configure/manage-environments/) and [create teams](../../install-and-configure/manage-teams-and-users/) to benefit from Steadybit's safety in Chaos Engineering rollouts.
+Eventually, before rolling it out to more users, make sure to [set up proper environments](../../install-and-configure/manage-environments/) and [create teams](../../install-and-configure/manage-teams-and-users/) to benefit from Steadybit's safety in chaos engineering rollouts.

@@ -1,6 +1,6 @@
 # Install using Docker Compose
 
-This method will install the Steadybit Agent on your machine using Docker Compose. It will run the agent as well as the [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http), [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), and [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host).
+This method will install the Steadybit agent on your machine using Docker Compose. It will run the agent as well as the [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http), [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), and [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host).
 
 ## Prerequisites
 
@@ -49,7 +49,7 @@ In case you don't want to deploy to Docker directly using the script or you need
 
 ### Configure HTTP proxy server
 
-The Steadybit Agent uses HTTP and WebSockets to communicate with the platform. To simplify the agent deployment, consider allowing direct communication to our platform.
+The Steadybit agent uses HTTP and WebSockets to communicate with the platform. To simplify the agent deployment, consider allowing direct communication to our platform.
 
 If a single entry into and out of your network is required, you can configure the agent to use an HTTP proxy. Export the following environment variables before running the script or edit the Docker Compose configuration printed by the `config` command.
 

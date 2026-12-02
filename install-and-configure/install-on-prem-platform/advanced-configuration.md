@@ -403,7 +403,7 @@ parameter: Claude Sonnet 5.5 and Haiku 5.5, for example, fail every request that
 
 ## Endpoint rate limits
 
-Rate limits protect the UI, API, and Agent endpoints of the Steadybit platform. They can be enabled or disabled by setting the environment variable 
+Rate limits protect the UI, API, and agent endpoints of the Steadybit platform. They can be enabled or disabled by setting the environment variable 
 `steadybit.ratelimit.enabled` to `true` or `false`.
 
 Rate limits restrict the number of processable requests in a given timeframe. Every request reduces this capacity and will fail if none is left. After a given
@@ -451,7 +451,7 @@ steadybit.ratelimit.configurations.UI_GENERAL.perTenant.refill-unit=s
 
 ### Rate limit metrics
 
-The Steadybit Platform provides the following rate limit metrics:
+The Steadybit platform provides the following rate limit metrics:
 
 | Metric                       | Labels                                                                                                                            | Value                      |
 |------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|----------------------------|

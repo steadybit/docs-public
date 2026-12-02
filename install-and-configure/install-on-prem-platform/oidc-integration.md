@@ -5,7 +5,7 @@ navTitle: OIDC integration
 
 # OIDC integration
 
-The Steadybit Platform supports integration with OpenID Connect (OIDC) for centralized user management.
+The Steadybit platform supports integration with OpenID Connect (OIDC) for centralized user management.
 This integration enables OIDC-based authentication and automatic team membership assignment.
 
 ## Activation
@@ -43,7 +43,7 @@ The platform reads the IdP's endpoints from its provider configuration at `<issu
 
 ID tokens are accepted with every signature algorithm the keys in the IdP's JWK Set support (for example `RS256`, `PS256` or `ES256`). ID tokens signed with the client secret (`HS256`) are not supported.
 
-When a user authenticates via OIDC in the Steadybit Platform for the first time, a corresponding Steadybit user object is created.
+When a user authenticates via OIDC in the Steadybit platform for the first time, a corresponding Steadybit user object is created.
 The user has the type `user` (see [Permissions](../manage-teams-and-users/permissions.md)). If the ID token contains a groups claim, the user is automatically assigned to the corresponding teams (see [Synchronization](#synchronization)).
 
 For detailed OIDC authentication configuration parameters, refer to [OpenID Connect authentication](./advanced-configuration.md#openid-connect-authentication).

@@ -1,6 +1,6 @@
 # Configuration options
 
-There are plenty of options for the agent that can be controlled using Environment variables.
+There are plenty of options for the agent that can be controlled using environment variables.
 
 | Environment Variable                                                      | Description                                                                                                                                                |
 |---------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
