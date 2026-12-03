@@ -78,17 +78,15 @@ If you want to disable some, or all, of the default extensions, please set the f
 * [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http): `--set extension-http.enabled=false`
 * [extension-kubernetes](https://hub.steadybit.com/extension/com.steadybit.extension_kubernetes): `--set extension-kubernetes.enabled=false`
 
-## Alternative installations
+### Alternatives
 
-Some platforms need settings beyond the [installation](#installation) above. Pick the section for your platform.
+Some platforms need settings beyond the commands above. Pick the section for your platform.
 
-### OpenShift
+#### OpenShift
 
 The SecurityContextConstraints for OpenShift are included in our Helm chart. You only need to configure the container runtime, which depends on your OpenShift version.
 
-#### OpenShift before 4.18
-
-Configure the CRI-O container runtime:
+**OpenShift before 4.18:** configure the CRI-O container runtime.
 
 ```bash
 helm repo add steadybit https://steadybit.github.io/helm-charts
@@ -101,9 +99,7 @@ helm template steadybit-agent --namespace steadybit-agent \
   steadybit/steadybit-agent
 ```
 
-#### OpenShift 4.18 and later
-
-Configure the CRI-O container runtime and the crun container engine:
+**OpenShift 4.18 and later:** configure the CRI-O container runtime and the crun container engine.
 
 ```bash
 helm repo add steadybit https://steadybit.github.io/helm-charts
@@ -118,7 +114,7 @@ helm template steadybit-agent --namespace steadybit-agent \
   steadybit/steadybit-agent
 ```
 
-### Rancher (RKE2 / K3s)
+#### Rancher (RKE2 / K3s)
 
 Rancher's RKE2 and K3s run an embedded containerd whose socket is not at the usual location, so the container extension needs to be pointed at it. This also applies to local clusters based on K3s, such as k3d and Rancher Desktop.
 
@@ -142,7 +138,7 @@ If the socket path is wrong, the pods of the container extension stay in `Contai
 
 Rancher RKE1 clusters are Docker-based. Use `--set extension-container.container.engine=docker` instead; no further configuration is required.
 
-### GKE Autopilot
+#### GKE Autopilot
 
 You can install the agent and extensions on Google Kubernetes Engine Autopilot clusters (1.32.1-gke.1729000 or later). Due to restrictions imposed by GKE, host attacks won't be available.
 
@@ -178,7 +174,7 @@ helm upgrade --install steadybit-agent --namespace steadybit-agent \
 ```
 
 
-### Generate Kubernetes manifests
+#### Generate Kubernetes manifests
 
 We currently don't provide a static Kubernetes manifest, but you can generate it from the Helm chart. We recommend using the Helm chart, as it is easier to update the agent and extensions.
 
