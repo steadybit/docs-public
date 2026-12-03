@@ -50,6 +50,8 @@ kubectl get nodes -o wide
 
 The column `CONTAINER-RUNTIME` shows you the runtime you are using. You can find more details in the [official Kubernetes documentation](https://kubernetes.io/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use/).
 
+A version with a `-k3s` suffix, such as `containerd://2.0.5-k3s1`, means K3s or RKE2: see [Rancher (RKE2 / K3s) installation](#alternative-rancher-rke2-k3s-installation) for the additional settings.
+
 ### Configure custom on-prem platform
 
 If you are running on-prem, make sure to set the URL of the platform: `--set agent.registerUrl=<your-platform-url>`
@@ -111,7 +113,7 @@ helm template steadybit-agent --namespace steadybit-agent \
 
 ### Alternative: Rancher (RKE2 / K3s) installation
 
-Rancher's RKE2 and K3s run an embedded containerd whose socket is not at the usual location, so the container extension needs to be pointed at it.
+Rancher's RKE2 and K3s run an embedded containerd whose socket is not at the usual location, so the container extension needs to be pointed at it. This also applies to local clusters based on K3s, such as k3d and Rancher Desktop.
 
 ```bash
 helm repo add steadybit https://steadybit.github.io/helm-charts
