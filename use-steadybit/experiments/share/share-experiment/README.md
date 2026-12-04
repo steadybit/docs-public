@@ -14,8 +14,8 @@ Use this when another team should use a specific experiment as-is and the owning
 
 Two teams are involved:
 
-* **Owning Team** — owns the experiment, controls the design, and decides which other teams it is shared with.
-* **Receiving Team** — picked when sharing; gets read-only access to the design and full control over the runs.
+* **Owning team** — owns the experiment, controls the design, and decides which other teams it is shared with.
+* **Receiving team** — picked when sharing; gets read-only access to the design and full control over the runs.
 
 A shared experiment is not duplicated. The receiving team sees the same instance as the owning team, just with restricted edit rights.
 
@@ -29,7 +29,7 @@ A shared experiment is not duplicated. The receiving team sees the same instance
 
 ## Permissions
 
-Only **Administrators** and **Team Owners** can share an experiment.
+Only **Administrators** and **Team owners** can share an experiment.
 See [Permissions](../../../../install-and-configure/manage-teams-and-users/permissions.md) for details.
 
 A team that an experiment has been shared with can:
@@ -52,7 +52,7 @@ Choose the team you want to share it with and confirm.
 
 ## Find shared experiments
 
-Experiments shared with your team appear in **Experiments** → **Shared Designs** and can be filtered based on the owning team.
+Experiments shared with your team appear in **Experiments** → **Shared designs** and can be filtered based on the owning team.
 From there you can run, schedule, or override run properties just like for your own experiments.
 
 ![List of shared experiment designs](30-experiment-shared.png)

@@ -28,8 +28,8 @@ A preflight action integration has the following parameters to be specified:
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Name**                             | The preflight action's name, as shown in the experiment run.                                                                                      |
 | **Team**                             | If no team is specified, preflight actions will be performed for all teams. If you specify a team, preflight actions are only performed for that t|
-| **Preflight Action**                 | The Preflight Action to use from a registered extension                                                                                           |
-| **Triggers**                         | When the Preflight Action should trigger                                                                                                          |
+| **Preflight action**                 | The preflight action to use from a registered extension                                                                                           |
+| **Triggers**                         | When the preflight action should trigger                                                                                                          |
 | - _Before the experiment is started_ | default - can't be turned off                                                                                                                     |
 | - _While the experiment is running_  | The interval specifies how long Steadybit waits between the end of one execution of the preflight action and the next.                            |
 

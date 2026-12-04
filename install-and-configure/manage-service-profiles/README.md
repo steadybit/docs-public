@@ -65,7 +65,7 @@ This allows you to:
 - Select experiment templates that match the technology stack and failure modes relevant to your services
 - Standardize the reliability evaluation across all teams and services
 
-Custom profiles are managed in **Settings** → **Service Profiles**.
+Custom profiles are managed in **Settings** → **Service profiles**.
 
 ![Custom Service Profile](service-profile.png)
 

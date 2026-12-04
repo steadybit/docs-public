@@ -50,9 +50,9 @@ Learn more on [managing properties](../manage-properties/) and [using properties
 
 A template placeholder defines occurrences where the exact value needs to be specified whenever one uses a template. A template placeholder consists of a
 
-* **Displayed Name**: a human-readable name shown to the user of a template (e.g., `AWS Zone` or `Kubernetes Deployment`)
-* **Placeholder Key**: defines all occurrences in the template that should be replaced later on (e.g., `[[aws_zone]]` or `[[k8s_deployment]]`)
-* **Placeholder Description**: shown when using the template, to help users understand the value. The description supports Markdown and can include, e.g., the intention of the placeholder and a question to ask for the value.
+* **Displayed name**: a human-readable name shown to the user of a template (e.g., `AWS Zone` or `Kubernetes Deployment`)
+* **Placeholder key**: defines all occurrences in the template that should be replaced later on (e.g., `[[aws_zone]]` or `[[k8s_deployment]]`)
+* **Placeholder description**: shown when using the template, to help users understand the value. The description supports Markdown and can include, e.g., the intention of the placeholder and a question to ask for the value.
 
 ### Template description
 

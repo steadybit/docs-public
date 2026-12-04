@@ -14,7 +14,7 @@ Use this when sharing must cross a Steadybit platform boundary, or when the expe
 Two artifacts are involved:
 
 * **Exported JSON file** — a snapshot of the experiment's design at the moment of export, including team and environment references.
-* **Imported Experiment** — a new experiment created from the file in the importing platform. Once imported, it is a regular, fully editable experiment with no link back to the original.
+* **Imported experiment** — a new experiment created from the file in the importing platform. Once imported, it is a regular, fully editable experiment with no link back to the original.
 
 Because the file is a snapshot, file import/export creates a **detached copy** rather than a live link.
 
@@ -31,7 +31,7 @@ To apply updates, re-export and re-import — or use [Service provided experimen
 
 ## Export an experiment
 
-Open the experiment in the designer and click ![Export Button](exportButton.png) **View Experiment as JSON**.
+Open the experiment in the designer and click ![Export Button](exportButton.png) **View experiment as JSON**.
 
 ![Experiment Editor Export](editorExport.png)
 
@@ -42,7 +42,7 @@ From there, you can edit it in the JSON editor of your choice.
 
 ## Import an experiment
 
-Click **New Experiment** in the experiment list and drop a JSON file onto the upload area (or click to pick one).
+Click **New experiment** in the experiment list and drop a JSON file onto the upload area (or click to pick one).
 The file is parsed, imported, and the resulting experiment is opened in the designer.
 
 ![New Experiment](newExperiment.png)

@@ -18,7 +18,7 @@ To install the agent, you must be able to access the following URLs via HTTPS (4
 
 * https://platform.steadybit.com (Platform)
 * https://packages.steadybit.com with redirect to https://europe-west1-yum.pkg.dev and europe-west1-apt.pkg.dev (.deb and .rpm packages)
-* https://get.steadybit.com (Setup Scripts)
+* https://get.steadybit.com (Setup scripts)
 
 ## Agent installation
 

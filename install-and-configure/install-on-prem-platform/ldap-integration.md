@@ -47,8 +47,8 @@ The Steadybit platform can synchronize users and team associations from LDAP at 
 
 The platform queries the configured LDAP groups and synchronizes user accounts based on group membership:
 
-- **Administrator Users**: Retrieved from the LDAP group specified in `STEADYBIT_AUTH_LDAP_SYNC_ADMIN_GROUP_DN`
-- **Regular Users**: Retrieved from the LDAP group specified in `STEADYBIT_AUTH_LDAP_SYNC_USER_GROUP_DN`
+- **Administrator users**: Retrieved from the LDAP group specified in `STEADYBIT_AUTH_LDAP_SYNC_ADMIN_GROUP_DN`
+- **Regular users**: Retrieved from the LDAP group specified in `STEADYBIT_AUTH_LDAP_SYNC_USER_GROUP_DN`
 
 Users are created or updated in the Steadybit platform based on LDAP data. How group members are read is described in [Group members and nested groups](#group-members-and-nested-groups).
 

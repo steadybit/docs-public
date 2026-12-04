@@ -13,7 +13,7 @@ Instead of managing scattered experiments, validations, and reports separately, 
 
 A service is defined by three core elements:
 
-- **Target Scope** — the environment and query that resolve the targets belonging to this service (e.g., all Kubernetes resources of a Kubernetes service, a set of virtual machines, or cloud-managed services)
+- **Target scope** — the environment and query that resolve the targets belonging to this service (e.g., all Kubernetes resources of a Kubernetes service, a set of virtual machines, or cloud-managed services)
 - **Validations** — checks or load tests (HTTP, Datadog, Dynatrace, Prometheus, k6, and more) that define what 'healthy' means for this service while an experiment runs. Refer to our [Reliability Hub](https://hub.steadybit.com/?kind=CHECK%2CLOAD_TEST) for a complete list of available actions
 - **Properties** — optional custom metadata to categorize and describe a service (e.g. business criticality, service owner)
 
@@ -25,7 +25,7 @@ Based on how thoroughly and how recently those have been validated, Steadybit de
 ## Service detail
 
 Once a service is set up, its detail view gives you a tab per profile category (e.g., Scalability, Redundancy, Dependencies).
-Within each tab, it distinguishes between _Provided Experiments_, _Custom Experiments_, and _Advice_ (see below).
+Within each tab, it distinguishes between _Provided experiments_, _Custom experiments_, and _Advice_ (see below).
 
 The header bar always shows you a quick summary of the service — the environment it uses, the number of resolved targets, active validations, any service properties, and the associated [risk](#risk).
 
@@ -40,7 +40,7 @@ Experiments are grouped by the categories defined in the service profile (e.g., 
 Each card shows the experiment name, its last run status, and a quick-run button.
 You can filter the list by category using the filter pills at the top.
 
-The generated experiments use your service's targets and validations directly — for example, the **Pod Redundancy** experiment is created as `SHOP-3073 Pod Redundancy` and scoped to the exact pods in your service's target scope.
+The generated experiments use your service's targets and validations directly — for example, the **Pod redundancy** experiment is created as `SHOP-3073 Pod redundancy` and scoped to the exact pods in your service's target scope.
 
 ![Service's provided experiment for pod redundancy](./service-detail-provided-experiment.png)
 
@@ -50,7 +50,7 @@ Beyond provided experiments, you can link any existing experiment to the service
 
 ![Service's custom experiments](./service-detail-custom.png)
 
-Click **Link Experiments** to associate one or more existing experiments with the service.
+Click **Link experiments** to associate one or more existing experiments with the service.
 Linked experiments appear alongside the provided experiments, giving your team a complete picture of all reliability validation for this service.
 
 You can use the `Service Validation` step inside a custom experiment to reuse the service's validations, or use other actions (e.g. checks or load tests) to validate your infrastructure's behavior.
@@ -103,8 +103,8 @@ The risk is also surfaced outside the service detail page so you can spot where 
 
 You can explore the targets of a service directly from two entry points:
 
-- **Services overview** — click **Explore Services** to open the Explorer with all targets across all services.
-- **Service detail** — click **Explore Targets** in the top-right corner to open the Explorer scoped to the targets of that specific service.
+- **Services overview** — click **Explore services** to open the Explorer with all targets across all services.
+- **Service detail** — click **Explore targets** in the top-right corner to open the Explorer scoped to the targets of that specific service.
 
 In the Explorer, you can group and filter targets by any attribute — for example, by Kubernetes labels, AWS zone, or deployment — to understand how your service's infrastructure is distributed and identify potential reliability gaps.
 
@@ -120,7 +120,7 @@ These attributes are available throughout Steadybit: use them in the Explorer to
 
 ## Managing services
 
-Create a new service via **Services** → **New Service** and configure it through four tabs: _Target Scope_, _Validations_, _Properties_, and _Customize_.
+Create a new service via **Services** → **New service** and configure it through four tabs: _Target scope_, _Validations_, _Properties_, and _Customize_.
 A service can be created and edited by administrators or team owners.
 A team member can instantiate and run experiments, link custom experiments, and validate advice.
 
@@ -143,7 +143,7 @@ They are used as the steady-state checks in provided experiments.
 
 ![Editing service's validations](./service-edit-validations.png)
 
-Click **Add Validation** to pick from available actions of type `check` or `load test`.
+Click **Add validation** to pick from available actions of type `check` or `load test`.
 Common validations include:
 
 - HTTP checks

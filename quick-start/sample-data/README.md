@@ -45,10 +45,10 @@ Provided experiments are automatically generated from the service profile and sc
 
 | Experiment                                  | Category    | Description                                                                                           |
 |---------------------------------------------|-------------|-------------------------------------------------------------------------------------------------------|
-| **Pod Redundancy**                          | Redundancy  | Gradually reduces the redundancy of the service to verify it still provides its services             |
-| **Unavailable Downstream Dependency**       | Dependency  | Blocks a downstream dependency of the service's container to verify graceful degradation             |
-| **Fill Container Memory Progressively**     | Scalability | Gradually fills the memory of the service's containers to verify graceful handling                    |
-| **Stress Container CPU Progressively**      | Scalability | Gradually stresses the CPU of the service's containers to verify graceful handling                    |
+| **Pod redundancy**                          | Redundancy  | Gradually reduces the redundancy of the service to verify it still provides its services             |
+| **Unavailable downstream dependency**       | Dependency  | Blocks a downstream dependency of the service's container to verify graceful degradation             |
+| **Fill container memory progressively**     | Scalability | Gradually fills the memory of the service's containers to verify graceful handling                    |
+| **Stress container CPU progressively**      | Scalability | Gradually stresses the CPU of the service's containers to verify graceful handling                    |
 
 #### Custom experiments
 
@@ -58,16 +58,16 @@ Most of these are generated from [reliability advice](../../use-steadybit/explor
 | Experiment                                                 | Category   | Related Advice / Template                                                                                                                                                                | Description                                                                                                                                                              |
 |------------------------------------------------------------|------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | **Gateway survives unavailability of third-party service** | Dependency | [Third-Party Service Is Unavailable for a Kubernetes Deployment](https://hub.steadybit.com/template/kubernetes-deployment.third-party-service-unavailable?freeText=third-party+service)  | Tests whether the gateway deployment continues to function when a dependent service (`toys-bestseller`) becomes unavailable by blocking container network traffic         |
-| **Zone Outage of eu-central-1a for gateway**               | Redundancy | [Schedule Pods Across Zones](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.single-zone)                                                                     | Simulates an availability zone outage to verify that traffic is properly routed to healthy pods in other zones and pods recover within 60 seconds                         |
-| **Zone Outage of eu-central-1a for toys-bestseller**       | Redundancy | [Schedule Pods Across Zones](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.single-zone)                                                                     | Same zone outage scenario targeting the `toys-bestseller` service to verify zone redundancy                                                                               |
-| **Memory Overload of toys-bestseller**                     | Scalability | [Limit Memory Resources](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.k8s-memory-limit)                                                                    | Fills container memory to 80% capacity to verify the application handles memory pressure gracefully, including proper OOM handling and recovery                           |
+| **Zone outage of eu-central-1a for gateway**               | Redundancy | [Schedule Pods Across Zones](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.single-zone)                                                                     | Simulates an availability zone outage to verify that traffic is properly routed to healthy pods in other zones and pods recover within 60 seconds                         |
+| **Zone outage of eu-central-1a for toys-bestseller**       | Redundancy | [Schedule Pods Across Zones](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.single-zone)                                                                     | Same zone outage scenario targeting the `toys-bestseller` service to verify zone redundancy                                                                               |
+| **Memory overload of toys-bestseller**                     | Scalability | [Limit Memory Resources](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.k8s-memory-limit)                                                                    | Fills container memory to 80% capacity to verify the application handles memory pressure gracefully, including proper OOM handling and recovery                           |
 | **Unhealthiness of toys-bestseller is detected**           | Redundancy | [Probes Configured](https://hub.steadybit.com/advice/com.steadybit.extension_kubernetes.advice.k8s-probes)                                                                               | Verifies that Kubernetes detects unhealthy containers via health probes, restarts them, and routes traffic appropriately during recovery                                  |
 
 ### Experiment runs
 
 The sample data includes a history of experiment runs showing:
 
-- **Completed runs**: Experiments that passed all validations, demonstrating reliability (e.g. **Zone Outage of eu-central-1a for toys-bestseller**)
+- **Completed runs**: Experiments that passed all validations, demonstrating reliability (e.g. **Zone outage of eu-central-1a for toys-bestseller**)
 - **Failed runs**: Experiments that detected issues (e.g., "Check failure"), showing how Steadybit identifies reliability problems (e.g. **Gateway survives unavailability of third-party service**)
 
 This allows you to understand what is going on in your system and analyze turbulent conditions.
@@ -113,7 +113,7 @@ When opening up Steadybit, you're welcomed by the dashboard showing you a summar
 ### Reviewing service and service's risk
 
 You can explore the **Online Shop** service by jumping from the dashboard's service widget to the **Online Shop** service.
-Review its target scope, validations, and properties in the header bar and browse the **Provided Experiments**, **Custom Experiments**, and **Advice** tabs to understand how reliability work is bundled for this application.
+Review its target scope, validations, and properties in the header bar and browse the **Provided experiments**, **Custom experiments**, and **Advice** tabs to understand how reliability work is bundled for this application.
 
 ![Service Detail](10-service.png)
 
@@ -153,7 +153,7 @@ Open any experiment to explore its design, including:
 Review the reliability recommendations for the sample workloads either
 
 * in the service **Online Shop**, where the applicable advice is linked, or
-* in the **Explorer**, by activating **Show Advice** in the landscape, or
+* in the **Explorer**, by activating **Show advice** in the landscape, or
 * on the **Advice** tab
 
 ![Service showing sample advice for simulated Kubernetes environment](40-advice-service.png)
@@ -165,8 +165,8 @@ Review the reliability recommendations for the sample workloads either
 
 Navigate via
 
-* **Services** → **Explore Services**, which opens the **Explorer** so you can drill down into your targets, or
-* check out the **Explorer**'s **Kubernetes Cluster** view to browse the simulated Kubernetes resources and their attributes
+* **Services** → **Explore services**, which opens the **Explorer** so you can drill down into your targets, or
+* check out the **Explorer**'s **Kubernetes cluster** view to browse the simulated Kubernetes resources and their attributes
 
 ![Explorer showing a simulated Kubernetes environment](10-explorer.png)
 

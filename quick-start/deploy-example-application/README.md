@@ -194,7 +194,7 @@ ip-192-168-53-195.us-west-2.compute.internal   Ready    <none>   113s   v1.17.12
 ip-192-168-68-23.us-west-2.compute.internal    Ready    <none>   118s   v1.17.12-eks-7684af
 ```
 
-**Deploy the Shopping Demo**
+**Deploy the shopping demo**
 
 Now we use Helm to deploy the demo by running the following command:
 

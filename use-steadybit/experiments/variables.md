@@ -153,8 +153,8 @@ Each run still selects its values independently when it starts (see above), so t
 
 #### Run with sample values
 
-The primary _Run Experiment_ button lets each run pick its own dynamic values at start.
-If you instead want to run the experiment with exactly the sample values in the editor, open the split button next to _Run Experiment_ and choose **Run with sample values**.
+The primary _Run experiment_ button lets each run pick its own dynamic values at start.
+If you instead want to run the experiment with exactly the sample values in the editor, open the split button next to _Run experiment_ and choose **Run with sample values**.
 
 ![Run Experiment split button with the 'Run with sample values' option](variables-run-experiment-split-button.png)
 
