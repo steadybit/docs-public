@@ -42,13 +42,30 @@ Make sure to [install the agents](../set-up-agents/) afterwards into the same en
 
 * You have a running [minikube](https://minikube.sigs.k8s.io/docs/start/) installation
 
+**Requirements**
+
+The example application and the Steadybit agent with its default extensions need, together on one node:
+
+| Setup                    | Minimum              | Recommended          |
+|--------------------------|----------------------|----------------------|
+| Example application      | 3 CPUs, 4 GiB memory | 4 CPUs, 6 GiB memory |
+| Lite example application | 2 CPUs, 3 GiB memory | 2 CPUs, 3 GiB memory |
+
+A plain `minikube start` gets 2 CPUs: enough for the lite version only. With less than 3 CPUs, the full example application leaves the Steadybit agent `Pending`.
+
+{% hint style="info" %}
+minikube's default docker driver gets no more than Docker itself has. With Docker Desktop, raise its limits first, under **Settings > Resources**, to at least the CPUs and memory you give minikube.
+{% endhint %}
+
 **Start your minikube cluster**
 
 From a terminal, run:
 
 ```bash
-minikube start
+minikube start --cpus 4 --memory 6g
 ```
+
+On a smaller machine, start it with `minikube start --cpus 2 --memory 3g` and deploy the lite version below.
 
 You can access your cluster with:
 
@@ -73,6 +90,8 @@ helm upgrade steadybit-shopping-demo \
     steadybit-shopping-demo/steadybit-shopping-demo
 ```
 
+For the lite version, which runs without any Java service (a gateway, toys, inventory, and checkout), add `--set lite=true` to the `helm upgrade` command.
+
 Verify that all Shopping Demo pods are running:
 
 ```bash
@@ -83,15 +102,21 @@ You will see the following result, all pods are ready if you can see the status 
 
 ```bash
 NAME                                  READY   STATUS    RESTARTS   AGE
-fashion-bestseller-79b9698f88-557vt   1/1     Running   0          11s
-gateway-7fc74f7f9b-tshzg              1/1     Running   0          11s
-hot-deals-75cb898ff7-wrnxc            1/1     Running   0          10s
-postgres-68f9db56cc-wxxth             1/1     Running   0          10s
-toys-bestseller-6df5bd864f-kzrt9      1/1     Running   0          11s
-orders-dcf644b8-g277b                 1/1     Pending   0          10s
-inventory-7895d47cb7-sfdqb            1/1     Pending   0          10s
-activemq-6dd55b4b7-wqmk6              1/1     Running   0          11s
+activemq-58c5585f6-57zcv              1/1     Running   0          75s
+checkout-fdb48f86f-vl4ml              1/1     Running   2          75s
+fashion-bestseller-7d759b9f76-lx95h   1/1     Running   0          75s
+gateway-75c6d4795b-v269b              1/1     Running   0          75s
+hot-deals-5bcf59495d-jwzqf            2/2     Running   0          75s
+inventory-67fffc76b6-jzgbs            1/1     Running   0          75s
+orders-867f55c67d-wfgtx               1/1     Running   0          75s
+toys-bestseller-54cbf889f9-6pmj5      1/1     Running   0          75s
 ```
+
+The Java services take a minute or more to start. `checkout` restarts a few times until ActiveMQ is up; that is expected.
+
+{% hint style="warning" %}
+**Pods stay `Pending` or restart again and again?** `kubectl describe pod <name> --namespace steadybit-shopping-demo` tells why. `Insufficient cpu` or `Insufficient memory` means the node is too small, and repeated `Liveness probe failed` events mean it is overloaded. Give minikube (and Docker Desktop) more CPUs and memory, or deploy the lite version.
+{% endhint %}
 
 You can do a local port forward to your minikube to open the `gateway` service via your browser:
 
