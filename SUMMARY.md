@@ -39,6 +39,7 @@
   * [Database runbooks](install-and-configure/install-on-prem-platform/database-runbooks.md)
   * [Maintenance & incident support](install-and-configure/install-on-prem-platform/maintenance-and-incident-support.md)
   * [OIDC integration](install-and-configure/install-on-prem-platform/oidc-integration.md)
+  * [MCP server with OAuth](install-and-configure/install-on-prem-platform/mcp-oauth.md)
   * [LDAP integration](install-and-configure/install-on-prem-platform/ldap-integration.md)
 * [Manage teams and users](install-and-configure/manage-teams-and-users/README.md)
   * [Teams](install-and-configure/manage-teams-and-users/teams.md)
