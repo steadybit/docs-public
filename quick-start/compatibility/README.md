@@ -133,6 +133,10 @@ Steadybit can interfere with traffic routed through ingress controllers in the c
 | Azure Kubernetes Service (AKS)            | ✅                     | ✅                     | ✅                   | ✅                   |
 | minikube                                  | ✅                     | ✅                     | ✅                   | ✅                   |
 
+{% hint style="warning" %}
+HAProxy Block Traffic and HAProxy Delay Traffic are deprecated and will be removed in a future release. They support the community [HAProxy Kubernetes Ingress Controller](https://github.com/haproxytech/kubernetes-ingress) up to 3.2.x (Helm chart 1.54.x and older). Version 3.4.0 and later removed the config snippets these attacks rely on and are not supported. The OpenShift router is not supported.
+{% endhint %}
+
 ## Physical and virtual hosts
 
 The following attacks are available when working with physical hosts and virtual machines. Every Linux distribution listed below is supported on x86-64 and on 64-bit ARM alike; only the Windows rows are limited to x86-64. See [Supported CPU architectures](./#supported-cpu-architectures) for details.
