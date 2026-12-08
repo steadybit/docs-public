@@ -7,8 +7,8 @@ This method will install the Steadybit agent on your machine using Docker Compos
 To install the agent, you must be able to access the following URLs via HTTPS (443) on your target environment:
 
 * https://platform.steadybit.com (Platform)
-* https://get.steadybit.com (Setup Scripts)
-* https://ghcr.io and https://github.com (Container Images)
+* https://get.steadybit.com (Setup scripts)
+* https://ghcr.io and https://github.com (Container images)
 
 ## Supported platforms:
 

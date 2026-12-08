@@ -25,11 +25,11 @@ If you put the client certificate into the container some other way, use this op
 
 In case the private key is password protected, you can specify it as well:
 
-**Using a Value**
+**Using a value**
 
 `agent.extensions.tls.clientCertificate.key.password.value=password123`
 
-**Using a Secret**
+**Using a secret**
 
 `agent.extensions.tls.clientCertificate.key.password.valueFrom.secretKeyRef.name=some-secret`\
 `agent.extensions.tls.clientCertificate.key.password.valueFrom.secretKeyRef.key=some-key`
@@ -38,7 +38,7 @@ In case the private key is password protected, you can specify it as well:
 
 In case the extension uses custom CAs that are not known to the agent, you can add them as well:
 
-**Using a Volume Mount**
+**Using a volume mount**
 
 The volume in this sample refers to a config map, but any other volume config would work as well.
 
@@ -46,7 +46,7 @@ The volume in this sample refers to a config map, but any other volume config wo
 `agent.extraVolumes[0].name=extra-certs`\
 `agent.extraVolumes[0].configMap.name=self-signed-ca`
 
-**Using a Container Path**
+**Using a container path**
 
 If you put the extra CAs into the container another way, you can specify the path to it:
 
@@ -91,13 +91,13 @@ For the extension to require client certificates, you need to configure both the
 
 ### Server certificate
 
-**Using a Secret**
+**Using a secret**
 
 In case the server certificate is stored in a secret, you can directly reference it:
 
 `extension-container.tls.server.certificate.fromSecret=some-server-secret`
 
-**Using a Container Path**
+**Using a container path**
 
 If you put the server certificate into the container some other way, use this option to tell the agent where to find it:
 
@@ -106,14 +106,14 @@ If you put the server certificate into the container some other way, use this op
 
 ### Client certificates
 
-**Using Secrets**
+**Using secrets**
 
 In case the client certificates are stored in secrets, you can directly reference them:
 
 `extension-container.tls.client.certificates.fromSecrets[0]=some-secret-1`\
 `extension-container.tls.client.certificates.fromSecrets[1]=some-secret-2`
 
-**Using Container Paths**
+**Using container paths**
 
 If you put the client certificates into the container some other way, use this option to tell the agent where to find them:
 

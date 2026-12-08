@@ -28,7 +28,7 @@ A property definition consists of the following fields:
 
 * **Name**: The name of the property definition. This is the name that will be shown in the UI.
 * **API name**: The key of the property that will be used in the API. This is a unique identifier for the property definition.
-* **Field Type**: The data type of the property definition. This can be one of the following:
+* **Field type**: The data type of the property definition. This can be one of the following:
   * `String`: A text field containing any string value.
   * `List of Strings`: A list of text fields containing multiple string values.
   * `Rich Text`: A string field containing Markdown-formatted text.
@@ -40,7 +40,7 @@ A property definition consists of the following fields:
   * `List of Enumerations`: A list of dropdown fields containing multiple predefined values. The values can be defined in the property definition.
   * `Link`: A field containing a URL. This can be used to link to external resources.
   * `List of Links`: A list of URL fields containing multiple links.
-* **Property Description**: A description of the property definition. This is optional but recommended to provide additional context for the property.
+* **Property description**: A description of the property definition. This is optional but recommended to provide additional context for the property.
 
 Property definitions can be created and managed in the settings of the Steadybit platform. Administrators can create new property definitions, edit existing ones, and delete them. If an administrator deletes a property definition, all assignments and values of this property definition will be removed from all experiment designs and templates. Values in existing runs will not be deleted.
 

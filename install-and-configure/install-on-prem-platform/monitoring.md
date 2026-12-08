@@ -12,7 +12,7 @@ This page applies to **on-premise installations** of the Steadybit platform. If 
 When you operate the Steadybit platform yourself, observing a small set of metrics is enough to spot the vast majority of issues before they impact your users. This page describes:
 
 * the metrics endpoint exposed by the platform,
-* the **four Golden Signals** to monitor (latency, traffic, errors, saturation),
+* the **four golden signals** to monitor (latency, traffic, errors, saturation),
 * a downloadable Grafana dashboard — the same one we use internally,
 * a ready-to-use set of **recommended Prometheus alert rules** with the thresholds we run in production.
 

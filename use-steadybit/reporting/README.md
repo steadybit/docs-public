@@ -15,7 +15,7 @@ All charts can be downloaded as CSV, PNG or PDF.
 
 ## Service risk
 
-The **Service Risk** reports answer questions like how risky are services on average, how are they distributed across risk levels, and which reliability categories are driving the risk.
+The **Service risk** reports answer questions like how risky are services on average, how are they distributed across risk levels, and which reliability categories are driving the risk.
 [Learn more about Steadybit's service risk](../services/README.md#risk).
 
 Each report writes a fresh data point per service whenever the service's risk changes, or — at the latest — once per day.
@@ -26,7 +26,7 @@ You can filter Service Risk reports by:
 * Teams
 * Environments
 * Services
-* Service Properties (enum-typed [custom properties](../experiments/properties/README.md)).
+* Service properties (enum-typed [custom properties](../experiments/properties/README.md)).
 
 This lets you focus on services tagged, for example, with `Tier 0 - Mission Critical`, and drill down on [reliability categories](../../install-and-configure/manage-service-profiles/README.md#categories) like 'Scalability'.
 
@@ -55,7 +55,7 @@ Use this to identify which dimensions of reliability need the most investment ac
 
 ## Experiment runs
 
-The Experiment Runs report gives you an overview of all experiment runs that have been executed — including their outcomes, what triggered them, and how they move between completed and failed over time.
+The Experiment runs report gives you an overview of all experiment runs that have been executed — including their outcomes, what triggered them, and how they move between completed and failed over time.
 Use it to make experiment activity visible across teams and to spot when chaos coverage starts to drift.
 
 You can filter the reports by the following criteria:

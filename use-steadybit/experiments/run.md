@@ -47,13 +47,13 @@ Every experiment run has a unique identifier (e.g. **#33131**), which you can us
 
 The run view itself consists of the following elements.
 
-* **Run Timeline**: At the top you see the sequence defined previously in the [design](design.md). While the experiment is running, a special marker indicates the current point in time. Some attacks need a little extra time before they start, which is indicated by light green coloring at the front. That extra time is added to the timing of the attack and is currently needed for technical reasons. You can click on each step to get more details in the [run modal](run.md#run-modal).
-* **Run Status**: The run log lists the currently active or already performed experiment's steps. You can click on each step to get more details in the [run modal](run.md#run-modal).
+* **Run timeline**: At the top you see the sequence defined previously in the [design](design.md). While the experiment is running, a special marker indicates the current point in time. Some attacks need a little extra time before they start, which is indicated by light green coloring at the front. That extra time is added to the timing of the attack and is currently needed for technical reasons. You can click on each step to get more details in the [run modal](run.md#run-modal).
+* **Run status**: The run log lists the currently active or already performed experiment's steps. You can click on each step to get more details in the [run modal](run.md#run-modal).
 * **Deployment Replica Count**: When using an experiment in a Kubernetes context we automatically monitor how many pods are ready in your cluster and indicate whenever there is a discrepancy.
-* **Kubernetes Event Log**: When using an experiment in a Kubernetes context we provide you access to the Kubernetes Events so that you can identify what exactly happens in the Kubernetes cluster.
+* **Kubernetes event log**: When using an experiment in a Kubernetes context we provide you access to the Kubernetes events so that you can identify what exactly happens in the Kubernetes cluster.
 * **HTTP Call**: If your experiment contains an `HTTP Call` action you can see the response time as well as HTTP response status as a separate widget in the run window.
 * **Monitoring Events**: In case your admin has installed a monitoring extension into Steadybit (see [monitoring extensions in Reliability Hub](https://hub.steadybit.com/extensions?tags=Monitoring)) you can see occurring events and alerts of your setup directly in the run view.
-* **Run Analysis**: If [SteadyBuddy](../steadybuddy/README.md) is enabled, a failed or errored run offers to explain itself — verdict, root cause, a judgment on your hypothesis, and a recommendation. See [analyze an experiment run](../steadybuddy/README.md#analyze-an-experiment-run).
+* **Run analysis**: If [SteadyBuddy](../steadybuddy/README.md) is enabled, a failed or errored run offers to explain itself — verdict, root cause, a judgment on your hypothesis, and a recommendation. See [analyze an experiment run](../steadybuddy/README.md#analyze-an-experiment-run).
 
 ### Run modal
 
