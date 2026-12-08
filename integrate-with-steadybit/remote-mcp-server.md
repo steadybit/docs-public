@@ -130,7 +130,7 @@ On a self-hosted platform, the MCP server signs users in through the same OpenID
 
 ## MCP server with an access token
 
-Supported by every MCP client that can send an HTTP header. Create an [access token](api/api.md#access-tokens) in the UI under **Settings → API Access Tokens**, then pass it in the `Authorization` header when adding the server. The token carries its tenant, so you connect to the plain `/mcp` endpoint. On a self-hosted platform, use your platform's URL instead of `https://platform.steadybit.com`.
+Supported by every MCP client that can send an HTTP header. Create an [access token](api/api.md#access-tokens) in the UI under **Settings → API access tokens**, then pass it in the `Authorization` header when adding the server. The token carries its tenant, so you connect to the plain `/mcp` endpoint. On a self-hosted platform, use your platform's URL instead of `https://platform.steadybit.com`.
 
 * **Claude Code**:
 
