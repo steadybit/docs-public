@@ -23,6 +23,8 @@ Hover over the button — its tooltip names the reason:
 * `Environment is updating. Please wait for completion.`: the experiment's environment was just changed and its targets are being reassigned. Wait a moment.
 * `Please connect an agent to run experiments`: your organization only has sample data so far. An administrator needs to install an agent.
 
+![Emergency stop button under Current activities](<../../.gitbook/assets/emergency-stop.png>)
+
 ### Why does Steadybit say an experiment is already running?
 
 By default, only one experiment runs at a time. You see one of these:
@@ -41,6 +43,8 @@ The error says `Your team is lacking permission for the environment.` or `You're
 ### Why did my run fail before the first step started?
 
 If the run log says `Preflight check ... failed: <reason>`, a [preflight check](../../integrate-with-steadybit/preflightactions/preflight-actions.md) or [preflight webhook](../../integrate-with-steadybit/webhooks/preflight-webhooks.md) rejected the run. This is an intentional gate — for example, the change window is closed, the change ticket isn't approved, or there's an open incident. Read the reason, resolve it, and run again.
+
+![Run log of an experiment that failed because a preflight webhook rejected it](<../../.gitbook/assets/prefligtRunStatusFail.png>)
 
 If the preflight check `errored` instead (for example, `Timeout, webhook didn't respond within ... seconds.`), the approval system couldn't be reached. Ask whoever owns that system.
 
@@ -80,6 +84,8 @@ Not necessarily. First verify the check itself:
 * Kubernetes checks such as `... has 1 of desired 2 pods ready.` or `Timed out waiting for deployment ... to complete rollout`: is the duration long enough for your deployment to recover?
 * Monitoring checks: does the query really match the monitor or metric you meant?
 
+![Run details of a failed HTTP check step: success rate below the required 100%](<../../.gitbook/assets/run-experiment-modal-failed.png>)
+
 If the check is right, the failure is a finding. Fix the weakness, and run again to verify.
 
 ### Why did a step error because an attack is already active?
@@ -91,6 +97,10 @@ The same applies to network attacks: `running multiple network attacks at the sa
 ### Why was my scheduled run canceled?
 
 A scheduled run goes through the same checks as a manual one. If one fails, the run is canceled and the reason starts with `The run was scheduled, but`, for example because another experiment was running, or the experiment has validation errors.
+
+To let a schedule run anyway, turn on **Run experiments in parallel** or **Run while this experiment is running** in the schedule.
+
+![Schedule toggles to run in parallel with other experiments and while the experiment itself is running](<../../.gitbook/assets/experiment-schedule-run-again.png>)
 
 A schedule runs on behalf of the person who last saved it. If that person left the team, the run is canceled for missing permissions — open the schedule and save it again as a current team member.
 
