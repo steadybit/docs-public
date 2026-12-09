@@ -6,20 +6,9 @@ title: Troubleshooting experiment runs
 
 This page helps you when an experiment doesn't start, or when a run ends as FAILED, ERRORED, or CANCELED. Most cases you can fix yourself; the ones you can't are collected under [When should I ask my administrator?](#when-should-i-ask-my-administrator-and-what-should-i-send).
 
-| Symptom                                  | Likely cause                                                                        | What to do                                                                                     |
-|------------------------------------------|-------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
-| Run button disabled                      | Validation errors, you're not in the team, the action isn't allowed, emergency stop | Read the button's tooltip and fix the flagged step, property, or permission                    |
-| Run doesn't start, experiment is running | This or another experiment is already running                                       | Wait, cancel the other run, or confirm running in parallel                                     |
-| Run ends immediately (preflight)         | An approval system said no, e.g. change window closed or ticket not approved        | Read the reason on the run, get the approval, and run again                                    |
-| 0 targets, or fewer than expected        | Query doesn't match, environment too narrow, or a small percentage rounds to 0      | Check the target preview in the step; query by labels or namespace, not IDs                    |
-| FAILED                                   | A check didn't pass: a real weak spot, or the check itself is wrong                 | Verify the check against your monitoring; if it's right, it's a finding                        |
-| ERRORED                                  | Technical problem: agent, extension, or a conflict with another attack              | Read the step's details; re-run for conflicts, ask your administrator for agents or extensions |
-
 {% hint style="info" %}
 For any red run, start the same way: click the step in the run view and expand it. The **Details** line holds the actual reason reported by the agent or extension. If [SteadyBuddy](../../use-steadybit/steadybuddy/README.md#analyze-an-experiment-run) is enabled, you can also ask it to explain the run.
 {% endhint %}
-
-## Starting a run
 
 ### Why is the run button disabled?
 
@@ -45,8 +34,6 @@ For [schedules](../../use-steadybit/experiments/schedule/README.md), the same ru
 
 The error says `Your team is lacking permission for the environment.` or `You're missing permissions to run the following actions: ...`. Each team may only use the environments and actions an administrator allowed for it. Pick an environment your team has access to, or ask your administrator to allow the environment or actions.
 
-## Runs that end right away
-
 ### Why did my run fail before the first step started?
 
 If the run log says `Preflight check ... failed: <reason>`, a [preflight check](../../integrate-with-steadybit/preflightactions/preflight-actions.md) or [preflight webhook](../../integrate-with-steadybit/webhooks/preflight-webhooks.md) rejected the run. This is an intentional gate — for example, the change window is closed, the change ticket isn't approved, or there's an open incident. Read the reason, resolve it, and run again.
@@ -70,8 +57,6 @@ The step says `All targets for this step were gone while executing the experimen
 ### Why did my run error because agents failed to connect?
 
 The run says `Some agents failed to connect.` The agents that discovered your targets didn't get ready in time. The run lists the affected agents. Run again once; if it repeats, ask your administrator to check those agents.
-
-## Failed and errored runs
 
 ### What's the difference between FAILED, ERRORED, and CANCELED?
 
@@ -106,8 +91,6 @@ A schedule runs on behalf of the person who last saved it. If that person left t
 ### My system is still degraded after the run stopped. What now?
 
 Steadybit rolls back attacks when a run ends or is canceled, even when the agent loses its connection to the platform. Some attacks can't be rolled back by their nature: after `Stop Container`, for example, Kubernetes recreates the pod. Check the run log to see which attacks ran. If a step says `The extension lost track of the attack`, the extension restarted during the attack and couldn't roll it back — check the target and tell your administrator. If in doubt, use the [emergency stop](../../use-steadybit/experiments/emergencyStop.md).
-
-## Getting help
 
 ### When should I ask my administrator, and what should I send?
 
