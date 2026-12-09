@@ -20,7 +20,7 @@ The following capabilities are available when targeting containers, running stan
 
 ### Network attacks
 
-|                                                                      | Block DNS | Block Traffic | Corrupt Outgoing Packages | Delay Outgoing Traffic | Drop Outgoing Traffic | Limit Outgoing Bandwidth | DNS Error Injection | TCP Reset |
+|                                                                      | Block DNS | Block traffic | Corrupt outgoing packages | Delay outgoing traffic | Drop outgoing traffic | Limit outgoing bandwidth | DNS error injection | TCP reset |
 |----------------------------------------------------------------------|-----------|---------------|---------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
 | Docker                                                               | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 | CRI-O                                                                | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
@@ -37,7 +37,7 @@ The following capabilities are available when targeting containers, running stan
 
 ### Resource attacks
 
-|                                                                      | Fill Disk | Fill Memory | Stress CPU | Stress IO | Stress Memory |
+|                                                                      | Fill disk | Fill memory | Stress CPU | Stress IO | Stress memory |
 |----------------------------------------------------------------------|-----------|-------------|------------|-----------|---------------|
 | Docker                                                               | ✅         | ✅           | ✅          | ✅         | ✅             |
 | CRI-O                                                                | ✅         | ✅           | ✅          | ✅         | ✅             |
@@ -54,7 +54,7 @@ The following capabilities are available when targeting containers, running stan
 
 ### State attacks
 
-|                                                                      | Pause Container | Stop Container |
+|                                                                      | Pause container | Stop container |
 |----------------------------------------------------------------------|-----------------|----------------|
 | Docker                                                               | ✅               | ✅              |
 | CRI-O                                                                | ✅               | ✅              |
@@ -85,7 +85,7 @@ On top, Steadybit supports attacks based on the Kubernetes API:
 
 ### Attacks
 
-|                                             | Cause Crash Loop | Delete Pod | Drain Node | Rollout Restart Deployment | Rollout Restart Argo | Scale Deployment | Scale ReplicaSet | Scale StatefulSet | Set Image | Taint Node |
+|                                             | Cause crash loop | Delete pod | Drain node | Rollout restart deployment | Rollout restart Argo | Scale deployment | Scale ReplicaSet | Scale StatefulSet | Set image | Taint node |
 |---------------------------------------------|------------------|------------|------------|----------------------------|----------------------|------------------|------------------|-------------------|-----------|------------|
 | Kubernetes                                  | ✅                | ✅          | ✅          | ✅                          | ✅                    | ✅                | ✅                | ✅                 | ✅         | ✅          |
 | [Red Hat OpenShift](#user-content-fn-7)[^7] | ✅                | ✅          | ✅          | ✅                          | ✅                    | ✅                | ✅                | ✅                 | ✅         | ✅          |
@@ -97,7 +97,7 @@ On top, Steadybit supports attacks based on the Kubernetes API:
 
 ### Checks
 
-|                                             | DaemonSet Pod Count | Deployment Pod Count | Deployment Rollout Status | Node Count | ReplicaSet Pod Count | StatefulSet Pod Count |
+|                                             | DaemonSet pod count | Deployment pod count | Deployment rollout status | Node count | ReplicaSet pod count | StatefulSet pod count |
 |---------------------------------------------|---------------------|----------------------|---------------------------|------------|----------------------|-----------------------|
 | Kubernetes                                  | ✅                   | ✅                    | ✅                         | ✅          | ✅                    | ✅                     |
 | [Red Hat OpenShift](#user-content-fn-7)[^7] | ✅                   | ✅                    | ✅                         | ✅          | ✅                    | ✅                     |
@@ -109,7 +109,7 @@ On top, Steadybit supports attacks based on the Kubernetes API:
 
 ### Other actions
 
-|                                             | Display Pod Count Metrics | Display Kubernetes Event Logs |
+|                                             | Display pod count metrics | Display Kubernetes event logs |
 |---------------------------------------------|---------------------------|-------------------------------|
 | Kubernetes                                  | ✅                         | ✅                             |
 | [Red Hat OpenShift](#user-content-fn-7)[^7] | ✅                         | ✅                             |
@@ -123,7 +123,7 @@ On top, Steadybit supports attacks based on the Kubernetes API:
 
 Steadybit can interfere with traffic routed through ingress controllers in the cluster:
 
-|                                           | HAProxy Block Traffic | HAProxy Delay Traffic | Nginx Block Traffic | Nginx Delay Traffic |
+|                                           | HAProxy block traffic | HAProxy delay traffic | NGINX block traffic | NGINX delay traffic |
 |-------------------------------------------|-----------------------|-----------------------|---------------------|---------------------|
 | Kubernetes                                | ✅                     | ✅                     | ✅                   | ✅                   |
 | Red Hat OpenShift                         | ✅                     | ✅                     | ✅                   | ✅                   |
@@ -143,12 +143,12 @@ The following attacks are available when working with physical hosts and virtual
 
 ### Network attacks
 
-|                           | Block DNS | Block Traffic | Corrupt Outgoing Packages | Delay Outgoing Traffic | Drop Outgoing Traffic | Limit Outgoing Bandwidth | DNS Error Injection | TCP Reset |
+|                           | Block DNS | Block traffic | Corrupt outgoing packages | Delay outgoing traffic | Drop outgoing traffic | Limit outgoing bandwidth | DNS error injection | TCP reset |
 |---------------------------|-----------|---------------|---------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
 | Ubuntu 20.04              | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 | Ubuntu 22.04              | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 | Ubuntu 24.04              | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Fedora Latest             | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Fedora latest             | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 | Debian Bookworm           | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 | Amazon Linux 2023         | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 | Windows 11 (x64)          | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ❌                   | ❌         |
@@ -160,12 +160,12 @@ Other .exe, .deb and .rpm-based distributions will most likely work, too, but ar
 
 ### Resource attacks
 
-|                           | Fill Disk | Fill Memory | Stress CPU | Stress IO | Stress Memory | Limit CPU |
+|                           | Fill disk | Fill memory | Stress CPU | Stress IO | Stress memory | Limit CPU |
 |---------------------------|-----------|-------------|------------|-----------|---------------|-----------|
 | Ubuntu 20.04              | ✅         | ✅           | ✅          | ✅         | ✅             | ✅         |
 | Ubuntu 22.04              | ✅         | ✅           | ✅          | ✅         | ✅             | ✅         |
 | Ubuntu 24.04              | ✅         | ✅           | ✅          | ✅         | ✅             | ✅         |
-| Fedora Latest             | ✅         | ✅           | ✅          | ✅         | ✅             | ✅         |
+| Fedora latest             | ✅         | ✅           | ✅          | ✅         | ✅             | ✅         |
 | Debian Bookworm           | ✅         | ✅           | ✅          | ✅         | ✅             | ✅         |
 | Amazon Linux 2023         | ✅         | ✅           | ✅          | ✅         | ✅             | ✅         |
 | Windows 11 (x64)          | ✅         | ✅           | ✅          | ✅         | ❌             | ❌         |
@@ -177,12 +177,12 @@ Other .deb and .rpm-based distributions will most likely work, too, but aren't e
 
 ### State attacks
 
-|                           | Shutdown Host | Stop Process | Time Travel |
+|                           | Shutdown host | Stop process | Time travel |
 |---------------------------|---------------|--------------|-------------|
 | Ubuntu 20.04              | ✅             | ✅            | ✅           |
 | Ubuntu 22.04              | ✅             | ✅            | ✅           |
 | Ubuntu 24.04              | ✅             | ✅            | ✅           |
-| Fedora Latest             | ✅             | ✅            | ✅           |
+| Fedora latest             | ✅             | ✅            | ✅           |
 | Debian Bookworm           | ✅             | ✅            | ✅           |
 | Amazon Linux 2023         | ✅             | ✅            | ✅           |
 | Windows 11 (x64)          | ✅             | ✅            | ✅           |
@@ -210,7 +210,7 @@ On top, Steadybit supports attacks based on the AWS EC2 API:
 
 |              | Hibernate | Reboot | Start | Stop | Terminate |
 |--------------|-----------|--------|-------|------|-----------|
-| EC2 Instance | ✅         | ✅      | ✅     | ✅    | ✅         |
+| EC2 instance | ✅         | ✅      | ✅     | ✅    | ✅         |
 
 #### AWS ECS on EC2
 
@@ -260,7 +260,7 @@ Steadybit's capabilities for [containers](./#containers), [Kubernetes](./#kubern
 
 Steadybit supports attacks based on the AWS ALB API:
 
-|     | Return Static Response |
+|     | Return static response |
 |-----|------------------------|
 | ALB | ✅                      |
 
@@ -268,7 +268,7 @@ Steadybit supports attacks based on the AWS ALB API:
 
 Steadybit supports attacks based on the AWS ElastiCache API:
 
-|             | Node Group Failover |
+|             | Node group failover |
 |-------------|---------------------|
 | ElastiCache | ✅                   |
 
@@ -276,7 +276,7 @@ Steadybit supports attacks based on the AWS ElastiCache API:
 
 Steadybit integrates with AWS FIS experiment templates, which makes it easy to inject faults into additional managed services. See the [AWS extension](https://hub.steadybit.com/target/com.steadybit.extension_aws.fis-experiment-template) for more details.
 
-|     | Start Experiment Template |
+|     | Start experiment template |
 |-----|---------------------------|
 | FIS | ✅                         |
 
@@ -284,7 +284,7 @@ Steadybit integrates with AWS FIS experiment templates, which makes it easy to i
 
 Steadybit supports attacks based on the failure injection wrapper [failure-lambda](https://github.com/steadybit/failure-lambda):
 
-|        | Block TCP Connections | Fill Diskspace | Inject Exception | Inject Latency | Inject Status Code |
+|        | Block TCP connections | Fill diskspace | Inject exception | Inject latency | Inject status code |
 |--------|-----------------------|----------------|------------------|----------------|--------------------|
 | Lambda | ✅                     | ✅              | ✅                | ✅              | ✅                  |
 
@@ -298,7 +298,7 @@ Steadybit's capabilities for [Kafka](./#kafka) also work for AWS MSK environment
 
 On top, Steadybit provides capabilities based on the AWS MSK API:
 
-|     | Broker Reboot |
+|     | Broker reboot |
 |-----|---------------|
 | MSK | ✅             |
 
@@ -308,15 +308,15 @@ Steadybit provides capabilities based on the AWS RDS API for RDS clusters and in
 
 **RDS Clusters**
 
-|             | Cluster Failover |
+|             | Cluster failover |
 |-------------|------------------|
-| RDS Cluster | ✅                |
+| RDS cluster | ✅                |
 
 **RDS Instance**
 
 |              | Reboot | Stop |
 |--------------|--------|------|
-| RDS Instance | ✅      | ✅    |
+| RDS instance | ✅      | ✅    |
 
 #### Other AWS services
 
@@ -364,19 +364,19 @@ On top, Steadybit supports attacks based on the Azure VMs API:
 
 |                 | Reboot | Delete | Stop | Deallocate |
 |-----------------|--------|--------|------|------------|
-| Virtual Machine | ✅      | ✅      | ✅    | ✅          |
+| Virtual machine | ✅      | ✅      | ✅    | ✅          |
 
 **Virtual Machine Scale Set Instances**
 
 |                    | Reboot | Delete | Stop | Deallocate |
 |--------------------|--------|--------|------|------------|
-| Scale Set Instance | ✅      | ✅      | ✅    | ✅          |
+| Scale set instance | ✅      | ✅      | ✅    | ✅          |
 
 #### Azure Functions
 
 Steadybit supports application-level fault injections for Azure Functions:
 
-|                | Inject Exception | Fill Disk | Inject Latency | Inject Status Code |
+|                | Inject exception | Fill disk | Inject latency | Inject status code |
 |----------------|------------------|-----------|----------------|--------------------|
 | Azure Function | ✅                | ✅         | ✅              | ✅                  |
 
@@ -384,7 +384,7 @@ Steadybit supports application-level fault injections for Azure Functions:
 
 Steadybit supports application-level fault injections for Azure Container Apps:
 
-|                     | Inject Exception | Fill Disk | Inject Latency | Inject Status Code |
+|                     | Inject exception | Fill disk | Inject latency | Inject status code |
 |---------------------|------------------|-----------|----------------|--------------------|
 | Azure Container App | ✅                | ✅         | ✅              | ✅                  |
 
@@ -392,9 +392,9 @@ Steadybit supports application-level fault injections for Azure Container Apps:
 
 Steadybit supports network attacks via Azure NSGs:
 
-|                        | Block Hosts |
+|                        | Block hosts |
 |------------------------|-------------|
-| Network Security Group | ✅           |
+| Network security group | ✅           |
 
 #### Other Azure services
 
@@ -430,7 +430,7 @@ On top, Steadybit supports attacks based on the GCP VMs API:
 
 |                 | Reset | Delete | Stop | Suspend |
 |-----------------|-------|--------|------|---------|
-| Virtual Machine | ✅     | ✅      | ✅    | ✅       |
+| Virtual machine | ✅     | ✅      | ✅    | ✅       |
 
 #### Other GCP services
 
@@ -440,7 +440,7 @@ More GCP services will be added to the [GCP](https://hub.steadybit.com/extension
 
 Steadybit supports the following capabilities for Cloud Foundry applications:
 
-|             | Check App State | Restart App | Stop App |
+|             | Check app state | Restart app | Stop app |
 |-------------|-----------------|-------------|----------|
 | Application | ✅               | ✅           | ✅        |
 
@@ -448,7 +448,7 @@ Steadybit supports the following capabilities for Cloud Foundry applications:
 
 Steadybit provides the following fault injections for service meshes and API gateways.
 
-|       | GRPC Abort | HTTP Abort | HTTP Delay |
+|       | gRPC abort | HTTP abort | HTTP delay |
 |-------|------------|------------|------------|
 | Istio | ✅          | ✅          | ✅          |
 | Kong  | ❌          | ✅          | ❌          |
@@ -459,7 +459,7 @@ Steadybit offers comprehensive support for chaos experiments on Kafka infrastruc
 
 ### Broker
 
-|                                       | Check Broker State | Limit Connection Creation Rate | Limit IO Thread | Limit Network Threads | Reduce Message Batch Size |
+|                                       | Check broker state | Limit connection creation rate | Limit IO thread | Limit network threads | Reduce message batch size |
 |---------------------------------------|--------------------|--------------------------------|-----------------|-----------------------|---------------------------|
 | Unmanaged Kafka                       | ✅                  | ✅                              | ✅               | ✅                     | ✅                         |
 | AWS Managed Streaming for Kafka (MSK) | ✅                  | ✅                              | ✅               | ✅                     | ✅                         |
@@ -467,7 +467,7 @@ Steadybit offers comprehensive support for chaos experiments on Kafka infrastruc
 
 ### Consumer
 
-|                                       | Check Consumer State | Check Topic Lag | Deny Access |
+|                                       | Check consumer state | Check topic lag | Deny access |
 |---------------------------------------|----------------------|-----------------|-------------|
 | Unmanaged Kafka                       | ✅                    | ✅               | ✅           |
 | AWS Managed Streaming for Kafka (MSK) | ✅                    | ✅               | ✅           |
@@ -475,7 +475,7 @@ Steadybit offers comprehensive support for chaos experiments on Kafka infrastruc
 
 ### Topics
 
-|                                       | Check Partitions | Produce Records | Delete Records | Partition Leader Election |
+|                                       | Check partitions | Produce records | Delete records | Partition leader election |
 |---------------------------------------|------------------|-----------------|----------------|---------------------------|
 | Unmanaged Kafka                       | ✅                | ✅               | ✅              | ✅                         |
 | AWS Managed Streaming for Kafka (MSK) | ✅                | ✅               | ✅              | ✅                         |
@@ -487,13 +487,13 @@ Steadybit offers attacks and checks for Redis databases and instances.
 
 ### Database
 
-|          | Cache Expiration |
+|          | Cache expiration |
 |----------|------------------|
 | Database | ✅                |
 
 ### Instance
 
-|          | Check Connections | Check Latency | Check Memory | Check Replication | Client Pause | Connection Exhaustion | Maxmemory Limit | Sentinel Stop |
+|          | Check connections | Check latency | Check memory | Check replication | Client pause | Connection exhaustion | MaxMemory limit | Sentinel stop |
 |----------|-------------------|---------------|--------------|-------------------|--------------|-----------------------|-----------------|---------------|
 | Instance | ✅                 | ✅             | ✅            | ✅                 | ✅            | ✅                     | ✅               | ✅             |
 
@@ -509,7 +509,7 @@ Steadybit offers attacks and checks for RabbitMQ infrastructure.
 
 ### Queue
 
-|       | Alter Max Length | Check Backlog | Publish Records |
+|       | Alter max length | Check backlog | Publish records |
 |-------|------------------|---------------|-----------------|
 | Queue | ✅                | ✅             | ✅               |
 
@@ -517,7 +517,7 @@ Steadybit offers attacks and checks for RabbitMQ infrastructure.
 
 Steadybit integrates with the following CI/CD systems for triggering jobs from experiments:
 
-|         | Run Job |
+|         | Run job |
 |---------|---------|
 | Jenkins | ✅       |
 
@@ -528,7 +528,7 @@ Triggering a Steadybit experiment from a CI/CD pipeline works with all products 
 Steadybit supports the following application-level faults for JVM- and Spring-based applications.
 These don't require any dependencies and work at runtime via bytecode manipulation.
 
-|                 | Spring Controller Delay | Spring Controller Exception | HTTP Client Delay | HTTP Client Status | Method Delay | Method Exception | JDBC Template Delay | JDBC Template Exception |
+|                 | Spring controller delay | Spring controller exception | HTTP client delay | HTTP client status | Method delay | Method exception | JDBC template delay | JDBC template exception |
 |-----------------|-------------------------|-----------------------------|-------------------|--------------------|--------------|------------------|---------------------|-------------------------|
 | JVM application | ✅                       | ✅                           | ✅                 | ✅                  | ✅            | ✅                | ✅                   | ✅                       |
 
@@ -536,7 +536,7 @@ These don't require any dependencies and work at runtime via bytecode manipulati
 
 Steadybit supports the following observability-related experiment actions:
 
-|                                     | [Check for Alerts](#user-content-fn-3)[^3] | [Mute Alerts](#user-content-fn-3)[^3] | [Send Events](#user-content-fn-4)[^4] |
+|                                     | [Check for alerts](#user-content-fn-3)[^3] | [Mute alerts](#user-content-fn-3)[^3] | [Send events](#user-content-fn-4)[^4] |
 |-------------------------------------|--------------------------------------------|---------------------------------------|---------------------------------------|
 | AppDynamics                         | ✅                                          | ✅                                     | ❌                                     |
 | Datadog                             | ✅                                          | ✅                                     | ✅                                     |
@@ -553,16 +553,16 @@ Steadybit supports the following observability-related experiment actions:
 
 Steadybit integrates with the following load- and API-testing solutions:
 
-|                                                       | Run Test from Experiment | Run Experiment from Test    |
+|                                                       | Run test from experiment | Run experiment from test    |
 |-------------------------------------------------------|--------------------------|-----------------------------|
 | Micro Focus LoadRunner Professional                   | ❌                        | ✅                           |
 | Micro Focus LoadRunner Enterprise                     | ❌                        | ✅                           |
 | Gatling                                               | ✅                        | [✅](#user-content-fn-5)[^5] |
 | JMeter                                                | ✅                        | [✅](#user-content-fn-5)[^5] |
-| K6                                                    | ✅                        | ✅                           |
-| K6 Cloud                                              | ✅                        | ✅                           |
+| k6                                                    | ✅                        | ✅                           |
+| k6 Cloud                                              | ✅                        | ✅                           |
 | Postman                                               | ✅                        | [✅](#user-content-fn-5)[^5] |
-| Custom HTTP Check (fixed amount, periodic, bandwidth) | ✅                        | [✅](#user-content-fn-5)[^5] |
+| Custom HTTP check (fixed amount, periodic, bandwidth) | ✅                        | [✅](#user-content-fn-5)[^5] |
 
 [^1]: extension-host and extension-container need to run in privileged mode, and the extensions require network mode host.
 
