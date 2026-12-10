@@ -27,12 +27,12 @@ Hover over the button — its tooltip names the reason:
 
 ### Why does Steadybit say an experiment is already running?
 
-By default, only one experiment runs at a time. You see one of these:
+By default, only one experiment runs at a time. If you start a run while another one is in progress, the **Running experiments in parallel** dialog lists the runs in the way and who started them:
 
-* `Experiment ... is already running.`: a run of this same experiment is still in progress. Wait for it to finish, or cancel it.
-* The **Running experiments in parallel** dialog: another experiment is running. Confirm to start yours anyway, but make sure the two don't affect the same system. The dialog shows who started the other run, so you can check with them first.
+* `There is already an experiment running.`: another experiment is running. You can start yours anyway, but make sure the two don't affect the same system — check with whoever started the other run.
+* `... is already running.`: a run of this same experiment is still in progress. Another run may attack the same targets, so usually wait for the first one to finish, or cancel it.
 
-For [schedules](../../use-steadybit/experiments/schedule/README.md), the same rule applies, unless the schedule allows parallel runs.
+For [schedules](../../use-steadybit/experiments/schedule/README.md), the same rule applies, unless the schedule allows running in parallel or while the experiment is already running.
 
 ![Dialog when another experiment is already running](../../.gitbook/assets/troubleshooting-run-parallel-dialog.png)
 
@@ -106,7 +106,7 @@ The same applies to network attacks: `running multiple network attacks at the sa
 
 A scheduled run goes through the same checks as a manual one. If one fails, the run is canceled and the reason starts with `The run was scheduled, but`, for example because another experiment was running, or the experiment has validation errors.
 
-A schedule runs on behalf of the person who last saved it. If that person left the team, the run is canceled for missing permissions — open the schedule and save it again as a current team member.
+A scheduled run is checked as if a member of the experiment's team had started it. If the team may no longer use the experiment's environment or one of its actions, every scheduled run is canceled until an administrator allows them again or you change the experiment.
 
 ### My system is still degraded after the run stopped. What now?
 
