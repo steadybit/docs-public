@@ -61,7 +61,7 @@ If you are running on-prem, make sure to set the URL of the platform: `--set age
 The agent's purpose is to establish communication between the platform and your systems. Discovering your systems, and bringing chaos engineering to a given technology, is the job of extensions.
 By default, the official Helm chart already installs the extensions [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container), [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host), [extension-http](https://hub.steadybit.com/extension/com.steadybit.extension_http) and [extension-kubernetes](https://hub.steadybit.com/extension/com.steadybit.extension_kubernetes).
 
-To discover all extensions in the Kubernetes cluster, the Helm chart adds an auto-registration sidecar to the agent pod, which accesses the Kubernetes API. For more details, please take a look at the [Kubernetes auto registration](extension-registration.md#kubernetes-auto-registration) documentation.
+To discover all extensions in the Kubernetes cluster, the Helm chart adds an auto-registration sidecar to the agent pod, which accesses the Kubernetes API. For more details, see the [Kubernetes auto registration](extension-registration.md#kubernetes-auto-registration) documentation.
 
 #### Add more extensions
 
@@ -71,7 +71,7 @@ Alternatively, you can also install extensions independently with their own Helm
 
 #### Disable default extensions
 
-If you want to disable some, or all, of the default extensions, please set the following values in Helm:
+If you want to disable some, or all, of the default extensions, set the following values in Helm:
 
 * [extension-container](https://hub.steadybit.com/extension/com.steadybit.extension_container): `--set extension-container.enabled=false`
 * [extension-host](https://hub.steadybit.com/extension/com.steadybit.extension_host): `--set extension-host.enabled=false`

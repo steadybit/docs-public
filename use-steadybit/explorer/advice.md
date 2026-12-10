@@ -6,9 +6,9 @@ Steadybit helps you on your chaos engineering journey to a reliable system by pr
 
 Advice applies to a single target of a particular target type and is in one of the following states:
 
-* ![Advice icon for state 'Action needed'](../../.gitbook/assets/advice-action-needed.svg) Action Needed
-* ![Advice icon for state 'Validation needed'](../../.gitbook/assets/active-validation-needed.svg) Validation Needed
-* ![Advice icon for state 'Implemented'](../../.gitbook/assets/advice-implemented.svg) Implemented
+* ![Advice icon for state "Action needed"](../../.gitbook/assets/advice-action-needed.svg) Action Needed
+* ![Advice icon for state "Validation needed"](../../.gitbook/assets/active-validation-needed.svg) Validation Needed
+* ![Advice icon for state "Implemented"](../../.gitbook/assets/advice-implemented.svg) Implemented
 
 Depending on its definition, a piece of advice may skip a particular state.
 
@@ -16,9 +16,9 @@ Depending on its definition, a piece of advice may skip a particular state.
 
 The advice has automatically discovered that your target's configuration requires changes to follow best practices. For instance, it may advise you to address the redundancy configuration of a Kubernetes deployment, or to deploy your application across multiple availability zones of your cloud vendor. The advice summarizes the matter, gives additional motivation to explain why you should address it, and gives specific instructions to improve it.
 
-![Advice for target 'hot-deals' in state 'Action needed'](../../.gitbook/assets/advice-action-needed.png)
+![Advice for target "hot-deals" in state "Action needed"](../../.gitbook/assets/advice-action-needed.png)
 
-As soon as you implement the suggested instruction, Steadybit automatically discovers the change and — depending on the advice definition — asks you to validate your changes (lifecycle 'Validation needed') or marks the advice as 'Implemented'.
+As soon as you implement the suggested instruction, Steadybit automatically discovers the change and — depending on the advice definition — asks you to validate your changes (lifecycle "Validation needed") or marks the advice as "Implemented".
 
 ### 2. Validation needed
 
@@ -27,17 +27,17 @@ The advice has discovered that your target's configuration follows best practice
 * Experiments: The advice suggests an experiment you should run to validate whether the target's configuration is working.
 * Text: The advice gives additional context for manually checking whether the target's configuration works.
 
-![Advice for target 'hot-deals' in state 'Validation needed'](../../.gitbook/assets/advice-validation-needed.png)
+![Advice for target "hot-deals" in state "Validation needed"](../../.gitbook/assets/advice-validation-needed.png)
 
-To perform the validation, we suggest you do the corresponding action (run an experiment or follow the text-based instruction) and mark the validation as done. When you've performed all validations, the advice's state goes to the end state ('Implemented').
+To perform the validation, we suggest you do the corresponding action (run an experiment or follow the text-based instruction) and mark the validation as done. When you've performed all validations, the advice's state goes to the end state ("Implemented").
 
 ### 3. Implemented
 
 Great job! You followed the advice and have fulfilled all required actions and validations.
 
-![Advice for target 'hot-deals' in state 'Implemented'](../../.gitbook/assets/advice-implemented.png)
+![Advice for target "hot-deals" in state "Implemented"](../../.gitbook/assets/advice-implemented.png)
 
-In case you invalidate one of the validations or the discovery detects a required configuration change, the advice will return to the 'Validation needed' or 'Action needed' state.
+In case you invalidate one of the validations or the discovery detects a required configuration change, the advice will return to the "Validation needed" or "Action needed" state.
 
 ## Following advice
 
@@ -45,13 +45,13 @@ You can see given pieces of advice in the Steadybit Explorer. The Explorer Lands
 
 ### Landscape
 
-Once you activate the 'Show advice' in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
+Once you activate **Show advice** in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
 
 ![Explorer Landscape showing you targets and advice](../../.gitbook/assets/advice-explorer-landscape.png)
 
 ### Targets table
 
-Once you activate the 'Show advice' in the sidebar, the general advice icon indicates target types having advice. You can see the advice per target in the table and details about each advice in the target details.
+Once you activate **Show advice** in the sidebar, the general advice icon indicates target types having advice. You can see the advice per target in the table and details about each advice in the target details.
 
 ![Explorer Targets Table showing you targets and advice](../../.gitbook/assets/advice-explorer-targets.png)
 
@@ -68,9 +68,9 @@ The environment and the target filter are [shared with the other two tabs](READM
 Steadybit's [query language](../../concepts/query-language/) fully supports advice to guide you on the chaos engineering journey. You can, e.g., filter targets in the Landscape and Experiments, or size targets in the Landscape by using the following attributes:
 
 * `advice.applicable` provides a set of advice definition IDs that apply to the target, no matter in which lifecycle state.
-* `advice.status.action-needed` contains for a given target all advice in the lifecycle state 'Action needed'
-* `advice.status.validation-needed` contains for a given target all advice in the lifecycle state 'Validation needed'
-* `advice.status.implemented` contains for a given target all advice in the lifecycle state 'Implemented'
+* `advice.status.action-needed` contains for a given target all advice in the lifecycle state "Action needed"
+* `advice.status.validation-needed` contains for a given target all advice in the lifecycle state "Validation needed"
+* `advice.status.implemented` contains for a given target all advice in the lifecycle state "Implemented"
 
 ### Examples
 

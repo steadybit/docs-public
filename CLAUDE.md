@@ -112,6 +112,30 @@ An em dash (`—`) sets off a phrase inside a sentence. A hyphen stays a hyphen:
 in compounds (`on-prem`), as a title separator in headings
 (`## Step 1 - Get your keys`), and in literal values (`429 - Too Many Requests`).
 
+### Quotation marks
+
+Straight double quotes, following Google's
+[style guide](https://developers.google.com/style/quotation-marks): literal values,
+quoted speech, example hypotheses, and values users type (`set it to "full"`,
+`ask "Why did this fail?"`). Single quotes only for a quote inside a quote, or when
+the syntax needs them (a shell command, a query). Punctuation goes outside the
+quotes unless it is part of the value: `the "Implemented" state.` Not linted.
+
+### UI elements
+
+Buttons, menus, tabs, dialogs, and fields you click or select are **bold**, spelled
+exactly as in the UI: click **New experiment**, go to **Settings** →
+**Troubleshooting**. Don't put them in quotes. Not linted.
+
+### Tone
+
+No "please" in instructions, and never `Please note`: state the fact or the step
+directly (`Use minikube instead.`, `Changes don't affect existing experiments.`).
+Keep "please" only when asking the reader for something inconvenient, such as
+contacting support (see "please" in Google's
+[word list](https://developers.google.com/style/word-list#please)). The linter
+flags `Please note` in prose; other uses of "please" aren't linted.
+
 ### Tables
 
 Every row in a table shares one width, padded from the widest cell per column.
@@ -140,6 +164,6 @@ and also checks that every redirect target still resolves to a file that exists.
 
 - `.github/workflows/docs-lint.yml` - Runs `.github/scripts/docs_lint.py` on every pull
   request: broken links and anchors, unparseable JSON samples, known misspellings,
-  product-name casing, US-English spelling, heading case, table alignment, trailing
+  product-name casing, US-English spelling, `Please note`, heading case, table alignment, trailing
   whitespace, redirect targets, and missing redirects for moved pages. It compares against the target
   branch, so only findings the pull request introduces fail the build.

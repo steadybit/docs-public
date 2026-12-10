@@ -55,7 +55,7 @@ Service variables are managed in the service editor's _Variables_ tab. [Learn mo
 
 ### Experiment
 
-The next scope in an experiment design is the 'experiment' scope of a variable. An experiment-scoped variable is only accessible from within the current experiment, and changing the variable's value only affects the current experiment. If you have two different experiments, they can each use the same variable name but assign different values without affecting each other, as they refer to different variable definitions.
+The next scope in an experiment design is the "experiment" scope of a variable. An experiment-scoped variable is only accessible from within the current experiment, and changing the variable's value only affects the current experiment. If you have two different experiments, they can each use the same variable name but assign different values without affecting each other, as they refer to different variable definitions.
 
 An experiment-scoped variable can shadow variables in an outer scope (i.e., a service or environment variable). If that is the case, the experiment uses the value of the experiment variable instead of the service or environment variable. Steadybit indicates shadowing as shown below, where the value for the `productsUrl` variable is defined as `https://shop.demo-dev.steadybit.com/products` for this specific experiment and `https://shop.demo.steadybit.com/products` for all other experiments using the environment `Online Shop [DEV]`. The variable doesn't exist for experiments that aren't using the environment `Online Shop [DEV]`.
 
@@ -90,7 +90,7 @@ Use a fixed value for stable, well-known configuration, for example a Kubernetes
 
 ### List of fixed values
 
-A variable can also hold several fixed values at once. Pick _"List of fixed values"_ in the value settings dialog and add each value as its own entry.
+A variable can also hold several fixed values at once. Pick **List of fixed values** in the value settings dialog and add each value as its own entry.
 
 A list behaves like a multi-value [dynamic value](#dynamic-value), but the values are known at design time instead of being selected from your infrastructure:
 
@@ -156,12 +156,12 @@ Each run still selects its values independently when it starts (see above), so t
 The primary _Run experiment_ button lets each run pick its own dynamic values at start.
 If you instead want to run the experiment with exactly the sample values in the editor, open the split button next to _Run experiment_ and choose **Run with sample values**.
 
-![Run Experiment split button with the 'Run with sample values' option](variables-run-experiment-split-button.png)
+![Run Experiment split button with the "Run with sample values" option](variables-run-experiment-split-button.png)
 
 A dialog lists the dynamic variables in use together with their current sample values and starts a single run pinned to exactly those values.
 You can draw a fresh sample from within the dialog before running.
 
-!['Run with sample values' dialog listing variables in use and their sample values](variables-run-with-sample-values.png)
+!["Run with sample values" dialog listing variables in use and their sample values](variables-run-with-sample-values.png)
 
 ## Referencing other variables
 

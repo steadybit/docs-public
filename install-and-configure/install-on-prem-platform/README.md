@@ -67,7 +67,7 @@ docker login docker.steadybit.io --username _ --password <replace-with-agent-key
 ```
 {% endhint %}
 
-Please replace the placeholders `replace-with-agent-key` and `replace-with-license-key` with your agent key and license key of [Step 1 - Get your keys](./#step-1-get-your-keys):
+Replace the placeholders `replace-with-agent-key` and `replace-with-license-key` with your agent key and license key of [Step 1 - Get your keys](./#step-1-get-your-keys):
 
 ```bash
 helm repo add steadybit https://steadybit.github.io/helm-charts

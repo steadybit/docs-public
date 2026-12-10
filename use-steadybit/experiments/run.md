@@ -57,7 +57,7 @@ The run view itself consists of the following elements.
 
 ### Run modal
 
-You can click on each experiment step in the 'run timeline'- or 'run status'-widgets to get more details. The modal allows you to see the actions' configuration, the exact timing and affected targets (e.g., containers attacked by the blackhole-attack).
+You can click on each experiment step in the **Run timeline** or **Run status** widget to get more details. The modal allows you to see the actions' configuration, the exact timing and affected targets (e.g., containers attacked by the blackhole-attack).
 
 ![Experiment Run Modal - Attacked Targets](../../.gitbook/assets/run-experiment-modal.png)
 
@@ -117,7 +117,7 @@ Every step that is executed as part of an experiment run is in one of the follow
 
 ### Target execution
 
-For every step, there are one or more target executions. The actual number depends on the number of targets selected in the experiment design and the nature of the step. The target executions are listed as 'selected targets' in the [run modal](run.md#run-modal).
+For every step, there are one or more target executions. The actual number depends on the number of targets selected in the experiment design and the nature of the step. The target executions are listed as **Selected targets** in the [run modal](run.md#run-modal).
 
 Each target execution is in one of the following states:
 
@@ -158,7 +158,7 @@ In some cases, state propagation is not desirable. Especially when running an ex
 
 Once activated, the above example looks different:
 
-![Experiment run showing state propagation with 'continue on any failures/errors'](../../.gitbook/assets/experiment-run-states-continue.png)
+![Experiment run showing state propagation with "continue on any failures/errors"](../../.gitbook/assets/experiment-run-states-continue.png)
 
 1. Within step **(1)**, one target execution fails because the HTTP success rate wasn't achieved (target execution's state `FAILED`).
 2. Other target executions of the step **(1)** continue to run (target execution's state `COMPLETED`).

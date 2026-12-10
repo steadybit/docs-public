@@ -6,15 +6,15 @@ If you need help finding and resolving problems within Steadybit, you can look i
 
 By downloading a copy of your Steadybit tenant database, you'll be able to analyze it using a third-party application.
 
-1. In the Steadybit platform, go to "Settings".
+1. In the Steadybit platform, go to **Settings**.
 
 <figure><img src="../.gitbook/assets/settings.png" alt="Screenshot of the Settings menu in the Steadybit platform"><figcaption></figcaption></figure>
 
-2. Navigate to the "Troubleshooting" menu.
+2. Navigate to the **Troubleshooting** menu.
 
 <figure><img src="../.gitbook/assets/troubleshooting.png" alt="Screenshot of the Troubleshooting menu in the Steadybit platform"><figcaption></figcaption></figure>
 
-3. In the "Database export" section, choose "Database export (.zip)".
+3. In the **Database export** section, choose **Database export (.zip)**.
 
 <figure><img src="../.gitbook/assets/databaseExport.png" alt="Screenshot of the Database export section in the Steadybit platform"><figcaption></figcaption></figure>
 
@@ -28,9 +28,9 @@ Steadybit's technical support team can log in to your tenant account to investig
 We can only view your data and never change it or run an experiment through your tenant. The audit log records any login and logout activity of our team in your account, and you can withdraw the authorization at any time.
 {% endhint %}
 
-1. In the Steadybit platform, go to "Settings".
-2. Navigate to the "Troubleshooting" menu.
-3. Click the "Let Steadybit troubleshoot your tenant" button.
+1. In the Steadybit platform, go to **Settings**.
+2. Navigate to the **Troubleshooting** menu.
+3. Click the **Let Steadybit troubleshoot your tenant** button.
 
 <figure><img src="../.gitbook/assets/troubleshooting-toggle.png" alt="Screenshot of the Steadybit troubleshoot your tenant button in the Steadybit platform"><figcaption></figcaption></figure>
 

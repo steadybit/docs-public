@@ -28,7 +28,7 @@ You can filter Service Risk reports by:
 * Services
 * Service properties (enum-typed [custom properties](../experiments/properties/README.md)).
 
-This lets you focus on services tagged, for example, with `Tier 0 - Mission Critical`, and drill down on [reliability categories](../../install-and-configure/manage-service-profiles/README.md#categories) like 'Scalability'.
+This lets you focus on services tagged, for example, with `Tier 0 - Mission Critical`, and drill down on [reliability categories](../../install-and-configure/manage-service-profiles/README.md#categories) like "Scalability".
 
 ### Average risk over time
 

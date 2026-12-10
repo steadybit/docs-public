@@ -8,7 +8,7 @@ title: Preflight webhooks
 Preflight webhooks are an enterprise feature. Please [reach out to us](https://steadybit.com/contact) if you want to get access.
 {% endhint %}
 
-Preflight webhooks are triggered by Steadybit whenever an experiment is about to start and allow you to prevent an experiment from running. To decide whether that specific experiment run is allowed to start, you get a list of all the targets expected to be affected in the webhook call. Please note that, due to concurrency, this list may change: a target may be gone by the time the actual step starts, or new ones may be discovered.
+Preflight webhooks are triggered by Steadybit whenever an experiment is about to start and allow you to prevent an experiment from running. To decide whether that specific experiment run is allowed to start, you get a list of all the targets expected to be affected in the webhook call. Due to concurrency, this list may change: a target may be gone by the time the actual step starts, or new ones may be discovered.
 
 ## Configure
 
@@ -65,7 +65,7 @@ This section covers some example requests to ease the development of the preflig
 
 The curl command below can be used to mock a preflight request from Steadybit to your endpoint.
 
-Please note that some of the metadata (i.e., step's `parameters`, and `targetExecutions`' `attributes`) have been omitted.
+Some of the metadata (i.e., step's `parameters`, and `targetExecutions`' `attributes`) has been omitted.
 
 ```bash
 curl --request POST \

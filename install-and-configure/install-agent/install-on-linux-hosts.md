@@ -39,7 +39,7 @@ chmod a+x agent-linux.sh
 | `--platform-url` | If running on-prem, the URL of your platform installation | `https://platform.steadybit.com`                                                  |
 | `--version`      | Override the used package version                         |                                                                                   |
 
-The package repositories have a pull limit. If you're installing the packages on a large number of servers, please consider using a mirror repository.
+The package repositories have a pull limit. If you're installing the packages on a large number of servers, consider using a mirror repository.
 
 ### Configure HTTP proxy server
 
@@ -73,7 +73,7 @@ service steadybit-agent restart
 
 ### Configure container runtime
 
-For Linux installations, the docker runtime is auto-configured by the extension by looking at the system paths. If this is incorrectly auto-configured, it can be set in `/etc/steadybit/extension-container` using `STEADYBIT_EXTENSION_CONTAINER_SOCKET` and `STEADYBIT_EXTENSION_CONTAINER_RUNTIME`. If you have only just installed Docker, please restart your host or the affected services.
+For Linux installations, the docker runtime is auto-configured by the extension by looking at the system paths. If this is incorrectly auto-configured, it can be set in `/etc/steadybit/extension-container` using `STEADYBIT_EXTENSION_CONTAINER_SOCKET` and `STEADYBIT_EXTENSION_CONTAINER_RUNTIME`. If you have only just installed Docker, restart your host or the affected services.
 
 ## Managing the agent and extension
 

@@ -66,7 +66,7 @@ Describe your template to make it approachable for users. The template descripti
 
 ## Edit templates
 
-You can edit a template and change all its content whenever needed. Please note that changes don't affect experiments created from a template.
+You can edit a template and change all its content whenever needed. Changes don't affect experiments created from a template.
 
 ## Delete templates
 
@@ -119,7 +119,7 @@ We're always looking forward to your contribution to Steadybit's public [Reliabi
 1. Create a [fork of the repository reliability-hub-db](https://github.com/steadybit/reliability-hub-db/fork) into your GitHub account
 2. Check out the forked repository to your local machine
 3. If you haven't already, add yourself as a maintainer to `maintainers/<unique-identifier-of-your-org>/description.yml` (see, e.g., [maintainer Steadybit](https://github.com/steadybit/reliability-hub-db/blob/main/maintainers/com.steadybit/description.yml)).
-4. Download your created template from the platform and save it to a new folder in `templates/<short-name-of-the-template>/template.json`. Please ensure the template's description includes a short explanation, motivation, and structure overview. Also, you have to parameterize everything environment-specific via template placeholders.
+4. Download your created template from the platform and save it to a new folder in `templates/<short-name-of-the-template>/template.json`. Make sure the template's description includes a short explanation, motivation, and structure overview. Also, you have to parameterize everything environment-specific via template placeholders.
 
 ![Download template from template details](<../../.gitbook/assets/template-details (1).png>)
 

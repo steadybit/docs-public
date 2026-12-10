@@ -14,7 +14,7 @@ Instead of managing scattered experiments, validations, and reports separately, 
 A service is defined by three core elements:
 
 - **Target scope** — the environment and query that resolve the targets belonging to this service (e.g., all Kubernetes resources of a Kubernetes service, a set of virtual machines, or cloud-managed services)
-- **Validations** — checks or load tests (HTTP, Datadog, Dynatrace, Prometheus, k6, and more) that define what 'healthy' means for this service while an experiment runs. Refer to our [Reliability Hub](https://hub.steadybit.com/?kind=CHECK%2CLOAD_TEST) for a complete list of available actions
+- **Validations** — checks or load tests (HTTP, Datadog, Dynatrace, Prometheus, k6, and more) that define what "healthy" means for this service while an experiment runs. Refer to our [Reliability Hub](https://hub.steadybit.com/?kind=CHECK%2CLOAD_TEST) for a complete list of available actions
 - **Properties** — optional custom metadata to categorize and describe a service (e.g. business criticality, service owner)
 
 A service is always linked to a **service profile**, which defines the set of experiment templates the service is expected to fulfill for reliability.

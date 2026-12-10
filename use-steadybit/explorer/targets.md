@@ -15,7 +15,7 @@ The environment and the filter are [shared with the other two tabs](README.md#on
 
 ## Advice
 
-Once you activate the 'Show advice' in the sidebar, the general advice icon indicates target types that have advice. You can see the advice per target in the table and details about each advice in the target details.
+Once you activate **Show advice** in the sidebar, the general advice icon indicates target types that have advice. You can see the advice per target in the table and details about each advice in the target details.
 
 ![Explorer Targets Table showing you targets and advice](../../.gitbook/assets/advice-explorer-targets.png)
 

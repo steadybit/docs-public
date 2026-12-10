@@ -79,8 +79,8 @@ If you need to diagnose issues or review the activity of the agent and its exten
    * In the Event Viewer window, on the left-hand pane, expand **Windows Logs**.
    * Select **Application**.
 3. **Find relevant entries:**
-   * The central pane will now display a list of events. Look for entries where the **Source** column might indicate the agent or its extensions (e.g., "Steadybit Agent," or a specific extension name).
-   * You can sort by "Date and Time" to find recent events or use the "Filter Current Log..." option in the right-hand pane to narrow down your search (e.g., by Event level like "Error" or "Warning", or by specific Event sources).
+   * The central pane will now display a list of events. Look for entries where the **Source** column might indicate the agent or its extensions (e.g., "Steadybit Agent", or a specific extension name).
+   * You can sort by **Date and Time** to find recent events or use the **Filter Current Log...** option in the right-hand pane to narrow down your search (e.g., by Event level like **Error** or **Warning**, or by specific Event sources).
 
 ## Java Virtual Machine options
 
@@ -122,10 +122,10 @@ This method uses the modern Windows Settings panel, which is common in Windows 1
 3. **Find installed apps:**
    * In the Apps section, click on **Installed apps** (or it might be called **Apps & features** on some older Windows 10 versions).
 4. **Locate Steadybit Agent:**
-   * You'll see a list of all applications installed on your computer. Scroll through this list or use the search bar at the top of the list to find "**Steadybit Agent**".
+   * You'll see a list of all applications installed on your computer. Scroll through this list or use the search bar at the top of the list to find **Steadybit Agent**.
 5. **Initiate uninstall:**
-   * Once you find "Steadybit Agent":
-   * Click the three vertical dots (`...`) next to "Steadybit Agent" and select **Uninstall**.
+   * Once you find **Steadybit Agent**:
+   * Click the three vertical dots (`...`) next to **Steadybit Agent** and select **Uninstall**.
 6. **Follow uninstaller prompts:**
    * A confirmation pop-up might appear asking if you're sure. Click **Uninstall** again if prompted.
    * The Steadybit agent's own uninstaller will then launch. Follow any instructions it provides to complete the removal.
@@ -135,16 +135,16 @@ This method uses the modern Windows Settings panel, which is common in Windows 1
 This method uses the traditional Control Panel interface, which has been around for many Windows versions.
 
 1. **Open the Run dialog:**
-   * Press the **`WINKEY`** (the key with the Windows logo) + **`R`** key on your keyboard at the same time. This will open the "Run" dialog box.
+   * Press the **`WINKEY`** (the key with the Windows logo) + **`R`** key on your keyboard at the same time. This will open the **Run** dialog box.
    * Alternatively, you can search for "Run" in the Start menu.
 2. **Open Programs and Features:**
    * In the Run dialog box, type **`appwiz.cpl`** and press **Enter** or click **OK**.
-   * This will directly open the "Programs and Features" window (sometimes titled "Uninstall or change a program").
+   * This will directly open the **Programs and Features** window (sometimes titled **Uninstall or change a program**).
 3. **Locate Steadybit Agent:**
-   * You'll see a list of installed programs. Scroll through this list to find "**Steadybit Agent**". You can also click on the "Name" column to sort the list alphabetically, which might make it easier to find.
+   * You'll see a list of installed programs. Scroll through this list to find **Steadybit Agent**. You can also click on the **Name** column to sort the list alphabetically, which might make it easier to find.
 4. **Initiate uninstall:**
-   * Select "**Steadybit Agent**" from the list by clicking on it once.
-   * An **Uninstall** button (or sometimes "Uninstall/Change") will appear at the top of the list or when you right-click the entry. Click this button.
+   * Select **Steadybit Agent** from the list by clicking on it once.
+   * An **Uninstall** button (or sometimes **Uninstall/Change**) will appear at the top of the list or when you right-click the entry. Click this button.
 5. **Follow uninstaller prompts:**
    * A confirmation pop-up might appear. Confirm that you want to uninstall.
    * The Steadybit agent's own uninstaller will then launch. Follow any instructions it provides to complete the removal.

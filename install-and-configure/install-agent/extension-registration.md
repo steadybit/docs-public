@@ -68,7 +68,7 @@ STEADYBIT_EXTENSION_NAMESPACE_FILTER=my-namespace
 
 You can specify environment variables via `agent.env` files or directly via the command line.
 
-Please note that these environment variables are index-based (referred to as `n`) to register multiple extension instances.
+These environment variables are index-based (referred to as `n`) to register multiple extension instances.
 
 Valid types are:
 

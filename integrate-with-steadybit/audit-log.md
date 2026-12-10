@@ -20,7 +20,7 @@ Each entry records who triggered it (a user, an access token, or a schedule), wh
 
 ## Access the audit log
 
-You can access the audit log through the `/api/audit-log` endpoint or with the [Steadybit CLI](cli.md) (`steadybit audit-log`). For more information, please see our [API documentation](https://platform.steadybit.com/api/swagger/swagger-ui/index.html?configUrl=/api/spec/swagger-config#/Audit%20Log).
+You can access the audit log through the `/api/audit-log` endpoint or with the [Steadybit CLI](cli.md) (`steadybit audit-log`). For more information, see our [API documentation](https://platform.steadybit.com/api/swagger/swagger-ui/index.html?configUrl=/api/spec/swagger-config#/Audit%20Log).
 
 ## Retention
 

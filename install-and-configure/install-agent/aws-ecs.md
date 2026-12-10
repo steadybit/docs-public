@@ -35,7 +35,7 @@ The Steadybit agent can be installed on **Amazon Elastic Container Service**.
     aws iam create-role --role-name steadybit-agent-task-role --assume-role-policy-document file://steadybit-agent-role-trust-policy.json
     aws iam put-role-policy --role-name steadybit-agent-task-role --policy-name steadybit-agent-extension-lookup --policy-document file://steadybit-agent-role-permissions.json
     ```
-3.  If you'd like to install the `extension-aws`, you need to create a new IAM role with the following permissions. Please have a look at the [extension documentation](https://github.com/steadybit/extension-aws?tab=readme-ov-file#required-permissions-policies) for the latest list of required permissions.
+3.  If you'd like to install the `extension-aws`, you need to create a new IAM role with the following permissions. See the [extension documentation](https://github.com/steadybit/extension-aws?tab=readme-ov-file#required-permissions-policies) for the latest list of required permissions.
 
     ```bash
     aws iam create-role --role-name steadybit-extension-aws-task-role --assume-role-policy-document file://steadybit-agent-role-trust-policy.json
@@ -58,7 +58,7 @@ The Steadybit agent can be installed on **Amazon Elastic Container Service**.
     ```
 6.  Create the Services
 
-    * **Agent** - please replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow outbound traffic to the Steadybit platform and to the extensions (ports 8080-8099).
+    * **Agent** - Replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow outbound traffic to the Steadybit platform and to the extensions (ports 8080-8099).
 
     ```bash
     aws ecs create-service \
@@ -72,7 +72,7 @@ The Steadybit agent can be installed on **Amazon Elastic Container Service**.
      --network-configuration '{"awsvpcConfiguration": {"subnets": ["MY-SUBNET-1", "MY-SUBNET-2", "MY-SUBNET-3"], "securityGroups": ["MY-SECURITY-GROUP-ID"], "assignPublicIp": "DISABLED"}}'
     ```
 
-    * **Extension Host** - please replace the cluster-name. The extension will use the host network strategy and use the security group and subnets of your ec2 instances.
+    * **Extension Host** - Replace the cluster-name. The extension will use the host network strategy and use the security group and subnets of your ec2 instances.
 
     ```bash
     aws ecs create-service \
@@ -85,7 +85,7 @@ The Steadybit agent can be installed on **Amazon Elastic Container Service**.
      --scheduling-strategy DAEMON
     ```
 
-    * **Extension Container** - please replace the cluster-name. The extension will use the host network strategy and use the security group and subnets of your ec2 instances.
+    * **Extension Container** - Replace the cluster-name. The extension will use the host network strategy and use the security group and subnets of your ec2 instances.
 
     ```bash
     aws ecs create-service \
@@ -98,7 +98,7 @@ The Steadybit agent can be installed on **Amazon Elastic Container Service**.
      --scheduling-strategy DAEMON
     ```
 
-    * **Extension HTTP** - please replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085) and outbound traffic to all ports and destinations you want to reach with the HTTP checks implemented in the extension.
+    * **Extension HTTP** - Replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085) and outbound traffic to all ports and destinations you want to reach with the HTTP checks implemented in the extension.
 
     ```bash
     aws ecs create-service \
@@ -112,7 +112,7 @@ The Steadybit agent can be installed on **Amazon Elastic Container Service**.
      --network-configuration '{"awsvpcConfiguration": {"subnets": ["MY-SUBNET-1", "MY-SUBNET-2", "MY-SUBNET-3"], "securityGroups": ["MY-SECURITY-GROUP-ID"], "assignPublicIp": "DISABLED"}}'    
     ```
 
-    * **Extension AWS** - please replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085)
+    * **Extension AWS** - Replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085)
 
     ```bash
     aws ecs create-service \
@@ -160,7 +160,7 @@ However, [extension-host](https://hub.steadybit.com/extension/com.steadybit.exte
     aws iam attach-role-policy --role-name steadybit-agent-task-execution-role --policy-arn arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
     aws iam attach-role-policy --role-name steadybit-agent-task-execution-role --policy-arn arn:aws:iam::aws:policy/CloudWatchLogsFullAccess
     ```
-4.  If you'd like to install the `extension-aws`, you need to create a new IAM role with the following permissions. Please have a look at the [extension documentation](https://github.com/steadybit/extension-aws?tab=readme-ov-file#required-permissions-policies) for the latest list of required permissions.
+4.  If you'd like to install the `extension-aws`, you need to create a new IAM role with the following permissions. See the [extension documentation](https://github.com/steadybit/extension-aws?tab=readme-ov-file#required-permissions-policies) for the latest list of required permissions.
 
     ```bash
     aws iam create-role --role-name steadybit-extension-aws-task-role --assume-role-policy-document file://steadybit-agent-role-trust-policy.json
@@ -181,7 +181,7 @@ However, [extension-host](https://hub.steadybit.com/extension/com.steadybit.exte
     ```
 7.  Create the Services
 
-    * **Agent** - please replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow outbound traffic to the Steadybit platform and to the extensions (ports 8080-8099).
+    * **Agent** - Replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow outbound traffic to the Steadybit platform and to the extensions (ports 8080-8099).
 
     ```bash
     aws ecs create-service \
@@ -196,7 +196,7 @@ However, [extension-host](https://hub.steadybit.com/extension/com.steadybit.exte
      --network-configuration '{"awsvpcConfiguration": {"subnets": ["MY-SUBNET-1", "MY-SUBNET-2", "MY-SUBNET-3"], "securityGroups": ["MY-SECURITY-GROUP-ID"], "assignPublicIp": "DISABLED"}}'
     ```
 
-    * **Extension HTTP** - please replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085) and outbound traffic to all ports and destinations you want to reach with the HTTP checks implemented in the extension.
+    * **Extension HTTP** - Replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085) and outbound traffic to all ports and destinations you want to reach with the HTTP checks implemented in the extension.
 
     ```bash
     aws ecs create-service \
@@ -211,7 +211,7 @@ However, [extension-host](https://hub.steadybit.com/extension/com.steadybit.exte
      --network-configuration '{"awsvpcConfiguration": {"subnets": ["MY-SUBNET-1", "MY-SUBNET-2", "MY-SUBNET-3"], "securityGroups": ["MY-SECURITY-GROUP-ID"], "assignPublicIp": "DISABLED"}}'    
     ```
 
-    * **Extension AWS** - please replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085)
+    * **Extension AWS** - Replace the cluster-name, subnet-ids, and security-group-id with your values. The security group needs to allow inbound traffic to the extension (port 8085)
 
     ```bash
     aws ecs create-service \

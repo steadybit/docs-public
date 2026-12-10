@@ -5,7 +5,7 @@ Experiments can be run on the fly using the UI, API, or CLI, or scheduled to run
 {% hint style="info" %}
 To schedule an experiment, you must have permission to edit it, which means you have to be a member of the team.
 
-Please note that an experiment schedule always starts the experiment. In case of validation errors, these are documented as canceled experiment runs to check them out asynchronously.
+An experiment schedule always starts the experiment. In case of validation errors, these are documented as canceled experiment runs to check them out asynchronously.
 {% endhint %}
 
 ## Scheduling via UI
@@ -18,7 +18,7 @@ When the configuration dialog opens, you can manage multiple experiment schedule
 
 ### One-time schedule
 
-The configuration is straightforward if you decide to run it once. Just select a date and time in the future and save the schedule. Please keep the "Activate schedule" toggle enabled. Otherwise, the schedule will be ignored and not run.
+The configuration is straightforward if you decide to run it once. Just select a date and time in the future and save the schedule. Keep the **Activate schedule** toggle enabled. Otherwise, the schedule will be ignored and not run.
 
 ![Scheduling Experiments just once](../../../.gitbook/assets/create-experiment-schedule-once.png)
 
