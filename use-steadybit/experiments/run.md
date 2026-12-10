@@ -98,6 +98,8 @@ An experiment run is in one of the following states:
 
 In case an agent loses the connection to the platform during an experiment, it immediately stops and rolls back running attacks. Some attacks (like `Stop Container`) can't be rolled back, by their very nature.
 
+A run didn't start, or ended as FAILED or ERRORED? See [troubleshooting experiment runs](../../troubleshooting/common-fixes/experiment-runs.md).
+
 ### Step
 
 Every step that is executed as part of an experiment run is in one of the following states:
