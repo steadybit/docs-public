@@ -104,7 +104,7 @@ The same applies to network attacks: `running multiple network attacks at the sa
 
 ### Why was my scheduled run canceled?
 
-A scheduled run goes through the same checks as a manual one. If one fails, the run is canceled and the reason starts with `The run was scheduled, but`, for example because the same experiment was still running, or the experiment has validation errors.
+A scheduled run goes through the same checks as a manual one. If one fails, the run is canceled and the reason reads `The run was scheduled, but ...`, for example because the same experiment was still running, or the experiment has validation errors.
 
 A scheduled run is checked as if a member of the experiment's team had started it. If the team may no longer use the experiment's environment or one of its actions, every scheduled run is canceled until an administrator allows them again or you change the experiment.
 
