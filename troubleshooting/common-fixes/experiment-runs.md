@@ -23,6 +23,8 @@ Hover over the button — its tooltip names the reason:
 * `Environment is updating. Please wait for completion.`: the experiment's environment was just changed and its targets are being reassigned. Wait a moment.
 * `Please connect an agent to run experiments`: your organization only has sample data so far. An administrator needs to install an agent.
 
+![Disabled run button with the tooltip There are validation errors in your experiment, and the affected step marked red](../../.gitbook/assets/troubleshooting-run-run-button-disabled.png)
+
 ### Why does Steadybit say an experiment is already running?
 
 By default, only one experiment runs at a time. You see one of these:
@@ -31,6 +33,8 @@ By default, only one experiment runs at a time. You see one of these:
 * The **Running experiments in parallel** dialog: another experiment is running. Confirm to start yours anyway, but make sure the two don't affect the same system.
 
 For [schedules](../../use-steadybit/experiments/schedule/README.md), the same rule applies, unless the schedule allows parallel runs.
+
+![Running experiments in parallel dialog listing the experiment that is already running](../../.gitbook/assets/troubleshooting-run-parallel-dialog.png)
 
 ### Why can't my team run the experiment in this environment?
 
@@ -43,6 +47,8 @@ The error says `Your team is lacking permission for the environment.` or `You're
 If the run log says `Preflight check ... failed: <reason>`, a [preflight check](../../integrate-with-steadybit/preflightactions/preflight-actions.md) or [preflight webhook](../../integrate-with-steadybit/webhooks/preflight-webhooks.md) rejected the run. This is an intentional gate — for example, the change window is closed, the change ticket isn't approved, or there's an open incident. Read the reason, resolve it, and run again.
 
 If the preflight check `errored` instead (for example, `Timeout, webhook didn't respond within ... seconds.`), the approval system couldn't be reached. Ask whoever owns that system.
+
+![Preflight checks of a run: the change approval webhook failed because the change window is closed](../../.gitbook/assets/troubleshooting-run-preflight-failed.png)
 
 ### Why does my step select no targets, or fewer than expected?
 
@@ -80,11 +86,19 @@ Not necessarily. First verify the check itself:
 * Kubernetes checks such as `... has 1 of desired 2 pods ready.` or `Timed out waiting for deployment ... to complete rollout`: is the duration long enough for your deployment to recover?
 * Monitoring checks: does the query really match the monitor or metric you meant?
 
+![Details of a failed pod count check: the deployment has 1 of desired 2 pods ready](../../.gitbook/assets/troubleshooting-run-failed-step-details.png)
+
 If the check is right, the failure is a finding. Fix the weakness, and run again to verify.
+
+If SteadyBuddy is enabled, **Ask SteadyBuddy** on the run explains the failure: which check failed, the likely root cause, and what to do next.
+
+![SteadyBuddy's analysis of a failed run with verdict, root cause, hypothesis link, and recommendation](../../.gitbook/assets/troubleshooting-run-failed-run-analysis.png)
 
 ### Why did a step error because an attack is already active?
 
 The step says `Attack ... currently active for ...` or `... is still being rolled back from a previous execution`. Another run is attacking the same target with the same action, or a previous run is still rolling back its attack. Wait a moment and run again. If two lanes of your own experiment attack the same target with the same action, change one of them.
+
+![Details of an errored step: the action couldn't start because conflicting attacks are already active on the same NGINX ingress](../../.gitbook/assets/troubleshooting-run-errored-step-details.png)
 
 The same applies to network attacks: `running multiple network attacks at the same time on the same network namespace is not supported` means two network attacks hit the same network — for example, two containers in one pod share one. Combine them into one attack, or target only one of the containers.
 
