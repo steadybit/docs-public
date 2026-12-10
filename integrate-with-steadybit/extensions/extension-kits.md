@@ -43,7 +43,7 @@ The Steadybit DiscoveryKit enables the extension of Steadybit with new discovery
 * proprietary technology,
 * non-natively supported open-source tech,
 * hardware components and
-* every other _'thing'_ you would want to see and attack with Steadybit.
+* every other _"thing"_ you would want to see and attack with Steadybit.
 
 You can learn more about DiscoveryKit through its [GitHub repository](https://github.com/steadybit/discovery-kit).
 

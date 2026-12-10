@@ -27,7 +27,7 @@ This way, everyone can add additional context to your experiment designs or for 
 Properties assigned to an experiment design or an experiment run can be removed later on.
 Properties copied from the experiment design to a run cannot be removed later.
 
-![Property Assignments in Experiment's 'Manage Properties'](<../../../.gitbook/assets/property_associations (1).png>)
+![Property Assignments in Experiment's "Manage Properties"](<../../../.gitbook/assets/property_associations (1).png>)
 
 A property assignment configuration consists of the following fields:
 

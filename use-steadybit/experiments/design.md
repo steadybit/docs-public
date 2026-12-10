@@ -10,7 +10,7 @@ An experiment generally consists of the following elements:
 * **Team**: Each experiment is associated with a team. If you are a member of multiple teams, you can see and change your current team in the left-hand navigation sidebar. Once created, you can't change the experiment's team.
 * **Environment**: An experiment always runs in one specific environment of your system landscape. This environment spans a set of targets you want to address in an experiment, such as containers and JVM applications in a Development stage. How the [environments are configured and assigned to your team](../../install-and-configure/manage-environments/) is up to your admin.
 * **Variables**: A variable allows you to reference a value in your experiment's configuration to have a single source of truth. Steadybit supports different scopes (e.g., experiment variables or environment variables). Learn more in the [variables section](variables.md).
-* **Hypothesis**: The hypothesis should answer the question of the expected outcome. In addition, you can describe the steady state, the turbulent condition, and the expected behavior. See this example of a hypothesis: 'When requests to the recommendation service exceed 1000ms, the catalog responds using an empty recommendation list.'
+* **Hypothesis**: The hypothesis should answer the question of the expected outcome. In addition, you can describe the steady state, the turbulent condition, and the expected behavior. See this example of a hypothesis: "When requests to the recommendation service exceed 1000ms, the catalog responds using an empty recommendation list."
 * **Tags**: Besides the hypothesis, tags can be applied to an experiment as useful metadata. Tags are not only listed in the experiments overview; you can also use them to search for specific experiments. In the experiment list, the ten most-used tags are listed right below the search bar (where you also find the full list of tags), giving you quick access.
 * **Actions**: Performed when running the experiment, sequentially or in parallel. An action can be either
   * an **attack** to inject a fault into your system
@@ -53,7 +53,7 @@ When designing and running experiments as a team, it is a best practice to revea
 
 ![Create Experiment - Target Selection in the Editor](../../.gitbook/assets/create-experiment-blank-target-selection.png)
 
-You can now select the targets you want from your environment, via a target query referencing [discovered attributes](../../concepts/discovery/). Since these attribute values are always discovered live, some can change from one moment to the next. So, it is wise to choose stable attributes. Good examples are labels, namespaces, or symbolic names, whereas a unique identifier of a target (like the container ID) is usually a bad idea. When you run the experiment, these attributes are resolved into a concrete set of targets under attack. You can preview matching targets using the 'show targets' button next to the query.
+You can now select the targets you want from your environment, via a target query referencing [discovered attributes](../../concepts/discovery/). Since these attribute values are always discovered live, some can change from one moment to the next. So, it is wise to choose stable attributes. Good examples are labels, namespaces, or symbolic names, whereas a unique identifier of a target (like the container ID) is usually a bad idea. When you run the experiment, these attributes are resolved into a concrete set of targets under attack. You can preview matching targets using the "show targets" button next to the query.
 
 #### Limiting targets via blast radius
 
@@ -98,9 +98,9 @@ In case you use a variable, template placeholder, or the API, you need to define
 
 #### Action and attack settings
 
-Depending on the action chosen, you can configure different settings for the step. For instance, the 'fill memory' attack lets you configure how much memory to fill, the 'stop container' attack lets you configure whether the termination is graceful, and the 'HTTP check' lets you configure the expected success rate.
+Depending on the action chosen, you can configure different settings for the step. For instance, the "fill memory" attack lets you configure how much memory to fill, the "stop container" attack lets you configure whether the termination is graceful, and the "HTTP check" lets you configure the expected success rate.
 
-![Action Settings Example of 'Stress CPU'](../../.gitbook/assets/create-experiment-blank-action-settings.png)
+![Action Settings Example of "Stress CPU"](../../.gitbook/assets/create-experiment-blank-action-settings.png)
 
 ##### Continue on any failures or errors
 
