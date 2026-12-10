@@ -72,7 +72,7 @@ The run says `Some agents failed to connect.` The agents that discovered your ta
 
 ### What's the difference between FAILED, ERRORED, and CANCELED?
 
-* **FAILED**: a check said no — for example, an HTTP check missed its success rate, or fewer pods were ready than expected. This is usually the experiment doing its job: you found a weak spot, or the check itself is wrong.
+* **FAILED**: your system didn't live up to your expectations — for example, an HTTP check missed its success rate, or fewer pods were ready than expected. This is usually the experiment doing its job: either you found a weak spot, or the check expects too much.
 * **ERRORED**: something technical went wrong — the agent lost its connection, an extension was unreachable, or an attack conflicted with another one. It says nothing about the resilience of your system.
 * **CANCELED**: a user or the emergency stop stopped the run, or Steadybit couldn't start it — for example, a scheduled run of an experiment with validation errors.
 
