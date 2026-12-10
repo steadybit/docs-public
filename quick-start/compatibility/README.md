@@ -20,20 +20,20 @@ The following capabilities are available when targeting containers, running stan
 
 ### Network attacks
 
-|                                                                      | Block DNS | Block traffic | Corrupt outgoing packages | Delay outgoing traffic | Drop outgoing traffic | Limit outgoing bandwidth | DNS error injection | TCP reset |
-|----------------------------------------------------------------------|-----------|---------------|---------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
-| Docker                                                               | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| CRI-O                                                                | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| containerd                                                           | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Kubernetes                                                           | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| [Red Hat OpenShift](#user-content-fn-7)[^7]                          | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| AWS Elastic Kubernetes Service (EKS)                                 | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| [AWS Elastic Container Service (ECS) on EC2](#user-content-fn-1)[^1] | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| AWS Elastic Container Service (ECS) on Fargate                       | ✅         | ✅             | ❌                         | ✅                      | ✅                     | ❌                        | ❌                   | ❌         |
-| Google Kubernetes Engine (GKE)                                       | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Google Kubernetes Engine (GKE, [Autopilot](#user-content-fn-2)[^2])  | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ❌                   | ❌         |
-| Azure Kubernetes Service (AKS)                                       | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| minikube                                                             | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+|                                                                      | Block DNS | Block traffic | Corrupt outgoing packets | Delay outgoing traffic | Drop outgoing traffic | Limit outgoing bandwidth | DNS error injection | TCP reset |
+|----------------------------------------------------------------------|-----------|---------------|--------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
+| Docker                                                               | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| CRI-O                                                                | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| containerd                                                           | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Kubernetes                                                           | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| [Red Hat OpenShift](#user-content-fn-7)[^7]                          | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| AWS Elastic Kubernetes Service (EKS)                                 | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| [AWS Elastic Container Service (ECS) on EC2](#user-content-fn-1)[^1] | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| AWS Elastic Container Service (ECS) on Fargate                       | ✅         | ✅             | ❌                        | ✅                      | ✅                     | ❌                        | ❌                   | ❌         |
+| Google Kubernetes Engine (GKE)                                       | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Google Kubernetes Engine (GKE, [Autopilot](#user-content-fn-2)[^2])  | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ❌                   | ❌         |
+| Azure Kubernetes Service (AKS)                                       | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| minikube                                                             | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
 
 ### Resource attacks
 
@@ -143,16 +143,16 @@ The following attacks are available when working with physical hosts and virtual
 
 ### Network attacks
 
-|                           | Block DNS | Block traffic | Corrupt outgoing packages | Delay outgoing traffic | Drop outgoing traffic | Limit outgoing bandwidth | DNS error injection | TCP reset |
-|---------------------------|-----------|---------------|---------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
-| Ubuntu 20.04              | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Ubuntu 22.04              | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Ubuntu 24.04              | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Fedora latest             | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Debian Bookworm           | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Amazon Linux 2023         | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
-| Windows 11 (x64)          | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ❌                   | ❌         |
-| Windows Server 2022 (x64) | ✅         | ✅             | ✅                         | ✅                      | ✅                     | ✅                        | ❌                   | ❌         |
+|                           | Block DNS | Block traffic | Corrupt outgoing packets | Delay outgoing traffic | Drop outgoing traffic | Limit outgoing bandwidth | DNS error injection | TCP reset |
+|---------------------------|-----------|---------------|--------------------------|------------------------|-----------------------|--------------------------|---------------------|-----------|
+| Ubuntu 20.04              | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Ubuntu 22.04              | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Ubuntu 24.04              | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Fedora latest             | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Debian Bookworm           | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Amazon Linux 2023         | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ✅                   | ✅         |
+| Windows 11 (x64)          | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ❌                   | ❌         |
+| Windows Server 2022 (x64) | ✅         | ✅             | ✅                        | ✅                      | ✅                     | ✅                        | ❌                   | ❌         |
 
 {% hint style="info" %}
 Other .exe, .deb and .rpm-based distributions will most likely work, too, but aren't explicitly tested.
@@ -284,9 +284,9 @@ Steadybit integrates with AWS FIS experiment templates, which makes it easy to i
 
 Steadybit supports attacks based on the failure injection wrapper [failure-lambda](https://github.com/steadybit/failure-lambda):
 
-|        | Block TCP connections | Fill diskspace | Inject exception | Inject latency | Inject status code |
-|--------|-----------------------|----------------|------------------|----------------|--------------------|
-| Lambda | ✅                     | ✅              | ✅                | ✅              | ✅                  |
+|        | Block TCP connections | Fill disk | Inject exception | Inject latency | Inject status code |
+|--------|-----------------------|-----------|------------------|----------------|--------------------|
+| Lambda | ✅                     | ✅         | ✅                | ✅              | ✅                  |
 
 #### AWS Managed Streaming for Kafka (MSK)
 
