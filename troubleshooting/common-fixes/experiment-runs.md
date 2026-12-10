@@ -7,7 +7,7 @@ title: Troubleshooting experiment runs
 This page helps you when an experiment doesn't start, or when a run ends as FAILED, ERRORED, or CANCELED. Most cases you can fix yourself; the ones you can't are collected under [When should I ask my administrator?](#when-should-i-ask-my-administrator-and-what-should-i-send).
 
 {% hint style="info" %}
-For any red run, start the same way: click the step in the run view and expand it. The **Details** line holds the actual reason reported by the agent or extension. If [SteadyBuddy](../../use-steadybit/steadybuddy/README.md#analyze-an-experiment-run) is enabled, you can also ask it to explain the run.
+For any failed or errored run, start the same way: click the step in the run view and expand it. The **Details** line holds the actual reason reported by the agent or extension. If [SteadyBuddy](../../use-steadybit/steadybuddy/README.md#analyze-an-experiment-run) is enabled, you can also ask it to explain the run.
 {% endhint %}
 
 ## Starting a run
@@ -23,18 +23,18 @@ Hover over the button — its tooltip names the reason:
 * `Environment is updating. Please wait for completion.`: the experiment's environment was just changed and its targets are being reassigned. Wait a moment.
 * `Please connect an agent to run experiments`: your organization only has sample data so far. An administrator needs to install an agent.
 
-![Disabled run button with the tooltip There are validation errors in your experiment, and the affected step marked red](../../.gitbook/assets/troubleshooting-run-run-button-disabled.png)
+![Run button disabled by a validation error in a step](../../.gitbook/assets/troubleshooting-run-run-button-disabled.png)
 
 ### Why does Steadybit say an experiment is already running?
 
 By default, only one experiment runs at a time. You see one of these:
 
 * `Experiment ... is already running.`: a run of this same experiment is still in progress. Wait for it to finish, or cancel it.
-* The **Running experiments in parallel** dialog: another experiment is running. Confirm to start yours anyway, but make sure the two don't affect the same system.
+* The **Running experiments in parallel** dialog: another experiment is running. Confirm to start yours anyway, but make sure the two don't affect the same system. The dialog shows who started the other run, so you can check with them first.
 
 For [schedules](../../use-steadybit/experiments/schedule/README.md), the same rule applies, unless the schedule allows parallel runs.
 
-![Running experiments in parallel dialog listing the experiment that is already running](../../.gitbook/assets/troubleshooting-run-parallel-dialog.png)
+![Dialog when another experiment is already running](../../.gitbook/assets/troubleshooting-run-parallel-dialog.png)
 
 ### Why can't my team run the experiment in this environment?
 
@@ -48,7 +48,7 @@ If the run log says `Preflight check ... failed: <reason>`, a [preflight check](
 
 If the preflight check `errored` instead (for example, `Timeout, webhook didn't respond within ... seconds.`), the approval system couldn't be reached. Ask whoever owns that system.
 
-![Preflight checks of a run: the change approval webhook failed because the change window is closed](../../.gitbook/assets/troubleshooting-run-preflight-failed.png)
+![Preflight webhook rejecting a run](../../.gitbook/assets/troubleshooting-run-preflight-failed.png)
 
 ### Why does my step select no targets, or fewer than expected?
 
@@ -74,7 +74,7 @@ The run says `Some agents failed to connect.` The agents that discovered your ta
 
 * **FAILED**: a check said no — for example, an HTTP check missed its success rate, or fewer pods were ready than expected. This is usually the experiment doing its job: you found a weak spot, or the check itself is wrong.
 * **ERRORED**: something technical went wrong — the agent lost its connection, an extension was unreachable, or an attack conflicted with another one. It says nothing about the resilience of your system.
-* **CANCELED**: a user, the emergency stop, or Steadybit stopped the run, for example because a check before the start didn't pass.
+* **CANCELED**: a user or the emergency stop stopped the run, or Steadybit couldn't start it — for example, a scheduled run of an experiment with validation errors.
 
 Steps with **Continue on any failures or errors** enabled don't change the run's state. See [run states](../../use-steadybit/experiments/run.md#states) for details.
 
@@ -86,19 +86,19 @@ Not necessarily. First verify the check itself:
 * Kubernetes checks such as `... has 1 of desired 2 pods ready.` or `Timed out waiting for deployment ... to complete rollout`: is the duration long enough for your deployment to recover?
 * Monitoring checks: does the query really match the monitor or metric you meant?
 
-![Details of a failed pod count check: the deployment has 1 of desired 2 pods ready](../../.gitbook/assets/troubleshooting-run-failed-step-details.png)
+![Details of a failed pod count check](../../.gitbook/assets/troubleshooting-run-failed-step-details.png)
 
 If the check is right, the failure is a finding. Fix the weakness, and run again to verify.
 
 If SteadyBuddy is enabled, **Ask SteadyBuddy** on the run explains the failure: which check failed, the likely root cause, and what to do next.
 
-![SteadyBuddy's analysis of a failed run with verdict, root cause, hypothesis link, and recommendation](../../.gitbook/assets/troubleshooting-run-failed-run-analysis.png)
+![SteadyBuddy explaining a failed run](../../.gitbook/assets/troubleshooting-run-failed-run-analysis.png)
 
 ### Why did a step error because an attack is already active?
 
 The step says `Attack ... currently active for ...` or `... is still being rolled back from a previous execution`. Another run is attacking the same target with the same action, or a previous run is still rolling back its attack. Wait a moment and run again. If two lanes of your own experiment attack the same target with the same action, change one of them.
 
-![Details of an errored step: the action couldn't start because conflicting attacks are already active on the same NGINX ingress](../../.gitbook/assets/troubleshooting-run-errored-step-details.png)
+![Details of a step that errored because of a conflicting attack](../../.gitbook/assets/troubleshooting-run-errored-step-details.png)
 
 The same applies to network attacks: `running multiple network attacks at the same time on the same network namespace is not supported` means two network attacks hit the same network — for example, two containers in one pod share one. Combine them into one attack, or target only one of the containers.
 
@@ -120,7 +120,7 @@ These errors come from the Steadybit installation, not from your experiment:
 
 * `... is not available on this agent`, `the extension could not be reached`, or `the extension did not answer in time`: an extension is missing, down, or overloaded.
 * `No agent available for action ...` or `The agent that discovered target ... does not support action ...`: the extension providing the action isn't installed where your targets run.
-* `Agent disconnected unexpectedly.` repeatedly.
+* `Agent disconnected unexpectedly.`, if it happens repeatedly.
 * `Container is in a namespace disallowed for attacks` or `Container is using host network`: an administrator excluded these targets on purpose. Pick other targets, or ask whether the exclusion is still intended.
 * `operation not permitted`, `AccessDenied`, `forbidden`, or throttling errors in a step's details: the agent or extension lacks permissions in your infrastructure, such as Linux capabilities, AWS IAM, or Kubernetes RBAC.
 
