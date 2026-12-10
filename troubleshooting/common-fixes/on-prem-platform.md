@@ -89,7 +89,7 @@ scp ec2-user@1.2.3.4:/PATH_TO_BE_MOUNTED/heapdump-*.hprof /tmp/
 
     * This is usually port 7878 and can be configured in the platform manifest via environment variable `STEADYBIT_WEB_PUBLIC_EXPERIMENT_PORT` (Helm chart: `platform.publicWebsocketPort`)
     * If setting the port is not enough, you can set the URL via the environment variable `STEADYBIT_WEB_PUBLIC_EXPERIMENT_URL` (Helm chart: `platform.ingressOrigin`)
-    * Please also check your ingress configuration.
+    * Also check your ingress configuration.
 
     ```yaml
     spec:

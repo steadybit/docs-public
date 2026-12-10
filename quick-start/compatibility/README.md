@@ -569,7 +569,7 @@ Steadybit integrates with the following load- and API-testing solutions:
 [^2]: Allow-listing Steadybit is required for container-level attacks in Autopilot-managed GKE clusters. Container attacks in the following namespaces are\
     disabled: `kube-system`, `gke-gmp-system`, `composer-system`, `gke-managed-*`
 
-[^3]: Different observability integrations use different names for these actions. Please check the [Steadybit Reliability Hub](https://hub.steadybit.com) for more\
+[^3]: Different observability integrations use different names for these actions. Check the [Steadybit Reliability Hub](https://hub.steadybit.com) for more\
     details.
 
 [^4]: Synthetic events will be sent to the observability solution to mark the beginning and end of every experiment action to facilitate root cause analysis.

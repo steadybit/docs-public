@@ -24,7 +24,7 @@ To analyze the situation from your end, we recommend starting by ensuring that T
 openssl s_client -showcerts -connect {{YOUR DOMAIN HERE}}:443 -servername {{YOUR DOMAIN HERE}}
 ```
 
-This should print a whole lot of information. Most relevant are the `Verify return code:` sections. These sections should always report `Verify return code: 0 (ok)`. For other return codes, please check out the following sub-sections:
+This should print a whole lot of information. Most relevant are the `Verify return code:` sections. These sections should always report `Verify return code: 0 (ok)`. For other return codes, check the following sub-sections:
 
 **Verify return code: 19 (self-signed certificate in certificate chain)**
 
@@ -34,7 +34,7 @@ You can also check the environment variable's effect by adding the `-CAfile root
 
 **Verify return code: 21 (unable to verify the first certificate)**
 
-The agent requires a complete certificate chain configuration for security reasons and this return code indicates that your server responded with an incomplete certificate chain. You can fix this issue by modifying the server that terminates the TLS connection. Please refer to your server/proxy/CDN documentation to learn how to configure a complete certificate chain.
+The agent requires a complete certificate chain configuration for security reasons and this return code indicates that your server responded with an incomplete certificate chain. You can fix this issue by modifying the server that terminates the TLS connection. See your server/proxy/CDN documentation to learn how to configure a complete certificate chain.
 
 ### Installing the agent on an AWS EKS cluster
 

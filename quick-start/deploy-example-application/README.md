@@ -26,7 +26,7 @@ In order to give you a quick and easy start, we have developed a small demo appl
 
 ![shopping-demo-app](../../.gitbook/assets/demo-app-architecture.jpg)
 
-If you want to learn more about our demo, please take a look at our GitHub repository: [https://github.com/steadybit/shopping-demo](https://github.com/steadybit/shopping-demo)
+If you want to learn more about our demo, take a look at our GitHub repository: [https://github.com/steadybit/shopping-demo](https://github.com/steadybit/shopping-demo)
 
 ## Step 2 - Deploy the example application
 

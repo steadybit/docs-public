@@ -32,7 +32,7 @@ You might run on k3s, which uses containerd as the container runtime, but has a 
 
 If you are using GKE Autopilot, for example, you might not be able to install extension-container, extension-host or extension-jvm on your Kubernetes cluster. These extensions need to run with special privileges, which GKE Autopilot does not allow.
 
-Please use a GKE Standard cluster instead.
+Use a GKE Standard cluster instead.
 
 The error could look like this:
 
@@ -43,7 +43,7 @@ Violations details: {"[denied by autogke-default-linux-capabilities]":["linux ca
 
 #### Why can't I install extension-container on Docker Desktop with Kubernetes enabled?
 
-Docker Desktop is not supported by extension-container. Please use minikube instead.
+Docker Desktop is not supported by extension-container. Use minikube instead.
 
 [minikube](https://minikube.sigs.k8s.io/docs/start/)
 
