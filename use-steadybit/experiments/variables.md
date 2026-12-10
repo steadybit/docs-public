@@ -90,7 +90,7 @@ Use a fixed value for stable, well-known configuration, for example a Kubernetes
 
 ### List of fixed values
 
-A variable can also hold several fixed values at once. Pick _"List of fixed values"_ in the value settings dialog and add each value as its own entry.
+A variable can also hold several fixed values at once. Pick **List of fixed values** in the value settings dialog and add each value as its own entry.
 
 A list behaves like a multi-value [dynamic value](#dynamic-value), but the values are known at design time instead of being selected from your infrastructure:
 

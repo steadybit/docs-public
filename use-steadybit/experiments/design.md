@@ -53,7 +53,7 @@ When designing and running experiments as a team, it is a best practice to revea
 
 ![Create Experiment - Target Selection in the Editor](../../.gitbook/assets/create-experiment-blank-target-selection.png)
 
-You can now select the targets you want from your environment, via a target query referencing [discovered attributes](../../concepts/discovery/). Since these attribute values are always discovered live, some can change from one moment to the next. So, it is wise to choose stable attributes. Good examples are labels, namespaces, or symbolic names, whereas a unique identifier of a target (like the container ID) is usually a bad idea. When you run the experiment, these attributes are resolved into a concrete set of targets under attack. You can preview matching targets using the "show targets" button next to the query.
+You can now select the targets you want from your environment, via a target query referencing [discovered attributes](../../concepts/discovery/). Since these attribute values are always discovered live, some can change from one moment to the next. So, it is wise to choose stable attributes. Good examples are labels, namespaces, or symbolic names, whereas a unique identifier of a target (like the container ID) is usually a bad idea. When you run the experiment, these attributes are resolved into a concrete set of targets under attack. You can preview matching targets using the **Show targets** button next to the query.
 
 #### Limiting targets via blast radius
 

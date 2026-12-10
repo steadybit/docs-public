@@ -27,7 +27,7 @@ For every target or group of targets, you can view the discovered target types a
 
 ### Attribute configuration
 
-For "grouping by" an attribute, you can additionally configure:
+When you use **Group by** with an attribute, you can additionally configure:
 
 ![Explorer Landscape Attribute Configuration](../../.gitbook/assets/explorer-landscape-attribute-configuration.png)
 
@@ -35,11 +35,11 @@ For "grouping by" an attribute, you can additionally configure:
 * **Assign unmapped values to "unknown"** controls whether a target's attribute value that isn't assigned to a bucket (see below) is added to that same "unknown" group, or kept as its own group.
 * **Buckets** allow you to group multiple target attribute values into one. For instance, grouping deployments named `hot-deals`, `fashion-bestseller`, and `toys-bestseller` into the bucket `products` shows them in the grouping as if all three deployments were named `products`.
 
-Buckets are also available in the attribute configuration of "color by".
+Buckets are also available in the attribute configuration of **Color by**.
 
 ## Advice
 
-Once you activate the "Show advice" in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
+Once you activate **Show advice** in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
 
 ![Explorer Landscape showing you targets and advice](../../.gitbook/assets/advice-explorer-landscape.png)
 

@@ -45,13 +45,13 @@ You can see given pieces of advice in the Steadybit Explorer. The Explorer Lands
 
 ### Landscape
 
-Once you activate the "Show advice" in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
+Once you activate **Show advice** in the sidebar, the targets are colored depending on the worst advice state (see [Advice lifecycle](advice.md#advice-lifecycle)). You can see more details for each target by opening up the target sidebar or target details.
 
 ![Explorer Landscape showing you targets and advice](../../.gitbook/assets/advice-explorer-landscape.png)
 
 ### Targets table
 
-Once you activate the "Show advice" in the sidebar, the general advice icon indicates target types having advice. You can see the advice per target in the table and details about each advice in the target details.
+Once you activate **Show advice** in the sidebar, the general advice icon indicates target types having advice. You can see the advice per target in the table and details about each advice in the target details.
 
 ![Explorer Targets Table showing you targets and advice](../../.gitbook/assets/advice-explorer-targets.png)
 
