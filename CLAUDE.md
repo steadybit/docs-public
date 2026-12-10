@@ -140,6 +140,6 @@ and also checks that every redirect target still resolves to a file that exists.
 
 - `.github/workflows/docs-lint.yml` - Runs `.github/scripts/docs_lint.py` on every pull
   request: broken links and anchors, unparseable JSON samples, known misspellings,
-  product-name casing, US-English spelling, heading case, table alignment, trailing
+  product-name casing, US-English spelling, `Please note`, heading case, table alignment, trailing
   whitespace, redirect targets, and missing redirects for moved pages. It compares against the target
   branch, so only findings the pull request introduces fail the build.

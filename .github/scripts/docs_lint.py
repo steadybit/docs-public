@@ -398,6 +398,18 @@ def check_product_names(tree: Tree, res: Result):
                             f'"{m.group(0)}" should use the casing "{right}"', i)
 
 
+# "Please note" adds nothing: state the fact. Prose only, and code spans are
+# skipped, so a quoted UI or error text (`Please note ...`) still passes.
+PLEASE_NOTE = re.compile(r"\bplease\s+note\b", re.IGNORECASE)
+
+
+def check_tone(tree: Tree, res: Result):
+    for path in tree.files():
+        for i, line in prose_lines(tree.read(path) or ""):
+            if PLEASE_NOTE.search(strip_code(line)):
+                res.add("tone", path, 'drop "please note" and state the fact directly', i)
+
+
 def heading_case_violation(title: str) -> str | None:
     """Return the first word that breaks sentence case, or None.
 
@@ -529,7 +541,7 @@ assert all(k == k.lower() for k in {**DENYLIST, **BRITISH}), \
     "denylist keys must be lowercase; lookups are case-insensitive"
 
 CHECKS = [check_links_and_anchors, check_code_blocks, check_denylist,
-          check_product_names, check_heading_case, check_tables,
+          check_product_names, check_tone, check_heading_case, check_tables,
           check_trailing_whitespace, check_redirect_targets]
 
 
