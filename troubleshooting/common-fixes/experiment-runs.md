@@ -76,7 +76,7 @@ The run says `Some agents failed to connect.` The agents that discovered your ta
 * **ERRORED**: something technical went wrong — the agent lost its connection, an extension was unreachable, or an attack conflicted with another one. It says nothing about the resilience of your system.
 * **CANCELED**: a user or the emergency stop stopped the run, or Steadybit couldn't start it — for example, a scheduled run of an experiment with validation errors.
 
-Steps with **Continue on any failures / errors** enabled don't change the run's state. See [run states](../../use-steadybit/experiments/run.md#states) for details.
+A step with **Continue on any failures / errors** enabled can fail or error without failing the run: if all other steps complete, the run ends as COMPLETED. See [run states](../../use-steadybit/experiments/run.md#states) for details.
 
 ### My run FAILED on the first try — is my system broken?
 
