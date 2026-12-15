@@ -25,6 +25,14 @@ msiexec /i SteadybitAgentInstaller.msi \`
 /qn
 ```
 
+### Upgrade the agent
+
+Run the installer of the new version, by double-click or with `msiexec /i SteadybitAgentInstaller.msi /qn` from an **administrator** PowerShell. Since agent version 2.5.3, an upgrade keeps the agent key, platform URL, log level and proxy settings, also when upgrading from an older version. Pass a setting on the command line, or enter it in the installer, only to change it; fields left empty in the installer keep their current values.
+
+{% hint style="warning" %}
+Installers up to version 2.5.2 reset every setting that isn't passed again. When you install such a version over a newer one, pass all settings on the command line.
+{% endhint %}
+
 ### Configure HTTP proxy server
 
 The Steadybit agent uses HTTP and WebSockets to communicate with the platform. To simplify the agent deployment, consider allowing direct communication to our platform.
@@ -39,7 +47,26 @@ STEADYBIT_AGENT_PROXY_USER="<username>"
 STEADYBIT_AGENT_PROXY_PASSWORD="<password>"
 ```
 
-You may also add these entries as environment variables and restart the _SteadybitAgent_ service.
+You can also set them later in the [agent configuration file](#agent-configuration), as `STEADYBIT_AGENT_PLATFORM_PROXY_HOST`, `STEADYBIT_AGENT_PLATFORM_PROXY_PORT`, `STEADYBIT_AGENT_PLATFORM_PROXY_PROTOCOL`, `STEADYBIT_AGENT_PLATFORM_PROXY_USER` and `STEADYBIT_AGENT_PLATFORM_PROXY_PASSWORD`.
+
+## Agent configuration
+
+Since agent version 2.5.3, the installer stores the settings in `C:\ProgramData\Steadybit GmbH\Steadybit Agent\config.env`, one `NAME=value` per line:
+
+```
+STEADYBIT_AGENT_PLATFORM_URL=https://platform.steadybit.com
+STEADYBIT_AGENT_KEY=<agent-key>
+STEADYBIT_AGENT_PLATFORM_PROXY_HOST=
+STEADYBIT_AGENT_PLATFORM_PROXY_PORT=
+STEADYBIT_AGENT_PLATFORM_PROXY_PROTOCOL=
+STEADYBIT_AGENT_PLATFORM_PROXY_USER=
+STEADYBIT_AGENT_PLATFORM_PROXY_PASSWORD=
+STEADYBIT_LOG_LEVEL=INFO
+```
+
+To change a setting, edit the file as an administrator and restart the _SteadybitAgent_ service. Other agent settings can be added as further lines in the same way. Values in this file take precedence over system environment variables of the same name. Upgrades keep the file, including lines you added, and change only the settings passed to the installer. To remove a setting such as the proxy, clear its value in the file.
+
+The folder `C:\ProgramData\Steadybit GmbH` holds the agent key, so only administrators and the system account can access it. If it contains files owned by a user who is not an administrator, or links, the installer stops and names them. Check them, delete them or take ownership of them as an administrator, and run the installer again.
 
 ## Start/Stop
 
@@ -65,7 +92,7 @@ Stop-Service SteadybitAgent
 
 ### File system
 
-Navigate to `C:\ProgramData\Steadybit GmbH\Steadybit Agent\steadybit-agent.log`
+Navigate to `C:\ProgramData\Steadybit GmbH\Steadybit Agent\steadybit-agent.log`. Since agent version 2.5.3, only administrators can open it.
 
 ### Event Viewer
 
