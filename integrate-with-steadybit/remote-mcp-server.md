@@ -48,7 +48,7 @@ There are three ways to connect an assistant. All of them reach the same server 
 | **Steadybit SaaS**  | Yes                                                      | Yes                                                              | Yes                                                                 |
 | **Self-hosted**     | No                                                       | With OpenID Connect sign-in                                      | Yes                                                                 |
 | **You sign in with** | Your Steadybit account                                  | Your Steadybit account                                           | An access token                                                     |
-| **Clients**         | Claude (chat, Cowork, Claude Code), ChatGPT, Codex       | Claude, Claude Code, ChatGPT, Codex, VS Code with GitHub Copilot | Any MCP client that can send an HTTP header                         |
+| **Clients**         | Claude (chat, Cowork, Claude Code), ChatGPT, Codex       | Claude, Claude Code, ChatGPT, Codex, VS Code, any CIMD client    | Any MCP client that can send an HTTP header                         |
 
 * **On Steadybit SaaS with Claude, ChatGPT, or Codex:** install the [plugin](#plugins).
 * **On a self-hosted platform, or with another client:** add the [MCP server with sign-in](#mcp-server-with-sign-in) where your client supports it, otherwise [with an access token](#mcp-server-with-an-access-token).
@@ -110,7 +110,7 @@ https://platform.steadybit.com/mcp
   Codex signs in on the plain `/mcp` only — see [Several tenants](#several-tenants).
 * **VS Code**, including **GitHub Copilot** chat and agent mode — add `https://platform.steadybit.com/mcp` as an HTTP MCP server.
 
-Clients that require Dynamic Client Registration (for example Cursor, Windsurf, and the GitHub Copilot CLI) can't sign in today. Connect those [with an access token](#mcp-server-with-an-access-token).
+Any other client signs in the same way if it supports Client ID Metadata Documents (CIMD), as for example Grok Build (formerly Cursor), the GitHub Copilot CLI, Zed, Kiro, and Antigravity do. OpenCode needs its metadata document set as `oauth.clientId` in the server's configuration: `https://opencode.ai/oauth/opencode/client.json`. Clients that only support Dynamic Client Registration, such as the Gemini CLI and Cline, can't sign in. Connect those [with an access token](#mcp-server-with-an-access-token).
 
 ### How sign-in works
 
