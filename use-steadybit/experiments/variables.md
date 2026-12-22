@@ -177,7 +177,7 @@ When the run starts, each value of the variable becomes one entry of the list:
 | A [dynamic value](#dynamic-value) that selected three hosts | the three hosts |
 | A dynamic value that matched no target | an empty list |
 
-Allowed values of the parameter, if it has any, are checked against every value of the variable.
+Allowed values of the parameter, if it has any, are checked against every value of the variable. Filling a whole list with a variable is not available in a service's validations.
 
 {% hint style="info" %}
 A variable used as **one entry** of the list (you typed `{{hosts}}` into one of the list's entries) still inserts its values as a single comma-separated entry, e.g. `products,inventory`. To get one entry per value, set the whole field to the variable as described above. Likewise, a single fixed value is never split: `products, inventory` typed as one value stays one entry — add the values as separate entries of a list of fixed values instead.
