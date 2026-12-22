@@ -170,12 +170,12 @@ Some action parameters take a list of values, for example the hostnames of a net
 
 When the run starts, each value of the variable becomes one entry of the list:
 
-| Variable value | The action receives |
-|---|---|
+| Variable value                                                          | The action receives                   |
+|-------------------------------------------------------------------------|---------------------------------------|
 | A [list of fixed values](#list-of-fixed-values) `products`, `inventory` | `products`, `inventory` (two entries) |
-| A single fixed value `products` | `products` (one entry) |
-| A [dynamic value](#dynamic-value) that selected three hosts | the three hosts |
-| A dynamic value that matched no target | an empty list |
+| A single fixed value `products`                                         | `products` (one entry)                |
+| A [dynamic value](#dynamic-value) that selected three hosts             | the three hosts                       |
+| A dynamic value that matched no target                                  | an empty list                         |
 
 Allowed values of the parameter, if it has any, are checked against every value of the variable. Filling a whole list with a variable is not available in a service's validations.
 
