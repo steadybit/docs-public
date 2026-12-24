@@ -95,7 +95,8 @@ A variable can also hold several fixed values at once. Pick **List of fixed valu
 A list behaves like a multi-value [dynamic value](#dynamic-value), but the values are known at design time instead of being selected from your infrastructure:
 
 - In a blast-radius query such as `... IN ({{var}})` the variable expands to one comparison value per entry, so the query matches _any_ of them. For example, a variable `{{deployments}}` with the values `gateway`, `hot-deals`, and `fashion-bestseller` used as `k8s.deployment IN ({{deployments}})` matches all three deployments.
-- Where a single string is expected (for example a step parameter or a message), the entries are combined into a comma-separated list.
+- Set as the whole value of a parameter that takes a list (for example the hostnames of a network attack), the variable fills the list with one entry per value — see [Fill a list parameter](#fill-a-list-parameter).
+- Where a single string is expected (for example a text parameter or a message), the entries are combined into a comma-separated list.
 
 Add the values as separate entries rather than typing one comma-separated string. A single fixed value is always treated as one literal, so a value may itself contain commas, spaces, or other punctuation without being split.
 
@@ -114,7 +115,7 @@ The configuration consists of:
 - Evaluation scope _(only for service variables)_ — whether to sample from the service's own targets or the whole environment (see [Evaluation scope](#evaluation-scope)).
 - Filter _(optional)_ — a query that restricts the candidate targets before a value is picked (e.g., only pods in a certain namespace).
 
-You also control the **cardinality** of the selection — how many of the matching values are picked: a single value or several. When more than one value is selected, the variable carries the whole set. In a blast-radius query such as `... IN ({{var}})` it expands to one comparison value per selected value; where a single string is expected, the selected values are combined into a comma-separated list.
+You also control the **cardinality** of the selection — how many of the matching values are picked: a single value or several. When more than one value is selected, the variable carries the whole set. In a blast-radius query such as `... IN ({{var}})` it expands to one comparison value per selected value; as the whole value of a list parameter it gives one entry per selected value (see [Fill a list parameter](#fill-a-list-parameter)); where a single string is expected, the selected values are combined into a comma-separated list.
 
 #### Evaluation scope
 
@@ -162,6 +163,27 @@ A dialog lists the dynamic variables in use together with their current sample v
 You can draw a fresh sample from within the dialog before running.
 
 !["Run with sample values" dialog listing variables in use and their sample values](variables-run-with-sample-values.png)
+
+## Fill a list parameter
+
+Some action parameters take a list of values, for example the hostnames of a network dependency fault or the hosts to exclude from a network attack. Instead of typing every entry into each experiment, you can set the whole list to one variable: hover over the field, choose **Use variable**, and pick an experiment, service, or environment variable. In the template editor, the same menu also offers placeholders.
+
+When the run starts, each value of the variable becomes one entry of the list:
+
+| Variable value                                                          | The action receives                   |
+|-------------------------------------------------------------------------|---------------------------------------|
+| A [list of fixed values](#list-of-fixed-values) `products`, `inventory` | `products`, `inventory` (two entries) |
+| A single fixed value `products`                                         | `products` (one entry)                |
+| A [dynamic value](#dynamic-value) that selected three hosts             | the three hosts                       |
+| A dynamic value that matched no target                                  | an empty list                         |
+
+Allowed values of the parameter, if it has any, are checked against every value of the variable. Filling a whole list with a variable is not available in a service's validations.
+
+{% hint style="info" %}
+A variable used as **one entry** of the list (you typed `{{hosts}}` into one of the list's entries) still inserts its values as a single comma-separated entry, e.g. `products,inventory`. To get one entry per value, set the whole field to the variable as described above. Likewise, a single fixed value is never split: `products, inventory` typed as one value stays one entry — add the values as separate entries of a list of fixed values instead.
+{% endhint %}
+
+Through the [API](../../integrate-with-steadybit/api/api.md), set the parameter to the variable as a plain string instead of a list, e.g. `"hostname": "{{hosts}}"`.
 
 ## Referencing other variables
 
