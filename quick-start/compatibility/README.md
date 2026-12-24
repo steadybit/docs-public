@@ -177,16 +177,16 @@ Other .deb and .rpm-based distributions will most likely work, too, but aren't e
 
 ### State attacks
 
-|                           | Shutdown host | Stop process | Time travel |
-|---------------------------|---------------|--------------|-------------|
-| Ubuntu 20.04              | ✅             | ✅            | ✅           |
-| Ubuntu 22.04              | ✅             | ✅            | ✅           |
-| Ubuntu 24.04              | ✅             | ✅            | ✅           |
-| Fedora latest             | ✅             | ✅            | ✅           |
-| Debian Bookworm           | ✅             | ✅            | ✅           |
-| Amazon Linux 2023         | ✅             | ✅            | ✅           |
-| Windows 11 (x64)          | ✅             | ✅            | ✅           |
-| Windows Server 2022 (x64) | ✅             | ✅            | ✅           |
+|                           | Shutdown host | Stop process | Time travel | Trigger kernel panic |
+|---------------------------|---------------|--------------|-------------|----------------------|
+| Ubuntu 20.04              | ✅             | ✅            | ✅           | ✅                    |
+| Ubuntu 22.04              | ✅             | ✅            | ✅           | ✅                    |
+| Ubuntu 24.04              | ✅             | ✅            | ✅           | ✅                    |
+| Fedora latest             | ✅             | ✅            | ✅           | ✅                    |
+| Debian Bookworm           | ✅             | ✅            | ✅           | ✅                    |
+| Amazon Linux 2023         | ✅             | ✅            | ✅           | ✅                    |
+| Windows 11 (x64)          | ✅             | ✅            | ✅           | ❌                    |
+| Windows Server 2022 (x64) | ✅             | ✅            | ✅           | ❌                    |
 
 {% hint style="info" %}
 Other .deb and .rpm-based distributions will most likely work, too, but aren't explicitly tested.
