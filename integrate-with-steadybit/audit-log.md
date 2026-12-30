@@ -54,7 +54,7 @@ The channel tells which way a change came in, not who made it: the CLI and MCP c
 
 ### IP address
 
-For a change caused by a request, the trigger also records the client's IP address (`ipAddress`), its user agent (`userAgent`), and the raw `X-Forwarded-For` header (`forwardedFor`). The IP address is personal data. It is kept as long as the entry (see [Retention](#retention)), and recording it can't be turned off: the audit log exists to tell who did what, and from where.
+For a change caused by a request, the trigger also records the client's IP address (`ipAddress`), its user agent (`userAgent`), and the raw `X-Forwarded-For` header (`forwardedFor`). The IP address is personal data. It is kept as long as the entry (see [Retention](#retention)).
 
 ## Access the audit log
 
